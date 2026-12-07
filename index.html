@@ -16,7 +16,7 @@ h1{font-size:1.15rem;margin:0;flex:1 1 auto;min-width:0;line-height:1.3}
 h2{font-size:1.02rem;margin:0 0 8px}
 .hud-badge{display:inline-flex;align-items:center;gap:6px;background:var(--hud);color:var(--hud-ink);border-radius:999px;padding:3px 12px;font-size:.76rem;white-space:nowrap}
 .hud-badge::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--focus)}
-.app{max-width:1280px;margin:auto;padding:12px 12px 28px;display:grid;gap:12px;grid-template-columns:300px minmax(0,1fr) 300px;align-items:start}
+.app{max-width:1280px;margin:auto;padding:12px 12px 28px;display:grid;gap:12px;grid-template-columns:324px minmax(0,1fr) 300px;align-items:start}
 .app>*{min-width:0}
 .card{position:relative;background:var(--card);border:2px solid var(--line);border-radius:22px;padding:16px;margin-bottom:12px;min-width:0}
 .card::after{content:"";position:absolute;inset:5px;border:1.5px dashed var(--stitch);border-radius:17px;pointer-events:none}
@@ -49,9 +49,13 @@ input[type=color]{padding:2px;width:44px;height:38px}
 .c.hv{outline:3px solid var(--focus);outline-offset:-3px;z-index:1}
 .c i{position:absolute;right:3px;bottom:1px;font:700 calc(var(--cs)*.2)/1 sans-serif;font-style:normal;color:#3f2d1e;text-shadow:0 0 3px #fff}
 .c u{position:absolute;left:2px;top:1px;font-size:calc(var(--cs)*.28);text-decoration:none}
-.inv{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:4px 8px;align-items:center;background:var(--slot);border-radius:14px;padding:4px 8px;margin-bottom:4px}
-.inv>span{min-width:0;overflow-wrap:anywhere}
+.inv{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:4px 8px;align-items:center;background:var(--slot);border-radius:14px;padding:6px 8px;margin-bottom:6px;min-height:52px}
+.inv>span{min-width:0;overflow-wrap:anywhere;display:flex;flex-wrap:wrap;align-items:center;gap:4px}
 .inv.off{opacity:.4}
+.inv-step{display:inline-flex;align-items:center;gap:4px;flex:0 0 auto}
+.inv-step .b{min-width:44px;min-height:44px;padding:0;font-weight:700;font-size:1.1rem;line-height:1;display:inline-flex;align-items:center;justify-content:center;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+.inv-step .inv-val{width:3.6ch;min-width:32px;min-height:36px;padding:2px;border:0;background:transparent;box-shadow:none;text-align:center;font-weight:700;font-size:1rem;color:var(--ink);-moz-appearance:textfield;appearance:textfield}
+.inv-step .inv-val::-webkit-outer-spin-button,.inv-step .inv-val::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
 #inv{scroll-margin-top:64px;border-radius:14px}
 .g{display:flex;gap:8px;align-items:flex-start;padding:6px 4px;cursor:pointer;border-radius:12px}
 .g small{color:var(--mut);display:block}
@@ -251,7 +255,7 @@ function fert(){const g=S.goal,t=g==='balanced'?['YieldBoost','เพิ่ม�
 function renderPanels(){
  $('#goals').innerHTML=Object.entries(GOALS).map(([k,v])=>`<label class="g"><input type="radio" name="gl" value="${k}" ${S.goal===k?'checked':''}><span>${v[0]}<small>${v[1]}</small></span></label>`).join('');
  $('#filt').innerHTML=[[0,'ทั้งหมด'],[1,'โต 1 วัน'],[2,'โต 2 วัน']].map(([v,t])=>`<button class="b ${S.filt===v?'on':''}" data-f="${v}">${t}</button>`).join('');
- $('#inv').innerHTML=[...S.crops,...mutItems()].map(c=>{const i=S.inv[c.id]||(S.inv[c.id]={on:false,n:10});return`<div class="inv ${ok(c)?'':'off'}"><input type="checkbox" data-i="${c.id}" ${i.on?'checked':''} ${ok(c)?'':'disabled'}><span>${c.e}${c.id.includes(':')?(c.id.endsWith(':P')?'🟡':'🟣'):''} ${c.n} <span class="chip">${c.d} วัน</span>${c.id.includes(':')?`<button class="b" data-md="${c.id}">✕</button>`:''}</span><input type="number" min="0" data-n="${c.id}" value="${i.n}"></div>`}).join('');
+ $('#inv').innerHTML=[...S.crops,...mutItems()].map(c=>{const i=S.inv[c.id]||(S.inv[c.id]={on:false,n:10});return`<div class="inv ${ok(c)?'':'off'}"><input type="checkbox" data-i="${c.id}" ${i.on?'checked':''} ${ok(c)?'':'disabled'}><span>${c.e}${c.id.includes(':')?(c.id.endsWith(':P')?'🟡':'🟣'):''} ${c.n} <span class="chip">${c.d} วัน</span>${c.id.includes(':')?`<button class="b" data-md="${c.id}">✕</button>`:''}</span><span class="inv-step"><button class="b" type="button" data-dn="${c.id}" data-d="-1" aria-label="ลด ${c.n}">−</button><input type="number" min="0" inputmode="numeric" class="inv-val" data-n="${c.id}" value="${i.n}" aria-label="จำนวน ${c.n}"><button class="b" type="button" data-dn="${c.id}" data-d="1" aria-label="เพิ่ม ${c.n}">+</button></span></div>`}).join('');
  const SCUI='หุ่นไล่กา <button class="b" data-sc="-" aria-label="ลดหุ่นไล่กา">−</button> <b id="scn"></b> ตัว <button class="b" data-sc="+" aria-label="เพิ่มหุ่นไล่กา">+</button> <span class="mut" id="screc"></span> <button class="b pri" data-sc="best">🎯 วางจุดที่ดีที่สุดให้</button> ';const cur=S.tool||'view',TB=a=>a.map(([k,t])=>`<button class="b ${cur===k?'on':''}" data-t="${k}" aria-pressed="${cur===k}">${t}</button>`).join('');$('#tools2').innerHTML=SCUI+TB([['scare','🧑‍🌾 วางหุ่นไล่กา']]);$('#hotbar').innerHTML=TB([['view','👆 ดูข้อมูล'],['seed','🌱 ปลูก'],['erase','🧽 ลบ'],['scare','🧑‍🌾 หุ่นไล่กา']]);$('#grid').classList.toggle('view',!S.tool);
  $('#sizer').innerHTML=`แถว <button class="b" data-z="R-" aria-label="ลดแถว">−</button> <b>${S.R}</b> <button class="b" data-z="R+" aria-label="เพิ่มแถว">+</button> คอลัมน์ <button class="b" data-z="C-" aria-label="ลดคอลัมน์">−</button> <b>${S.C}</b> <button class="b" data-z="C+" aria-label="เพิ่มคอลัมน์">+</button>`;
  const L=sel();if(!L.find(c=>c.id===S.seed))S.seed=L[0]&&L[0].id;
@@ -356,7 +360,15 @@ document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)r
  else if(d.z){const k=d.z;resize(S.R+(k==='R+')-(k==='R-'),S.C+(k==='C+')-(k==='C-'));renderPanels();draw()}});
 $('#goals').onchange=e=>{S.goal=e.target.value;draw()};
 $('#inv').onchange=e=>{const i=e.target.dataset.i;if(i){S.inv[i].on=e.target.checked;renderPanels();draw()}};
-$('#inv').oninput=e=>{const i=e.target.dataset.n;if(i){S.inv[i].n=Math.max(0,+e.target.value||0);stats();save()}};
+$('#inv').oninput=e=>{const i=e.target.dataset.n;if(i){S.inv[i].n=Math.max(0,Math.floor(+e.target.value)||0);draw()}};
+function stepInv(id,d){const o=S.inv[id]||(S.inv[id]={on:false,n:10});o.n=Math.max(0,(+o.n||0)+d);const inp=[...document.querySelectorAll('#inv input[data-n]')].find(el=>el.dataset.n===id);if(inp)inp.value=o.n;draw()}
+let invHold=null,invInt=null,invHeld=false,invXY=null;
+const stopInvHold=()=>{clearTimeout(invHold);clearInterval(invInt);invHold=invInt=invXY=null};
+$('#inv').onpointerdown=e=>{const b=e.target.closest('button[data-dn]');if(!b||(e.button&&e.button!==0))return;stopInvHold();invHeld=false;invXY=[e.clientX,e.clientY];const id=b.dataset.dn,d=+b.dataset.d;invHold=setTimeout(()=>{invHeld=true;stepInv(id,d);invInt=setInterval(()=>stepInv(id,d),75)},400)};
+$('#inv').onpointermove=e=>{if(invXY&&(Math.abs(e.clientX-invXY[0])>10||Math.abs(e.clientY-invXY[1])>10))stopInvHold()};
+$('#inv').onpointerleave=stopInvHold;
+addEventListener('pointerup',stopInvHold);addEventListener('pointercancel',stopInvHold);addEventListener('blur',stopInvHold);$('#dl').addEventListener('scroll',stopInvHold,{passive:true});
+$('#inv').onclick=e=>{const b=e.target.closest('button[data-dn]');if(!b)return;if(invHeld){invHeld=false;return}stepInv(b.dataset.dn,+b.dataset.d)};
 $('#ov').onchange=e=>{S.ov=e.target.checked;draw()};
 $('#go3').onclick=()=>{if(isMob()){openDr('dl');setTimeout(()=>{const v=$('#inv');v.focus({preventScroll:true});v.scrollIntoView({behavior:'smooth',block:'start'})},80)}else $('#inv').scrollIntoView({behavior:'smooth',block:'center'})};
 $('#gen').onclick=gen;$('#preset').onclick=preset;
