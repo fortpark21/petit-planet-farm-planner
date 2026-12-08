@@ -1,0 +1,436 @@
+<!doctype html>
+<html lang="th"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Petit Planet ห้องครัวและสวนดอกไม้</title>
+<!-- MIT License. See footer. Data embedded; works offline. -->
+<style>
+:root{--bg:#eef6df;--bg2:#dff0cb;--card:#f7f3ea;--card2:#fcf9f2;--ink:#3f3127;--mut:#766658;--ac:#f7d459;--acink:#3f2d1e;--acedge:#d6a622;--ac2:#fbe9a6;--bd:#dfd4be;--stitch:#cfc0a4;--hud:#332e29;--hudink:#fbf6ea;--ok:#3f8f5a;--warn:#9a5f0a;--warnbg:#fff0cc;--gold:#f2c14e;--pur:#8a5cc7;--focus:#7be347;--cellbg:#d6e7bd}
+:root[data-theme=dark]{--bg:#0a1c3a;--bg2:#112b54;--card:#173158;--card2:#1d3a66;--ink:#f7f2e7;--mut:#a9bfd9;--ac:#f7d459;--acink:#3f2d1e;--acedge:#b88a12;--ac2:#4a5a2a;--bd:#315484;--stitch:#3e679c;--hud:#0b1526;--hudink:#f9f3e3;--ok:#6cc58a;--warn:#f0c36a;--warnbg:#4a3a17;--cellbg:#1c3960}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background-image:linear-gradient(var(--bg),var(--bg2));background-attachment:fixed;font-family:'Mali',system-ui,"Noto Sans Thai","Sarabun",sans-serif;color:var(--ink);line-height:1.5}
+header{background:var(--hud);color:var(--hudink);border-radius:0 0 22px 22px;max-width:1000px;padding:14px 18px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;max-width:1000px;margin:0 auto}
+h1{margin:0;font-size:1.25rem}
+button,select,input{font:inherit;color:inherit}
+button{cursor:pointer}
+.btn{border:2px solid var(--acedge);background:var(--card2);padding:8px 16px;min-height:44px;border-radius:14px;text-decoration:none;color:var(--ink);display:inline-flex;align-items:center;gap:6px;box-shadow:0 3px 0 var(--acedge);font-weight:600;transition:transform .08s,box-shadow .08s,background .12s}
+.btn:hover{background:var(--ac2);filter:brightness(1.03)}
+.btn:active{transform:translateY(3px);box-shadow:0 0 0 var(--acedge)}
+.btn.pri{background:var(--ac);border-color:var(--acedge);color:var(--acink)}
+.btn.pri:hover{background:#ffe27a}
+button:focus-visible,a:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+header .btn{color:var(--acink)}header h1{color:var(--hudink)}
+nav{max-width:1000px;margin:12px auto 0;padding:0 12px;display:flex;gap:8px;flex-wrap:wrap}
+nav button{flex:1;min-width:130px;min-height:46px;border:2px solid var(--stitch);background:var(--card2);padding:10px 8px;border-radius:999px;box-shadow:0 3px 0 var(--stitch);font-weight:600;transition:transform .08s,box-shadow .08s,background .12s}
+nav button:hover{background:var(--ac2)}
+nav button:active{transform:translateY(3px);box-shadow:none}
+nav button.on{background:var(--ac);color:var(--acink);border-color:var(--acedge);box-shadow:0 3px 0 var(--acedge)}
+main{max-width:1000px;margin:auto;padding:12px}
+section.card,.panel{background:var(--card);border:2px solid var(--bd);border-radius:22px;padding:16px;margin-bottom:14px;position:relative}
+section.card::after{content:'';position:absolute;inset:5px;border:1.5px dashed var(--stitch);border-radius:17px;pointer-events:none}
+h2{margin:0 0 8px;font-size:1.05rem}h3{margin:10px 0 4px;font-size:.95rem}
+.mut{color:var(--mut);font-size:.85rem}
+select,input[type=number]{padding:7px 10px;border-radius:10px;border:1px solid var(--bd);background:var(--card)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{display:inline-flex;align-items:center;gap:5px;border:2px solid var(--bd);background:var(--card2);border-radius:999px;padding:4px 12px;font-size:.88rem;user-select:none;min-height:36px}
+.chip.pick{cursor:pointer;box-shadow:0 3px 0 var(--bd);transition:transform .08s,box-shadow .08s,filter .12s}
+.chip.pick:hover{filter:brightness(1.06);border-color:var(--acedge)}
+.chip.pick:active{transform:translateY(3px);box-shadow:none}
+.chip.on{background:var(--ac2);border-color:var(--acedge);box-shadow:0 3px 0 var(--acedge)}
+.chip.tgt.on{outline:3px solid var(--focus);outline-offset:1px}
+.chip.r0{background:#eceae4;color:#3f3127;border-color:#b9b5aa}
+.chip.r1{background:#bfe3b0;color:#1f3d1b;border-color:#6cae5a}
+.chip.r2{background:#a9d3f5;color:#10304d;border-color:#4d96d3}
+.chip.r3{background:#cdb3f0;color:#2b1650;border-color:#8a5cc7}
+.chip.r4{background:#f6c76a;color:#4a2c00;border-color:#d98a1e}
+.chip.r5{background:#f19a93;color:#4a0c08;border-color:#d0443b}
+.chip.rn{background:#e1ddd3;color:#4a4238;border-color:#aaa293;border-style:dashed}
+.chip[class*=" r"] .tag,.chip.rn .tag{background:rgba(255,255,255,.55);color:inherit;font-weight:700}
+.legend{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}.legend .chip{min-height:0;padding:1px 10px;font-size:.78rem}
+.chip img{width:26px;height:26px;object-fit:contain}
+.sw{width:18px;height:18px;border-radius:50%;display:inline-block;border:1px solid var(--bd)}
+.warn{background:var(--warnbg);color:var(--warn);border:1px solid var(--warn);border-radius:10px;padding:6px 10px;font-size:.85rem;margin:6px 0}
+.tag{display:inline-block;background:var(--bd);border-radius:10px;padding:1px 8px;font-size:.75rem;margin-right:4px}
+.tag.w{background:var(--warnbg);color:var(--warn)}.tag.ok{background:var(--ok);color:#fff}
+ol.steps{padding-left:0;list-style:none;margin:8px 0}
+ol.steps li{display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:8px;border:1px solid var(--bd);border-radius:12px;margin-bottom:6px}
+.day{background:var(--ac);color:#fff;border-radius:10px;padding:1px 9px;font-size:.78rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:10px}
+.rc{display:flex;gap:10px;border:1px solid var(--bd);border-radius:12px;padding:10px;background:var(--card)}
+.rc img{width:52px;height:52px;object-fit:contain;flex:none}.rc .em{font-size:2rem;width:52px;text-align:center;flex:none}
+.rc b{display:block}.rc small{color:var(--mut)}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:6px 0}
+.res{border-left:5px solid var(--bd);padding:8px 12px;margin:8px 0;border-radius:8px;background:var(--card);border:1px solid var(--bd)}
+.res.y{border-left:5px solid var(--ok)}.res.n{opacity:.7}.res.m{border-left:5px solid var(--warn)}
+.P{color:var(--gold);font-weight:700}.S{color:var(--pur);font-weight:700}
+img{-webkit-user-drag:none;user-select:none;pointer-events:none}
+.chip,.chip:active{transform:none}button.chip{font:inherit;color:inherit}
+.chip.big{padding:6px 12px}.chip small,.chip .tag{margin:0}
+.plotwrap{display:flex;flex-wrap:wrap;gap:14px;align-items:flex-start}
+.plot{display:grid;gap:4px}
+.cell{width:64px;height:64px;border:2px solid var(--bd);border-radius:22%;background:var(--cellbg);color:#2d4a37;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:.8rem}
+.cell img{width:34px;height:34px;object-fit:contain}.cell .sw{width:26px;height:26px}
+.cell.empty{background:var(--warnbg);color:var(--warn);cursor:pointer;position:relative;transition:transform .08s}.cell.empty:hover{outline:3px solid var(--focus);transform:scale(1.05)}.cell.empty:active{transform:scale(.95)}
+.cell.sprout{outline:2px solid var(--gold)}.spark{position:absolute;top:0;right:2px}
+.small{font-size:.88rem;margin:6px 0}
+footer{max-width:1000px;margin:20px auto;padding:12px;color:var(--mut);font-size:.8rem;text-align:center}
+footer a{color:var(--ac)}
+@media(max-width:560px){h1{font-size:1.05rem}nav button{font-size:.85rem;padding:8px 4px}}
+
+/* kid-friendly: big chips/buttons */
+.chips{gap:12px}
+.chip{font-size:1.1rem;padding:8px 18px;min-height:52px;font-weight:600}
+.chip img{width:40px;height:40px}.chip .em{font-size:1.9rem;line-height:1}
+.btn{min-height:52px;font-size:1.05rem;padding:10px 20px}
+.btn.arm{background:#ffb4a8;border-color:#d0443b;color:#4a0c08}
+section.card{padding:20px}section.card h2{margin-bottom:12px}
+details.more{margin:10px 0}details.more summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
+/* recipes v5: clean list rows + sort bar */
+.rlist{display:flex;flex-direction:column;gap:0;border:2px solid var(--bd);border-radius:16px;overflow:hidden}
+.rrow{display:grid;grid-template-columns:60px 1fr 92px 84px;gap:12px;align-items:center;padding:10px 12px;background:var(--card)}
+.rrow:nth-child(even){background:var(--card2)}
+.rrow img{width:56px;height:56px;object-fit:contain}.rrow .em{font-size:2.2rem;width:56px;text-align:center}
+.rrow b{font-size:1.02rem;display:block}.rrow small{color:var(--mut);display:block}
+.rrow .ing{font-size:.88rem;margin-top:2px}
+.rrow .eq{font-size:.85rem;text-align:center;background:var(--ac2);border-radius:12px;padding:6px 4px}
+.rrow .en{font-weight:700;text-align:center;background:#7a4a2a;color:#fff;border-radius:999px;padding:5px 6px;white-space:nowrap}
+.rrow .en small.pr{display:block;font-weight:600;font-size:.7rem;opacity:.85}
+.caps{display:flex;gap:10px;margin-top:4px;flex-wrap:wrap}.cap{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:.78rem;font-weight:700;text-align:center;min-width:84px}
+.cap i{display:flex;align-items:center;justify-content:flex-start;width:84px;height:42px;border-radius:999px;background:#7a4a2a;padding:4px}
+.rrow .cap i>*{width:34px;height:34px;font-size:1.5rem;border-radius:50%;background:#fff;object-fit:contain;display:flex;align-items:center;justify-content:center;font-style:normal;padding:2px;box-sizing:border-box;margin-left:auto;margin-right:0}
+@media(max-width:560px){.cap{min-width:68px}.cap i{width:68px;height:34px}.rrow .cap i>*{width:26px;height:26px;font-size:1.1rem}.caps{gap:6px}}
+@media(max-width:380px){.caps{gap:4px}.cap{min-width:58px;font-size:.72rem}.cap i{width:58px;height:30px;padding:3px}.rrow .cap i>*{width:24px;height:24px;font-size:.95rem}}
+.rrow .miss{color:var(--warn);font-size:.85rem}
+.sortbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:4px 0 10px}
+.sortbar select{min-height:40px}
+@media(max-width:560px){.rrow{grid-template-columns:48px 1fr 64px;gap:8px}.rrow .eq{display:none}.rrow img,.rrow .em{width:44px;height:44px;font-size:1.8rem}}
+/* ingredient picker v6: tidy grouped panel */
+.ingbox .ighead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px}
+.ingbox .ighead h2{margin:0}.ingbox .ighead .btn{min-height:40px;padding:6px 14px;font-size:.95rem}
+.igrp{border:2px solid var(--bd);border-radius:16px;background:var(--card2);padding:8px 12px 12px;margin-top:10px}
+.igrp h3{margin:0 0 6px;font-size:.92rem;color:var(--mut)}
+.ingbox .chips{gap:6px}
+.ingbox .chip{font-size:.95rem;padding:4px 12px 4px 8px;min-height:44px;font-weight:600;border-radius:999px;box-shadow:none;background:var(--card)}
+.ingbox .chip img{width:30px;height:30px}.ingbox .chip .em{font-size:1.4rem}
+.ingbox .chip.pick{box-shadow:0 2px 0 var(--bd)}
+.ingbox .chip.on{background:#7a4a2a;color:#fff;border-color:#7a4a2a;box-shadow:0 2px 0 #4d2c15}
+@media(max-width:560px){.igrp{padding:6px 8px 10px}.ingbox .chip{font-size:.9rem;padding:3px 10px 3px 6px}}
+/* plot grid fits narrow screens (mobile only; desktop keeps 64px cells) */
+@media(max-width:560px){.plotwrap>*{min-width:0;max-width:100%}
+.plot{width:100%;max-width:calc(var(--cols)*64px + (var(--cols) - 1)*4px);grid-template-columns:repeat(var(--cols),minmax(0,1fr))!important}
+.plot .cell{width:100%;height:auto;aspect-ratio:1/1;min-width:0}
+.plot .cell img{width:62%;height:auto;max-width:34px}.plot .cell .sw{width:60%;height:auto;aspect-ratio:1/1;max-width:26px}}
+</style></head><body>
+<header>
+ <h1>🌸 Petit Planet ห้องครัวและสวนดอกไม้</h1>
+ <div class="row" style="margin:0">
+  <a class="btn pri" href="https://fortpark21.github.io/petit-planet-farm-planner/" target="_blank" rel="noopener">🥕 ไปเว็บวางผังปลูกผัก</a>
+  <button class="btn" id="themeBtn" type="button" aria-label="สลับโหมดมืด">🌓</button>
+ </div>
+</header>
+<nav id="nav">
+ <button data-p="flower" class="on">🌷 ผสมดอกไม้ย้อนกลับ</button>
+ <button data-p="cook">🍲 ทำอาหาร</button>
+</nav>
+<main id="app"></main>
+<footer>
+ <div id="counter"></div>
+ <div>ที่มาข้อมูล: Game8 (game8.co/games/Petit-Planet) และชีต "อะไรใน Petit Planet" · ข้อมูลอัปเดตล่าสุด <span id="dd"></span> · สร้างไฟล์ <span id="bd"></span></div>
+ <div>เกมช่วงต้น ข้อมูลอาจเปลี่ยนเมื่อมีอัปเดต · ไอคอนจากโฟลเดอร์ pp_assets ในเครื่อง · เป็นเว็บแฟนเมด ไม่เกี่ยวข้องกับผู้พัฒนาเกม</div>
+ <div>โค้ดเผยแพร่ภายใต้ MIT License (ไม่ครอบคลุมรูป/ชื่อเกมซึ่งเป็นของเจ้าของเดิม)</div>
+</footer>
+<script data-goatcounter="https://fortpark21.goatcounter.com/count" data-goatcounter-settings='{"path":"petit-planet-kitchen-garden"}' async src="//gc.zgo.at/count.js"></script>
+<script>
+const D={"species":[{"en":"Lily","th":"ลิลลี่","src":"ขาว, เหลือง, เขียวอมฟ้า (Hexia)","rec":[{"p1":"White","p2":"Yellow","res":"Golden Yellow","tier":1,"price":12,"note":"ขั้นที่ 1"},{"p1":"Teal","p2":"Teal","res":"Mauve","tier":1,"price":12,"note":"ขั้นที่ 1 (ใช้ต่อยอดขั้น 2)"},{"p1":"Mauve","p2":"Mauve","res":"Black Velvet","tier":2,"price":48,"note":"ขั้นที่ 2 (ได้สีย้อมผมดำ/แดง)"}],"colors":{"White":"ขาว","Yellow":"เหลือง","Golden Yellow":"เหลืองอร่าม","Teal":"เขียวอมฟ้า","Mauve":"ม่วงสนธยา","Black Velvet":"กำมะหยี่ดำ"},"price":{"Golden Yellow":12,"Mauve":12,"Black Velvet":48},"base":["White","Yellow","Teal"],"tier":{"White":0,"Yellow":0,"Golden Yellow":1,"Teal":0,"Mauve":1,"Black Velvet":2}},{"en":"King Protea","th":"คิงโพรเทีย","src":"ม่วง, ขาว, แดง (Taffeh)","rec":[{"p1":"Purple","p2":"White","res":"Blush","tier":1,"price":12,"note":"ขั้นที่ 1"},{"p1":"Red","p2":"Red","res":"Russet","tier":1,"price":12,"note":"ขั้นที่ 1 (ใช้ต่อยอดขั้น 2)"},{"p1":"Russet","p2":"Russet","res":"Sunset","tier":2,"price":48,"note":"ขั้นที่ 2"}],"colors":{"Purple":"ม่วง","White":"ขาว","Blush":"ครีมพีช","Red":"แดง","Russet":"ชากุหลาบ","Sunset":"เพลิงอัสดง"},"price":{"Blush":12,"Russet":12,"Sunset":48},"base":["Purple","White","Red"],"tier":{"Purple":0,"White":0,"Blush":1,"Red":0,"Russet":1,"Sunset":2}},{"en":"Bellflower","th":"ดอกระฆัง","src":"ขาว, เขียวอมฟ้า, เหลือง (เกาะทะเลดาว)","rec":[{"p1":"White","p2":"White","res":"Coral","tier":1,"price":12,"note":"ขั้นที่ 1 (ใช้ต่อยอดขั้น 2)"},{"p1":"Teal","p2":"Yellow","res":"Sky Blue","tier":1,"price":12,"note":"ขั้นที่ 1"},{"p1":"Yellow","p2":"Coral","res":"Rose Pink","tier":2,"price":48,"note":"ขั้นที่ 2 (ใช้ต่อยอดขั้น 3)"},{"p1":"Rose Pink","p2":"Rose Pink","res":"Starlace","tier":3,"price":240,"note":"ขั้นที่ 3 (หายากสูงสุด)"}],"colors":{"White":"ขาว","Coral":"ชมพูอ่อน","Teal":"เขียวอมฟ้า","Yellow":"เหลือง","Sky Blue":"ฟ้าอ่อน","Rose Pink":"ชมพูสด","Starlace":"ประกายดาว"},"price":{"Coral":12,"Sky Blue":12,"Rose Pink":48,"Starlace":240},"base":["White","Teal","Yellow"],"tier":{"White":0,"Coral":1,"Teal":0,"Yellow":0,"Sky Blue":1,"Rose Pink":2,"Starlace":3}},{"en":"Amaryllis","th":"ว่านสี่ทิศ","src":"ส้ม, แดง, ขาว (Taffeh)","rec":[{"p1":"Orange","p2":"White","res":"Canary","tier":1,"price":12,"note":"ขั้นที่ 1 (ใช้ต่อยอดขั้น 2)"},{"p1":"Red","p2":"White","res":"Blush","tier":1,"price":12,"note":"ขั้นที่ 1"},{"p1":"Canary","p2":"Canary","res":"Lime","tier":2,"price":48,"note":"ขั้นที่ 2"}],"colors":{"Orange":"ส้ม","White":"ขาว","Canary":"เหลืองคานารี","Red":"แดง","Blush":"ครีมพีช","Lime":"เขียวฤดูร้อน"},"price":{"Canary":12,"Blush":12,"Lime":48},"base":["Orange","White","Red"],"tier":{"Orange":0,"White":0,"Canary":1,"Red":0,"Blush":1,"Lime":2}},{"en":"Sunflower","th":"ทานตะวัน","src":"แดง, เหลือง, เขียว (Taffeh)","rec":[{"p1":"Red","p2":"Yellow","res":"Tangerine","tier":1,"price":12,"note":"ขั้นที่ 1 (ใช้ต่อยอดขั้น 2)"},{"p1":"Green","p2":"Green","res":"Cream","tier":1,"price":12,"note":"ขั้นที่ 1 (ใช้ต่อยอดขั้น 2)"},{"p1":"Tangerine","p2":"Cream","res":"Pastel Pink","tier":2,"price":48,"note":"ขั้นที่ 2"}],"colors":{"Red":"แดง","Yellow":"เหลือง","Tangerine":"แสด","Green":"เขียว","Cream":"เหลืองครีม","Pastel Pink":"ชมพูอ่อน"},"price":{"Tangerine":12,"Cream":12,"Pastel Pink":48},"base":["Red","Yellow","Green"],"tier":{"Red":0,"Yellow":0,"Tangerine":1,"Green":0,"Cream":1,"Pastel Pink":2}},{"en":"Daisy","th":"เดซี่","src":"ขาว, เหลือง, เขียวอมฟ้า (Hexia)","rec":[{"p1":"White","p2":"Yellow","res":"Pastel Pink","tier":1,"price":12,"note":"ขั้นที่ 1 (ใช้ต่อยอดขั้น 2)"},{"p1":"Teal","p2":"Teal","res":"Lime","tier":1,"price":12,"note":"ขั้นที่ 1 (ใช้ต่อยอดขั้น 2)"},{"p1":"Pastel Pink","p2":"Lime","res":"Violet","tier":2,"price":48,"note":"ขั้นที่ 2"}],"colors":{"White":"ขาว","Yellow":"เหลือง","Pastel Pink":"ชมพูอ่อน","Teal":"เขียวอมฟ้า","Lime":"เขียวฤดูร้อน","Violet":"ม่วงเข้ม"},"price":{"Pastel Pink":12,"Lime":12,"Violet":48},"base":["White","Yellow","Teal"],"tier":{"White":0,"Yellow":0,"Pastel Pink":1,"Teal":0,"Lime":1,"Violet":2}},{"en":"Mooncycle Rose","th":"กุหลาบจันทรา","src":"ชมพู, น้ำเงิน, เขียวอมฟ้า (Hexia)","rec":[{"p1":"Pink","p2":"Blue","res":"Mauve","tier":1,"price":12,"note":"ขั้นที่ 1 (ใช้ต่อยอดขั้น 2)"},{"p1":"Teal","p2":"Teal","res":"Cream","tier":1,"price":12,"note":"ขั้นที่ 1"},{"p1":"Mauve","p2":"Mauve","res":"Black Velvet","tier":2,"price":48,"note":"ขั้นที่ 2 (ได้สีย้อมผมดำ/แดง)"}],"colors":{"Pink":"ชมพู","Blue":"น้ำเงิน","Mauve":"ม่วงสนธยา","Teal":"เขียวอมฟ้า","Cream":"เหลืองครีม","Black Velvet":"กำมะหยี่ดำ"},"price":{"Mauve":12,"Cream":12,"Black Velvet":48},"base":["Pink","Blue","Teal"],"tier":{"Pink":0,"Blue":0,"Mauve":1,"Teal":0,"Cream":1,"Black Velvet":2}},{"en":"Dwarf Dahlia","th":"ดาเลียแคระ","src":"เหลือง, ส้ม, เขียวอมฟ้า (เกาะทะเลดาว)","rec":[{"p1":"Orange","p2":"Yellow","res":"Pastel Pink","tier":1,"price":12,"note":"ขั้นที่ 1 (ใช้ต่อยอดขั้น 2)"},{"p1":"Teal","p2":"Yellow","res":"Cream","tier":1,"price":12,"note":"ขั้นที่ 1 (ใช้ต่อยอดขั้น 2)"},{"p1":"Pastel Pink","p2":"Pastel Pink","res":"Amethyst","tier":2,"price":48,"note":"ขั้นที่ 2"},{"p1":"Pastel Pink","p2":"Cream","res":"Blush","tier":2,"price":48,"note":"ขั้นที่ 2"}],"colors":{"Orange":"ส้ม","Yellow":"เหลือง","Pastel Pink":"ชมพูอ่อน","Teal":"เขียวอมฟ้า","Cream":"เหลืองครีม","Amethyst":"ม่วงอมแดง","Blush":"ครีมพีช"},"price":{"Pastel Pink":12,"Cream":12,"Amethyst":48,"Blush":48},"base":["Orange","Yellow","Teal"],"tier":{"Orange":0,"Yellow":0,"Pastel Pink":1,"Teal":0,"Cream":1,"Amethyst":2,"Blush":2}},{"en":"Purple Stock","th":"ไวโอเล็ต","src":"ม่วง, ชมพู, เขียวอมฟ้า (เกาะทะเลดาว)","rec":[{"p1":"Pink","p2":"Purple","res":"Fuchsia","tier":1,"price":12,"note":"ขั้นที่ 1 (ใช้ต่อยอดขั้น 2)"},{"p1":"Pink","p2":"Teal","res":"Primrose","tier":1,"price":12,"note":"ขั้นที่ 1 (ใช้ต่อยอดขั้น 3)"},{"p1":"Fuchsia","p2":"Purple","res":"Twilight","tier":2,"price":48,"note":"ขั้นที่ 2 (ใช้ต่อยอดขั้น 3)"},{"p1":"Twilight","p2":"Twilight","res":"Dusty Stock","tier":3,"price":240,"note":"ขั้นที่ 3 (ได้สีย้อมผมขาว/ดำ)"},{"p1":"Twilight","p2":"Primrose","res":"Nightstar","tier":3,"price":240,"note":"ขั้นที่ 3 (หายากสูงสุด)"}],"colors":{"Pink":"ชมพู","Purple":"ม่วง","Fuchsia":"แดงสด","Teal":"เขียวอมฟ้า","Primrose":"เหลืองอ่อน","Twilight":"ม่วงรัตติกาล","Dusty Stock":"หมอกกำมะหยี่","Nightstar":"ประดับดาว"},"price":{"Fuchsia":12,"Primrose":12,"Twilight":48,"Dusty Stock":240,"Nightstar":240},"base":["Pink","Purple","Teal"],"tier":{"Pink":0,"Purple":0,"Fuchsia":1,"Teal":0,"Primrose":1,"Twilight":2,"Dusty Stock":3,"Nightstar":3}},{"en":"Canna","th":"พุทธรักษา","src":"ส้ม, เหลือง, แดง (Taffeh / เกาะทะเลดาว)","rec":[{"p1":"Red","p2":"Orange","res":"Blush","tier":1,"price":12,"note":"ขั้นที่ 1 (ใช้ต่อยอดขั้น 3)"},{"p1":"Yellow","p2":"Yellow","res":"Saffron","tier":1,"price":12,"note":"ขั้นที่ 1 (ใช้ต่อยอดขั้น 2)"},{"p1":"Saffron","p2":"Saffron","res":"Jade Gold","tier":2,"price":48,"note":"ขั้นที่ 2 (ใช้ต่อยอดขั้น 3)"},{"p1":"Jade Gold","p2":"Blush","res":"Champagne","tier":3,"price":240,"note":"ขั้นที่ 3 (หายากสูงสุด)"}],"colors":{"Red":"แดง","Orange":"ส้ม","Blush":"ครีมพีช","Yellow":"เหลือง","Saffron":"ทองเจิดจ้า","Jade Gold":"ทองหยก","Champagne":"แชมเปญ"},"price":{"Blush":12,"Saffron":12,"Jade Gold":48,"Champagne":240},"base":["Red","Orange","Yellow"],"tier":{"Red":0,"Orange":0,"Blush":1,"Yellow":0,"Saffron":1,"Jade Gold":2,"Champagne":3}},{"en":"Moss Rose","th":"คุณนายตื่นสาย","src":"ขาว, ม่วง, เหลือง (เกาะทะเลดาว)","rec":[{"p1":"White","p2":"Purple","res":"Fuchsia","tier":1,"price":12,"note":"ขั้นที่ 1 (ใช้ต่อยอดขั้น 2)"},{"p1":"Purple","p2":"Yellow","res":"Tangerine","tier":1,"price":12,"note":"ขั้นที่ 1"},{"p1":"Fuchsia","p2":"White","res":"Blush","tier":2,"price":48,"note":"ขั้นที่ 2 (ใช้ต่อยอดขั้น 3)"},{"p1":"Blush","p2":"Blush","res":"Alpenglow","tier":3,"price":240,"note":"ขั้นที่ 3 (หายากสูงสุด)"},{"p1":"Yellow","p2":"Blush","res":"Amberglow","tier":3,"price":240,"note":"ขั้นที่ 3 (หายากสูงสุด)"}],"colors":{"White":"ขาว","Purple":"ม่วง","Fuchsia":"แดงสด","Yellow":"เหลือง","Tangerine":"แสด","Blush":"ครีมพีช","Alpenglow":"ชมพูระเรื่อ","Amberglow":"ประกายอัสดง"},"price":{"Fuchsia":12,"Tangerine":12,"Blush":48,"Alpenglow":240,"Amberglow":240},"base":["White","Purple","Yellow"],"tier":{"White":0,"Purple":0,"Fuchsia":1,"Yellow":0,"Tangerine":1,"Blush":2,"Alpenglow":3,"Amberglow":3}},{"en":"Agapanthus","th":"อะกาแพนทัส","src":"ฟ้า, ม่วง, ขาว (เกาะทะเลดาว)","rec":[{"p1":"Blue","p2":"White","res":"Blue Ice","tier":1,"price":12,"note":"ขั้นที่ 1 (ใช้ต่อยอดขั้น 2)"},{"p1":"Purple","p2":"White","res":"Blush","tier":1,"price":12,"note":"ขั้นที่ 1 (ใช้ต่อยอดขั้น 2)"},{"p1":"Blue Ice","p2":"White","res":"Baby Blue","tier":2,"price":48,"note":"ขั้นที่ 2"},{"p1":"Blush","p2":"Purple","res":"Black Velvet","tier":2,"price":48,"note":"ขั้นที่ 2 (ได้สีย้อมผมดำ/ม่วง)"}],"colors":{"Blue":"ฟ้า","White":"ขาว","Blue Ice":"ขาวอมฟ้า","Purple":"ม่วง","Blush":"ครีมพีช","Baby Blue":"ฟ้าแกว่งไกว","Black Velvet":"กำมะหยี่ดำ"},"price":{"Blue Ice":12,"Blush":12,"Baby Blue":48,"Black Velvet":48},"base":["Blue","White","Purple"],"tier":{"Blue":0,"White":0,"Blue Ice":1,"Purple":0,"Blush":1,"Baby Blue":2,"Black Velvet":2}},{"en":"Winter Adonis","th":"วินเทอร์อะโดนิส","src":"ส้ม, แดง, ขาว (เกาะทะเลดาว / ฤดูหิมะ)","rec":[{"p1":"Orange","p2":"White","res":"Cream","tier":1,"price":12,"note":"ขั้นที่ 1 (ใช้ต่อยอดขั้น 2)"},{"p1":"Red","p2":"White","res":"Blush","tier":1,"price":12,"note":"ขั้นที่ 1"},{"p1":"Cream","p2":"White","res":"Sky Blue","tier":2,"price":48,"note":"ขั้นที่ 2 (ใช้ต่อยอดขั้น 3)"},{"p1":"Sky Blue","p2":"White","res":"Frostwhite","tier":3,"price":240,"note":"ขั้นที่ 3 (เวอร์ชัน 1.0.0 ใช้ฟ้าอ่อน+ขาว)"}],"colors":{"Orange":"ส้ม","White":"ขาว","Cream":"เหลืองครีม","Red":"แดง","Blush":"ครีมพีช","Sky Blue":"ฟ้าอ่อน","Frostwhite":"เย็นยะเยือก"},"price":{"Cream":12,"Blush":12,"Sky Blue":48,"Frostwhite":240},"base":["Orange","White","Red"],"tier":{"Orange":0,"White":0,"Cream":1,"Red":0,"Blush":1,"Sky Blue":2,"Frostwhite":3}},{"en":"Petunia","th":"พิทูเนีย","src":"ทุกภูมิภาค / สำรวจเกาะทะเลดาว","rec":[],"uncertain":true,"colors":{"White":"ขาว","Red":"แดง","Purple":"ม่วง","Lavender":"ม่วงอ่อน","Dawn":"รุ่งอรุณ","Sky Blue":"ฟ้าอ่อน"},"base":["White","Red","Purple"],"tier":{"White":0,"Red":0,"Purple":0,"Lavender":1,"Dawn":1,"Sky Blue":2},"price":{"White":2,"Red":2,"Purple":2,"Lavender":12,"Dawn":12,"Sky Blue":48}}],"recipes":[["เมนูทั่วไป","pot","ซุปเห็ด","Mushroom Soup","เห็ด + เห็ด",0,30,"","","ปลดล็อก Lv.1"],["เมนูทั่วไป","pot","ชาผลไม้รวมหอมกรุ่น","Aromatic Fruit Tea","ผลไม้ + ผลไม้",0,30,"","","ปลดล็อก Lv.1"],["เมนูทั่วไป","pot","ชาหอมละมุน","Blissful Floral & Fruit Tea","ผลไม้หรือดอกไม้ + ดอกไม้",0,30,"","","ปลดล็อก Lv.1"],["เมนูทั่วไป","blender","น้ำผลไม้ระยิบระยับ","Dazzling Juice","ผลไม้ + ผลไม้",0,30,"","","ปลดล็อก Lv.3"],["เมนูทั่วไป","pot","สลัดพืชผลธรรมชาติ","Forager's Salad","ผลไม้หรือดอกไม้ + เห็ด",0,35,"","","ปลดล็อก Lv.1"],["เมนูทั่วไป","pot","ไข่อบพายเนื้อ / ไข่ตุ๋นหน้าเนื้อสับ","Steamed Eggs with Meat Patty","เนื้อสัตว์ + ไข่",0,35,"","","ปลดล็อก Lv.4"],["เมนูทั่วไป","oven","พุดดิ้งข้าวอบ","Baked Rice Pudding","ข้าว + นม (หรือ ข้าว + ข้าว)",0,35,"ทุบตัดสุดแรง","I","ปลดล็อก Lv.4"],["เมนูทั่วไป","oven","เค้กข้าวสาลี","Wheat Cake","ข้าวสาลี/ธัญพืช + ไข่",0,35,"","","ปลดล็อก Lv.4"],["เมนูทั่วไป","oven","แฮชบราวน์มะเขือเทศอบ","Tomato Potato Cakes","มันฝรั่ง + มะเขือเทศ",0,35,"","","ปลดล็อก Lv.4"],["เมนูทั่วไป","blender","น้ำข้าวกล้องงอกผสมผลไม้","Berry Rice Delight","ผลไม้ + ธัญพืช",0,35,"","","ปลดล็อก Lv.3"],["เมนูทั่วไป","blender","น้ำข้าวผลไม้แสนสงบ","Tranquil Fruity Rice Brew","ข้าว + ผลไม้",0,35,"","","ปลดล็อก Lv.3"],["เมนูทั่วไป","blender","น้ำผักและผลไม้","Fruit & Veggie Juice","ผลไม้ + ผัก",0,35,"","","ปลดล็อก Lv.3"],["เมนูทั่วไป","blender","นมสูตรดอกไม้และผลไม้","Floral Fruit Claypot Milk","นม + ผลไม้หรือดอกไม้",0,35,"","","ปลดล็อก Lv.4 (ต้องใส่ในเครื่องปั่นเท่านั้น)"],["เมนูทั่วไป","blender","ลาลาสีเพลิง","Pinecarrot Blaze","สับปะรด + แครอท",0,35,"","","ปลดล็อก Lv.4"],["เมนูทั่วไป","blender","โยเกิร์ตข้าวผัก","Veggie Rice Yogurt","ข้าว + ผัก",0,35,"","","ปลดล็อก Lv.3 (ต้องใช้ข้าวเท่านั้น)"],["เมนูทั่วไป","pot","ซุปปลาตามฤดูกาล","Catch of the Day Soup","ปลา + ปลา",0,40,"","","ปลดล็อก Lv.1"],["เมนูทั่วไป","pot","ซุปปลาและเห็ด","Mushroom & Fish Broth","เห็ด + ปลา",0,40,"","","ปลดล็อก Lv.1"],["เมนูทั่วไป","pot","ซุปปลาและกุ้งเลิศรส","Full Sail Shrimp & Fish Soup","ปลาทะเล + กุ้ง",0,40,"","","ปลดล็อก Lv.2"],["เมนูทั่วไป","pot","ซุปหอยเม่นและกุ้งมังกร","Sea Urchin Lobster Bisque","หอยเม่น + ล็อบสเตอร์",0,40,"","","ปลดล็อก Lv.2"],["เมนูทั่วไป","pot","ซุปกุ้งมังกรมะเขือเทศ","Tomato Lobster Bisque","มะเขือเทศ + ล็อบสเตอร์",0,40,"หว่านเต็มแรง","I","ปลดล็อก Lv.3"],["เมนูทั่วไป","pot","โจ๊กสไตล์พื้นบ้าน","Country-Style Congee","ผัก + ธัญพืช",0,40,"","","ใช้ข้าว/ข้าวโพด (ถ้าใช้ข้าวสาลีจะได้โซบะผัก)"],["เมนูทั่วไป","pot","โจ๊กธัญพืช","Grain Porridge","ธัญพืช + ธัญพืช",0,40,"ทุบตัดสุดแรง","I","ปลดล็อก Lv.2"],["เมนูทั่วไป","pot","โจ๊กหอย","Clam Congee","หอย + ธัญพืช",0,40,"","","ปลดล็อก Lv.3"],["เมนูทั่วไป","pot","ผัดผัก","Veggie Stir-Fry","ผัก + ผัก",0,40,"หว่านเต็มแรง","I","ปลดล็อก Lv.3"],["เมนูทั่วไป","pot","บะหมี่ซุปฤดูใบไม้ผลิ","Spring Noodle Soup","ข้าวสาลี + ข้าวสาลี",0,40,"","","ต้องใส่ข้าวสาลี 2 ชิ้นเท่านั้น"],["เมนูทั่วไป","pot","โซบะผัก","Vegetable Soba","ข้าวสาลี + ผัก",0,40,"พรวนดินรวดเร็ว","I","ต้องเจาะจงใช้ข้าวสาลีคู่กับผัก"],["เมนูทั่วไป","pot","บะหมี่ผลไม้สดชื่น","Chilled Fruit Noodles","ข้าวสาลี + ผลไม้",0,40,"","","ใช้ข้าวสาลีระดับทั่วไป"],["เมนูทั่วไป","oven","เสียบไม้เห็ดและผักย่าง","Mushroom, Fruit & Veggie Skewers","เห็ด + ผัก",0,40,"","","-"],["เมนูทั่วไป","oven","บาร์บีคิวผลไม้รวมเผ็ดร้อน","Spiced Fruit Grill","ผลไม้ + ผลไม้",0,40,"","","ปลดล็อก Lv.4"],["เมนูทั่วไป","pot","ซีฟู้ดอบ / อาหารทะเลนึ่ง","Steamed Seafood","สัตว์ทะเล + สัตว์ทะเล",0,45,"","","ปลดล็อก Lv.2"],["เมนูทั่วไป","pot","ผัดปูและหอย","Crab & Clam Stir-Fry","ปู/ปูเสฉวน + หอย",0,45,"","","ปลดล็อก Lv.2"],["เมนูทั่วไป","pot","ปลาในซุปมะเขือเทศ","Tomato Braised Fish","มะเขือเทศ + ปลาน้ำจืด",0,45,"","","ปลดล็อก Lv.2"],["เมนูทั่วไป","pot","ลักซาซีฟู้ดอวลผลไม้","Fruity Seafood Laksa","ผลไม้ + สัตว์ทะเล",0,45,"","","ปลดล็อก Lv.2"],["เมนูทั่วไป","pot","โจ๊กทะเล","Seafood Congee","สัตว์ทะเล + ธัญพืช",0,45,"","","ปลดล็อก Lv.2"],["เมนูทั่วไป","pot","หม้อปลาอบผลไม้","Fruit-Braised Fish Pot","ผลไม้ + ปลาทะเล",0,45,"","","ปลดล็อก Lv.3"],["เมนูทั่วไป","oven","ปลาย่างปรุงรสผัก","Grilled Fish & Veggies","ปลาน้ำจืด + ผัก",0,45,"","","ปลดล็อก Lv.4"],["เมนูทั่วไป","oven","ปลาเสียบไม้กลิ่นสับปะรด","Pineapple Grilled Fish Skewers","ปลา + สับปะรด",0,45,"","","ปลดล็อก Lv.4"],["เมนูทั่วไป","oven","ข้าวอบปลาหม้อดิน","Fish Baked Clay Pot Rice","ปลา + ธัญพืช",0,45,"","","ปลดล็อก Lv.4"],["เมนูทั่วไป","pot","สตูว์แครอทเนื้อตุ๋น","Carrot & Meat Stew","แครอท [หายาก] + เนื้อสัตว์",1,50,"ทุบตัดสุดแรง","I","ปลดล็อก Lv.4"],["เมนูทั่วไป","pot","ซุปสี่ฤดู","Four Seasons Soup","ผลไม้ [หายาก] + ผัก",1,50,"พรวนดินรวดเร็ว","I","ปลดล็อก Lv.4"],["เมนูทั่วไป","blender","นมข้าวโอ๊ตฟองนุ่ม","Cloud-Froth Wheat Milk","ธัญพืช [หายาก] + นม",1,50,"พรวนดินรวดเร็ว","I","ปลดล็อก Lv.4"],["เมนูทั่วไป","pot","ข้าวผัดสับปะรด / ริซอตโต้สับปะรด","Pineapple Risotto","สับปะรด [หายาก] + ธัญพืช",1,60,"พรวนดินรวดเร็ว","I","ปลดล็อก Lv.4"],["เมนูทั่วไป","pot","มันฝรั่งบดทะลวงกองผัก","Mount Veggie Mash","มันฝรั่ง [หายาก] + ผัก",1,60,"","","ปลดล็อก Lv.4"],["เมนูทั่วไป","pot","สตูว์ปลาตุ๋นผลไม้","Fruit-Infused Fish Stew","ผลไม้ + ปลา [หายาก]",1,70,"พลังตกปลา","I","-"],["เมนูทั่วไป","pot","บะหมี่น้ำซีฟู้ดรวมมิตร","Seafood Combo Noodle Soup","สัตว์ทะเล [หายาก] + ข้าวสาลี",1,70,"ย่องตัวพลิ้วไหว","I","ปลดล็อก Lv.3"],["เมนูทั่วไป","oven","ปลาย่างผลไม้กรุบกรอบ","Fruit-Crusted Baked Fish","ผลไม้ + ปลาทะเล [หายาก]",1,70,"พลังตกปลา","I","ปลดล็อก Lv.4"],["เมนูทั่วไป","oven","ข้าวอบหม้อดินซีฟู้ด","Seafood Clay Pot Rice","สัตว์ทะเล [หายาก] + ธัญพืช",1,70,"ย่องตัวพลิ้วไหว","I","ปลดล็อก Lv.4"],["สูตรลับ","pot","ชาผลไม้วาฟเฟิล","Waffle Fruit Tea","ข้าวสาลี + ผลไม้",0,35,"","","ปลดล็อกจากความสนิท/ค้นคว้าสูตรเฉพาะ"],["สูตรลับ","pot","แอปเปิลปั่นอวลกลิ่นไผ่","Bamboo Apple Slushie","หน่อไม้ + ผลไม้ [หายาก]",1,60,"ทุบตัดสุดแรง","I","ปลดล็อกจากความสนิท/ค้นคว้าสูตรเฉพาะ"],["สูตรลับ","oven","คุกกี้ก้อนเมฆ","Cloudlet Cookies","ข้าวสาลี [หายาก] + นม",1,70,"ส่งต่อความสุข","II","ปลดล็อกจากความสนิท/ค้นคว้าสูตรเฉพาะ"],["สูตรลับ","oven","โดนัทผลไม้รวม","Mixed Fruit Donut","ข้าวสาลี + ผลไม้ [หายาก]",1,70,"ส่งต่อความสุข","II","ปลดล็อกจากความสนิท/ค้นคว้าสูตรเฉพาะ"],["สูตรลับ","blender","โยเกิร์ตกระแสน้ำ","Tide Yogurt","ผลไม้ [หายาก] + หอย",1,70,"พรวนดินรวดเร็ว","II","ปลดล็อกจากความสนิท/ค้นคว้าสูตรเฉพาะ"],["สูตรลับ","oven","พายผลไม้เปล่งประกาย","Glistening Fruit Pie","ข้าวสาลี + ผลไม้ [หายาก] + นม",1,80,"ทุบตัดสุดแรง","I","ปลดล็อกจากความสนิท/ค้นคว้าสูตรเฉพาะ"],["สูตรลับ","pot","ซาลาเปาลูกท้อบลูเบอร์รี","Blueberry Peach Bun","ข้าวสาลี [หายาก] + ผลไม้สีฟ้า/น้ำเงิน",1,80,"หว่านเต็มแรง","I","ปลดล็อกจากความสนิท/ค้นคว้าสูตรเฉพาะ"],["สูตรลับ","pot","ซาลาเปาลูกท้อซิตรัส","Citrus Peach Bun","ข้าวสาลี [หายาก] + ผลไม้สีเหลือง",1,80,"หว่านเต็มแรง","I","ปลดล็อกจากความสนิท/ค้นคว้าสูตรเฉพาะ"],["สูตรลับ","oven","ซาลาเปาลูกท้อรวงแดง","Crimson Tassel Peach Bun","ข้าวสาลี [หายาก] + ผลไม้สีแดง",1,80,"หว่านเต็มแรง","I","ปลดล็อกจากความสนิท/ค้นคว้าสูตรเฉพาะ"],["สูตรลับ","pot","สตูว์ถั่งเช่าอบหม้อดิน","Caterpillar Fungus Herbal Remedy","เห็ด + หน่อไม้ + ผัก [หายาก]",1,80,"หว่านเต็มแรง","I","ปลดล็อกจากความสนิท/ค้นคว้าสูตรเฉพาะ"],["สูตรลับ","pot","สามเซียนผัดพริก / ตี้ซานเซียน","Di San Xian","มันฝรั่ง + มะเขือม่วง [หายาก] + พริก",1,80,"หว่านเต็มแรง","I","ปลดล็อกจากความสนิท/ค้นคว้าสูตรเฉพาะ"],["สูตรลับ","pot","ข้าวปั้นตัวด้วง","Kabuto Rice Bun","ข้าว [หายาก] + ผลไม้",1,80,"ทุบตัดสุดแรง","I","ปลดล็อกจากความสนิท/ค้นคว้าสูตรเฉพาะ"],["สูตรลับ","pot","เทมปุระกุ้งและปลา","Shrimp & Fish Tempura","ปลา/ข้าว + ธัญพืช + กุ้ง [หายาก]",1,80,"พลังตกปลา","I","ปลดล็อกจากความสนิท/ค้นคว้าสูตรเฉพาะ"],["สูตรลับ","pot","เห็ดย่างยัดไส้ / บาร์บีคิวเห็ดซีฟู้ด","BBQ Meatshrooms","เห็ด + สัตว์ทะเล [หายาก]",1,90,"ทุบตัดสุดแรง","II","ปลดล็อกจากความสนิท/ค้นคว้าสูตรเฉพาะ"],["สูตรลับ","oven","ปลาย่างข้างกองไฟ","Campfire-Grilled Fish","ปลา [หายาก] + ปลา",1,90,"พลังตกปลา","II","ปลดล็อกจากความสนิท/ค้นคว้าสูตรเฉพาะ"],["สูตรลับ","pot","สตูว์เนื้อตุ๋นซอสแดงคาร่า","Carapulcra Stew","เนื้อสัตว์ [หายาก] + ธัญพืช",1,90,"พรวนดินรวดเร็ว","II","ปลดล็อกจากความสนิท/ค้นคว้าสูตรเฉพาะ"],["เมนูซิกเนเจอร์","pot","ชาเมลอนบานสะพรั่ง","Chromabloom Melon Tea","เมล่อน + ดอกไม้ [หายาก] + เมล่อน",1,40,"หว่านเต็มแรง","I","ปลดล็อกสกิลทำอาหาร Lv.6"],["เมนูซิกเนเจอร์","blender","นมข้าวและข้าวสาลีเหอเซี่ย","Hexian Rice & Wheat Milk","ข้าวสาลี + ข้าว + นม",0,45,"","","ปลดล็อกสกิลทำอาหาร Lv.5"],["เมนูซิกเนเจอร์","pot","สลัดผักและผลไม้","Field & Orchard Salad","ผลไม้ + แตงกวา + แครอท",0,50,"","","ปลดล็อกสกิลทำอาหาร Lv.5+"],["เมนูซิกเนเจอร์","blender","น้ำผักรวมสีรุ้ง","Vibrant Veggie Juice","ผลไม้สีแดง + ผักสีเขียว + ผลไม้สีเหลือง",0,50,"","","ปลดล็อกสกิลทำอาหาร Lv.5"],["เมนูซิกเนเจอร์","blender","น้ำข้าวผลไม้เหอเชี่ย","Hexian Fruit Rice Drink","ข้าว + แอปเปิล + ลูกพลัม",0,50,"","","ปลดล็อกสกิลทำอาหาร Lv.6"],["เมนูซิกเนเจอร์","blender","ถ้วยผลไม้เหอเชี่ย","Hexian Fruit Cup","แอปเปิล + ลูกพลัม + เมล่อน",0,50,"","","ปลดล็อกสกิลทำอาหาร Lv.6"],["เมนูซิกเนเจอร์","blender","ถ้วยผลไม้ทัฟเฟ่","Taffea Fruit Cup","ผลกระบองเพชร + อะโวคาโด + มะม่วง",0,50,"","","ปลดล็อกสกิลทำอาหาร Lv.6"],["เมนูซิกเนเจอร์","oven","ขนมปังกระเทียมไส้นมลาวา","Cream Cheese Garlic Bun","กระเทียม [หายาก] + ธัญพืช + นม",1,50,"พรวนดินรวดเร็ว","I","ปลดล็อกสกิลทำอาหาร Lv.5+"],["เมนูซิกเนเจอร์","blender","บลูเบอร์รีฟรุตโบวล์","Blueberry Fruit Bowl","แก้วมังกร + บลูเบอร์รี + นม",0,55,"ส่งต่อความสุข","I","ปลดล็อกสกิลทำอาหาร Lv.6"],["เมนูซิกเนเจอร์","oven","เห็ดและผักผลไม้เสียบไม้","Fruit & Veggie Mushroom Skewers","เห็ด + ผัก + ผลไม้",0,55,"","","ปลดล็อกสกิลทำอาหาร Lv.6"],["เมนูซิกเนเจอร์","oven","ขนมข้าวเหนียวนึ่ง","Steamed Sticky Rice Cake","ธัญพืช + ข้าว + นม",0,55,"ส่งต่อความสุข","I","ปลดล็อกสกิลทำอาหาร Lv.6"],["เมนูซิกเนเจอร์","oven","ป๊อปคอร์นรสผลไม้","Fruity Popcorn","ข้าวโพด + ผลไม้สีแดง + ผลไม้สีเหลือง",0,55,"","","ปลดล็อกสกิลทำอาหาร Lv.6"],["เมนูซิกเนเจอร์","pot","บะหมี่ผลไม้สดชื่น สูตรพิเศษ","Chilled Fruit Noodles - Rare","ผลไม้ + ข้าวสาลี [หายาก]",1,60,"หว่านเต็มแรง","I","ปลดล็อกสกิลทำอาหาร Lv.5+"],["เมนูซิกเนเจอร์","oven","พิซซ่าหน้าปลาย่างมะเขือเทศ","Fried Fish & Tomato Pizza","มะเขือเทศ + ปลา + ข้าวสาลี",0,60,"พลังตกปลา","I","ปลดล็อกสกิลทำอาหาร Lv.5"],["เมนูซิกเนเจอร์","oven","สตรอว์เบอร์รีชอร์ตเค้ก","Strawberry Shortcake","นม + ข้าวสาลี + สตรอว์เบอร์รี",0,60,"ส่งต่อความสุข","I","ปลดล็อกสกิลทำอาหาร Lv.6"],["เมนูซิกเนเจอร์","oven","พิซซ่าหน้าผักสไตล์บ้าน ๆ","Homestyle Veggie Pizza","เห็ด + ข้าวสาลี + แตงกวา",0,60,"พรวนดินรวดเร็ว","I","ปลดล็อกสกิลทำอาหาร Lv.6"],["เมนูซิกเนเจอร์","oven","มะเขือยาวยัดไส้กรุบกรอบ","Crispy Stuffed Eggplant","มะเขือยาว + เนื้อสัตว์ + ธัญพืช",0,60,"","","ปลดล็อกสกิลทำอาหาร Lv.6"],["เมนูซิกเนเจอร์","blender","นมข้าวสาลีกลิ่นผลไม้","Fruity Wheat Milk","ผลไม้ [หายาก] + ข้าวสาลี + นม",1,60,"ส่งต่อความสุข","I","ปลดล็อกสกิลทำอาหาร Lv.5"],["เมนูซิกเนเจอร์","blender","เครื่องดื่มธัญพืชผสมผัก","Veggie Grain Brew","ข้าวสาลี + ผัก [หายาก] + ข้าวสาลี",1,60,"หว่านเต็มแรง","I","ปลดล็อกสกิลทำอาหาร Lv.5"],["เมนูซิกเนเจอร์","blender","นมสตรอว์เบอร์รีกลิ่นดอกไม้","Floral Strawberry Milk","สตรอว์เบอร์รี [หายาก] + ดอกไม้ + นม",1,60,"ส่งต่อความสุข","I","ปลดล็อกสกิลทำอาหาร Lv.6"],["เมนูซิกเนเจอร์","blender","โยเกิร์ตแก้วมังกรผสมมะม่วง","Dragonfruit Mango Yogurt","แก้วมังกร [หายาก] + มะม่วง + นม",1,60,"หว่านเต็มแรง","I","ปลดล็อกสกิลทำอาหาร Lv.6"],["เมนูซิกเนเจอร์","pot","สตูว์รวมมิตรรสกลมกล่อม","Hearty Mixed Stew","เห็ด + ข้าวโพด + ผัก",0,70,"พรวนดินรวดเร็ว","I","ปลดล็อกสกิลทำอาหาร Lv.5+"],["เมนูซิกเนเจอร์","pot","สตูว์ผักรวมมิตร","Braised Hodgepodge","เห็ด + ข้าวโพด [หายาก] + ผัก",1,70,"พรวนดินรวดเร็ว","I","ปลดล็อกสกิลทำอาหาร Lv.6"],["เมนูซิกเนเจอร์","oven","พายเมลอนกลิ่นดอกไม้","Floral Melon Pie","เมล่อน [หายาก] + ข้าวสาลี + ดอกไม้",1,70,"หว่านเต็มแรง","I","ปลดล็อกสกิลทำอาหาร Lv.6"],["เมนูซิกเนเจอร์","pot","ข้าวหน้ามะเขือยาวรสเผ็ด","Spicy Smash-atouille Rice","มะเขือม่วง [หายาก] + พริก + ข้าว",1,70,"หว่านเต็มแรง","I","ปลดล็อกสกิลทำอาหาร Lv.6"],["เมนูซิกเนเจอร์","pot","ไข่ตุ๋นหอยเม่น","Urchin Shell Steamed Egg","หอยเม่น [หายาก] + ปู + ไข่",1,70,"ย่องตัวพลิ้วไหว","I","ปลดล็อกสกิลทำอาหาร Lv.5+"],["เมนูซิกเนเจอร์","pot","ซุปหอยชาก้า","Chakalaka Clam Chowder","พริก + ผัก + หอย [หายาก]",1,70,"พรวนดินรวดเร็ว","I","ปลดล็อกสกิลทำอาหาร Lv.5"],["เมนูซิกเนเจอร์","pot","แร็ปซอสซัลซ่าเผ็ด","Spicy Salsa Wrap","พริก [หายาก] + เนื้อสัตว์ + ธัญพืช",1,70,"หว่านเต็มแรง","I","ปลดล็อกสกิลทำอาหาร Lv.5"],["เมนูซิกเนเจอร์","pot","สลัดแตงกวาอะโวคาโดสุดเฮลตี้","Healthy Cucumber Cabbage Salad","มะเขือเทศ + แตงกวา [หายาก] + กะหล่ำปลี",1,70,"หว่านเต็มแรง","I","ปลดล็อกสกิลทำอาหาร Lv.6"],["เมนูซิกเนเจอร์","pot","ซุปบอชช์หน่อไม้มะเขือเทศ","Bamboo Tomato Borscht","มะเขือเทศ [หายาก] + หน่อไม้ + มันฝรั่ง",1,70,"พรวนดินรวดเร็ว","I","ปลดล็อกสกิลทำอาหาร Lv.6"],["เมนูซิกเนเจอร์","oven","ซูเฟลบลูเบอร์รี","Blueberry Soufflé","บลูเบอร์รี [หายาก] + ข้าวสาลี + นม",1,70,"พรวนดินรวดเร็ว","I","ปลดล็อกสกิลทำอาหาร Lv.6"],["เมนูซิกเนเจอร์","pot","ซุปปลาเคล้าไม้ไผ่","Bamboo Infused Fish Soup","หน่อไม้ + ผัก + ปลา [หายาก]",1,80,"พลังตกปลา","I","ปลดล็อกสกิลทำอาหาร Lv.6"],["เมนูซิกเนเจอร์","pot","ซุปปูใส่หน่อไม้หายาก","Rare Crab & Spring Bamboo Broth","ปู [หายาก] + หน่อไม้ + หน่อไม้",1,80,"ทุบตัดสุดแรง","I","ปลดล็อกสกิลทำอาหาร Lv.6"],["เมนูซิกเนเจอร์","pot","ซุปกะหล่ำปลีอุ่นไม่รู้จบ","Warm Cabbage Stew","กะหล่ำปลี [หายาก] + เนื้อสัตว์ + กระเทียม",1,80,"พรวนดินรวดเร็ว","I","ปลดล็อกสกิลทำอาหาร Lv.6"],["เมนูซิกเนเจอร์","oven","ชุดปลากุ้งหอยเผา","Grilled Seafood Trio","ปลาทะเล [หายาก] + กุ้ง + หอย",1,80,"พลังตกปลา","I","ปลดล็อกสกิลทำอาหาร Lv.5"],["เมนูซิกเนเจอร์","oven","ปิ้งย่างเสียบไม้ลมทะเล","Seabreeze Skewers","สัตว์ทะเล [หายาก] + ผลไม้ + เนื้อสัตว์",1,80,"ย่องตัวพลิ้วไหว","I","ปลดล็อกสกิลทำอาหาร Lv.6"],["เมนูซิกเนเจอร์","pot","ข้าวหน้าปลาประกายคริสตัล","Crystal-Glazed Fish with Rice","ปลาน้ำจืด [หายาก] + ข้าว + ผัก",1,90,"พลังตกปลา","II","ปลดล็อกสกิลทำอาหาร Lv.5"],["เมนูซิกเนเจอร์","pot","ราเมนปลาและผัก","Hearty Fish & Veggie Ramen","ปลา + ผัก + ข้าวสาลี [หายาก]",1,90,"พรวนดินรวดเร็ว","II","ปลดล็อกสกิลทำอาหาร Lv.5+"],["เมนูซิกเนเจอร์","pot","เทมากิซูชิยักษ์","Jumbo Fish Temaki","ปลาทะเล + ผัก + ข้าว [หายาก]",1,90,"พรวนดินรวดเร็ว","II","ปลดล็อกสกิลทำอาหาร Lv.5"],["เมนูซิกเนเจอร์","pot","ซุปกุ้งมังกรซี้ดซ้าด","Zesty Lobster Soup","ผลไม้ + พริก + ล็อบสเตอร์ [หายาก]",1,90,"ย่องตัวพลิ้วไหว","II","ปลดล็อกสกิลทำอาหาร Lv.6"],["เมนูซิกเนเจอร์","oven","พิซซ่าหน้าซีฟู้ดแสนอร่อย","Sea Breeze Pizza","สัตว์ทะเล + ผัก + ข้าวสาลี [หายาก]",1,110,"พรวนดินรวดเร็ว","II","ปลดล็อกสกิลทำอาหาร Lv.5+"],["เมนูซิกเนเจอร์","pot","ปลาทะเลสามเซียนชวนฝัน","Dreamy Fish Trio","ปลาทะเล [ยอดเยี่ยม/ทอง] + เห็ด + มะเขือเทศ",2,130,"พลังตกปลา","III","ปลดล็อกสกิลทำอาหาร Lv.5+"],["เมนูซิกเนเจอร์","pot","งานฉลองผักเลิศรสชวนฝัน","Dreamy Garden's Bounty Feast","หน่อไม้ + ผัก [ยอดเยี่ยม/ทอง] + ดอกไม้",2,140,"พรวนดินรวดเร็ว","II","ปลดล็อกสกิลทำอาหาร Lv.5+"],["เมนูซิกเนเจอร์","oven","บาร์บีคิวกุ้งมังกรกระเทียมชวนฝัน","Dreamy Miracle Garlic Lobster","ล็อบสเตอร์ [ยอดเยี่ยม/ทอง] + ผัก + กระเทียม + หอย",2,140,"ย่องตัวพลิ้วไหว","III","ปลดล็อกสกิลทำอาหาร Lv.5+"],["เมนูซิกเนเจอร์","pot","ปลาแด่การฉลองทูโทนชวนฝัน","Dreamy Ruby & Emerald Fish Feast","ปลาน้ำจืด [ยอดเยี่ยม/ทอง] + ผักสีเขียว + ผักสีแดง",2,140,"พลังตกปลา","III","ปลดล็อกสกิลทำอาหาร Lv.5+"],["เมนูจัดเลี้ยง","blender","ออร์ชาร์ดปาร์ตี้ หมายเลข 1","Orchard Party No. 1","มะม่วง + ลูกพลัม + อะโวคาโด + แอปเปิล",0,90,"","","ปลดล็อกสกิลทำอาหาร Lv.8"],["เมนูจัดเลี้ยง","pot","บะหมี่เค้กข้าวผักและเห็ด","Veggie & Mushroom Rice Cake Noodles","ข้าวสาลี + ข้าว + เห็ด + ผัก",0,90,"ทุบตัดสุดแรง","I","ปลดล็อกสกิลทำอาหาร Lv.8"],["เมนูจัดเลี้ยง","oven","โมจิผลไม้สามรส","Fruity Rice Cake Trio","ข้าว [หายาก] + ผลไม้สีเขียว + ผลไม้สีแดง + ผลไม้สีเหลือง",1,100,"หว่านเต็มแรง","II","ปลดล็อกสกิลทำอาหาร Lv.8"],["เมนูจัดเลี้ยง","pot","ข้าวหน้าผลไม้รวมสีรุ้ง","Rainbow Fruit Rice Bowl","ผลไม้สีเหลือง + ผลไม้สีเขียว + ผลไม้สีแดง + ธัญพืช [หายาก]",1,110,"ส่งต่อความสุข","II","ปลดล็อกสกิลทำอาหาร Lv.8"],["เมนูจัดเลี้ยง","pot","สตูว์กุ้งมังกรอบลมทะเล","Dreamy Seabreeze Lobster Stew","ล็อบสเตอร์ [หายาก] + ปลาน้ำจืด + หอย + เห็ด",1,120,"พลังตกปลา","II","ปลดล็อกสกิลทำอาหาร Lv.8"],["เมนูจัดเลี้ยง","oven","ข้าวอบผักสามสี","Tricolor Veggie Rice Bake","ธัญพืช [หายาก] + ผักสีเขียว + ผักสีแดง + ผักสีเหลือง",1,120,"พรวนดินรวดเร็ว","II","ปลดล็อกสกิลทำอาหาร Lv.8"],["เมนูจัดเลี้ยง","oven","สตรอว์เบอร์รีชอร์ตเค้กชวนฝัน","Dreamy Strawberry Shortcake","นม + นม + ข้าวสาลี + สตรอว์เบอร์รี Dreamcrown [ยอดเยี่ยม/ทอง]",2,130,"","","ปลดล็อกสกิลทำอาหาร Lv.8"],["เมนูจัดเลี้ยง","oven","กุ้งย่างผลไม้ชวนฝัน","Dreamy Grilled Shrimp with Fruit","ผลไม้ [ยอดเยี่ยม/ทอง] + ผลไม้ + กุ้ง + ล็อบสเตอร์",2,150,"ย่องตัวพลิ้วไหว","II","ปลดล็อกสกิลทำอาหาร Lv.8"],["เมนูจัดเลี้ยง","pot","ข้าวผัดผักสูตรคุณยาย","Granny's Veggie Fried Rice","แครอท + มะเขือเทศ + กะหล่ำปลี + ธัญพืช [ยอดเยี่ยม/ทอง]",2,160,"พรวนดินรวดเร็ว","II","ปลดล็อกสกิลทำอาหาร Lv.8"],["เมนูจัดเลี้ยง","pot","ข้าวผัดทองคำ","Dreamy Golden Fried Rice","เนื้อสัตว์ + ไข่ + ผัก + ข้าว Dreamcrown [ยอดเยี่ยม/ทอง]",2,170,"พรวนดินรวดเร็ว","III","ปลดล็อกสกิลทำอาหาร Lv.8"],["เมนูจัดเลี้ยง","pot","งานฉลองกุ้งปลาริมฝั่งชวนฝัน","Dreamy Coast Seafood Feast","กุ้ง [ยอดเยี่ยม/ทอง] + ปลา + ผัก + เห็ด",2,170,"ย่องตัวพลิ้วไหว","III","ปลดล็อกสกิลทำอาหาร Lv.8"],["เมนูจัดเลี้ยง","pot","สตูว์ซีฟู้ดชวนฝัน","Dreamy Shellfish & Seafood Platter","ล็อบสเตอร์ + เห็ด + ปู + หอย [ยอดเยี่ยม/ทอง]",2,170,"ย่องตัวพลิ้วไหว","III","ปลดล็อกสกิลทำอาหาร Lv.8"],["เมนูจัดเลี้ยง","oven","พายนักเดินทางชวนฝัน","Dreamy Stargazy Blueberry Pie","ปลา + ข้าวสาลี + หอย + บลูเบอร์รี Dreamcrown [ยอดเยี่ยม/ทอง]",2,170,"ทุบตัดสุดแรง","III","ปลดล็อกสกิลทำอาหาร Lv.8"],["เมนูจัดเลี้ยง","pot","ซูชิปลาชวนฝัน","Dreamy Fresh-Catch Sushi","ปลา [ยอดเยี่ยม/ทอง] + ข้าว + ข้าว + ผัก",2,180,"พลังตกปลา","III","ปลดล็อกสกิลทำอาหาร Lv.8"],["เมนูจัดเลี้ยง","pot","บะหมี่ซุปมะเขือเทศชวนฝัน","Dreamy Tomato Noodle Soup","กระเทียม + ข้าวสาลี + นม + มะเขือเทศ Dreamcrown [ยอดเยี่ยม/ทอง]",2,190,"พรวนดินรวดเร็ว","III","ปลดล็อกสกิลทำอาหาร Lv.8"],["งานฉลองสุดอัศจรรย์","blender","งานฉลองสุดอัศจรรย์: พั้นช์ถังไม้","Miracle Feast: Barrel Punch","เครื่องดื่มใดก็ได้ (สุ่มติดปาฏิหาริย์เมื่อทำอาหาร Lv.4+)",2,180,"","","สุ่มติดอัปเกรดปาฏิหาริย์"],["งานฉลองสุดอัศจรรย์","pot","งานฉลองสุดอัศจรรย์: ผัดไฟลุก","Miracle Feast: Blazing Stir-Fry","อาหารประเภทผัด (สุ่มติดปาฏิหาริย์เมื่อทำอาหาร Lv.4+)",2,180,"","","สุ่มติดอัปเกรดปาฏิหาริย์"],["งานฉลองสุดอัศจรรย์","pot","งานฉลองสุดอัศจรรย์: ข้าวพูนจาน","Miracle Feast: Bountiful Rice","อาหารจานข้าว (สุ่มติดปาฏิหาริย์เมื่อทำอาหาร Lv.4+)",2,180,"","","สุ่มติดอัปเกรดปาฏิหาริย์"],["งานฉลองสุดอัศจรรย์","pot","งานฉลองสุดอัศจรรย์: ซุปหม้อดิน","Miracle Feast: Claypot Soup","อาหารประเภทซุป (สุ่มติดปาฏิหาริย์เมื่อทำอาหาร Lv.4+)",2,180,"","","สุ่มติดอัปเกรดปาฏิหาริย์"],["งานฉลองสุดอัศจรรย์","oven","งานฉลองสุดอัศจรรย์: หอคอยของหวาน","Miracle Feast: Dessert Tower","ของหวานใดก็ได้ (สุ่มติดปาฏิหาริย์เมื่อทำอาหาร Lv.4+)",2,180,"","","สุ่มติดอัปเกรดปาฏิหาริย์"],["งานฉลองสุดอัศจรรย์","pot","งานฉลองสุดอัศจรรย์: ชามทอดสีทอง","Miracle Feast: Golden Fry Bowl","อาหารประเภททอด (สุ่มติดปาฏิหาริย์เมื่อทำอาหาร Lv.4+)",2,180,"","","สุ่มติดอัปเกรดปาฏิหาริย์"],["งานฉลองสุดอัศจรรย์","oven","งานฉลองสุดอัศจรรย์: บาร์บีคิวเสียบไม้ยักษ์","Miracle Feast: Mega Skewer","อาหารประเภทย่าง (สุ่มติดปาฏิหาริย์เมื่อทำอาหาร Lv.4+)",2,180,"","","สุ่มติดอัปเกรดปาฏิหาริย์"],["งานฉลองสุดอัศจรรย์","pot","งานฉลองสุดอัศจรรย์: สตูว์มหาศาล","Miracle Feast: Stew","อาหารประเภทสตูว์ (สุ่มติดปาฏิหาริย์เมื่อทำอาหาร Lv.4+)",2,180,"","","สุ่มติดอัปเกรดปาฏิหาริย์"],["เมนูลึกลับ","all","เมนูลึกลับ 4 ชนิด","Mysterious Dish / Tea / Juice / Baked Treat","วัตถุดิบที่ไม่เข้าพวก / สูตรผิดพลาด",0,10,"รสชาติลึกลับ","","รวม 4 เมนูใน Omnidex"]],"icons":{"flowers":{},"recipes":{},"crops":{}},"built":"2026-12-08","dataDate":"2026-12-08"};
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let LS={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+// theme
+(function(){const t=LS.get('ppkg-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.dataset.theme=t;
+ $('#themeBtn').onclick=()=>{const n=document.documentElement.dataset.theme==='dark'?'light':'dark';document.documentElement.dataset.theme=n;LS.set('ppkg-theme',n)}})();
+$('#dd').textContent=D.dataDate;$('#bd').textContent=D.built;
+const HEX={White:'#fff',Yellow:'#f6d94c','Golden Yellow':'#e5b53a',Teal:'#2aa7a0',Mauve:'#a78bb5','Black Velvet':'#2a2326',Purple:'#8a5cc7',Blush:'#f6cbbd',Red:'#d33a3a',Lavender:'#b9a7e8',Dawn:'#f5b38d','Sky Blue':'#8ecbf1',Pink:'#f08cb5',Orange:'#f08a2e'};
+const hex=c=>HEX[c]||'#e8dcd0';
+const SPEMO={Lily:'🌺','King Protea':'🌸',Petunia:'🌸'};
+const icKey=(sp,c)=>c+' '+(sp.en==='Purple Stock'?'Stock':sp.en);
+function fIcon(sp,c){const u=D.icons.flowers[icKey(sp,c)];return u?`<img src="${u}" alt="">`:`<i class="sw" style="background:${hex(c)}"></i>`}
+const SP={};D.species.forEach(s=>SP[s.en]=s);
+const st={lay:{},sim:{},page:'flower',sp:D.species[0].en,bag:[],tgt:[],cook:{own:{},tab:'now',sort:'def'}};
+
+/* ---------- Page 1: reverse flower mixing ---------- */
+function solve(sp,bagArr,targets){
+ const bag=new Set(bagArr),need={};
+ Object.keys(sp.colors).forEach(c=>{need[c]=bag.has(c)?new Set():sp.base.includes(c)?new Set([c]):null});
+ let ch=true,g=0;
+ while(ch&&g++<60){ch=false;for(const r of sp.rec){if(bag.has(r.res))continue;const a=need[r.p1],b=need[r.p2];if(!a||!b)continue;
+  const u=new Set([...a,...b]),cur=need[r.res];if(!cur||u.size<cur.size){need[r.res]=u;ch=true}}}
+ const acquire=new Set(),eff=new Set(bag);
+ targets.forEach(t=>{if(need[t])need[t].forEach(c=>{acquire.add(c);eff.add(c)})});
+ const depth={},best={};eff.forEach(c=>depth[c]=0);ch=true;g=0;
+ while(ch&&g++<60){ch=false;for(const r of sp.rec){if(depth[r.p1]==null||depth[r.p2]==null)continue;
+  const d=Math.max(depth[r.p1],depth[r.p2])+1;if(depth[r.res]==null||d<depth[r.res]){depth[r.res]=d;best[r.res]=r;ch=true}}}
+ const steps=new Map();
+ const walk=c=>{if(depth[c]==null||depth[c]===0||steps.has(c))return;const r=best[c];steps.set(c,{...r,day:depth[c]});walk(r.p1);walk(r.p2)};
+ const done=[],impossible=[];
+ targets.forEach(t=>{if(bag.has(t))done.push(t);else if(depth[t]==null)impossible.push(t);else walk(t)});
+ const list=[...steps.values()].sort((a,b)=>a.day-b.day);
+ return{steps:list,acquire:[...acquire],done,impossible,days:list.length?Math.max(...list.map(s=>s.day)):0};
+}
+const TN=['สีพื้นฐาน','ระดับน้ำเงิน','ระดับม่วง','ระดับทอง'],TD=['⚪','🔵','🟣','🟡'];
+const cname=(sp,c)=>sp.colors[c]||c;
+const chip=(sp,c,cls,attr)=>`<span class="chip ${cls||''}" ${attr||''}>${fIcon(sp,c)}${esc(cname(sp,c))}</span>`;
+const LAYOUTS={
+ checker:{name:'ลายหมากรุกสีเดียว 3×5',ic:'♟️',rows:3,cols:5,hint:'สำหรับพ่อแม่สีเดียวกัน ปลูกสลับฟันปลา ทุกต้นมีช่องว่างติดรอบ 4 ทิศ',cells:['A','_','A','_','A','_','A','_','A','_','A','_','A','_','A']},
+ pairs:{name:'สองสีแยกคู่ มีช่องว่างรอบด้าน 3×5',ic:'👫',rows:3,cols:5,hint:'สำหรับพ่อแม่ต่างสี วางเป็นคู่ A+B เว้นแถวกลางและข้างแปลงให้ว่าง กันเกสรปนข้ามคู่',cells:['A','B','_','A','B','_','_','_','_','_','B','A','_','B','A']},
+ core:{name:'ล้อมดอกหายาก 1 ต้น 3×3',ic:'💎',rows:3,cols:3,hint:'วางดอกหายาก (R) 1 ต้นตรงกลาง ล้อมด้วยพ่อพันธุ์ A 4 ทิศ มุมทั้ง 4 ว่างไว้ให้ดอกใหม่งอก',cells:['_','A','_','A','R','A','_','A','_']}
+};
+const TIERLBL=[['Common','ระดับสีพื้นฐาน','r0'],['Rare','ระดับน้ำเงิน','r2'],['Epic','ระดับม่วง','r3'],['Legendary','ระดับทอง','r4']];
+const tierTxt=(sp,c)=>{const t=sp.tier[c];return t==null||!TIERLBL[t]?'ยังไม่มีข้อมูล':TIERLBL[t][0]+' ('+TIERLBL[t][1]+')'};
+const tierCls=(sp,c)=>{const t=sp.tier[c];return t==null||!TIERLBL[t]?'rn':TIERLBL[t][2]};
+function mkPlan(sp,r){
+ const idx={};r.steps.forEach((s,i)=>idx[s.res]=i);
+ return r.steps.map((s,i)=>{
+  const same=s.p1===s.p2,mx=Math.max(sp.tier[s.p1],sp.tier[s.p2]);
+  const opts=same?['checker']:['pairs','core'];
+  const rec=same?'checker':mx>=2?'core':'pairs';
+  const pick=st.lay[sp.en+'|'+s.res];const key=opts.includes(pick)?pick:rec;
+  const rarer=sp.tier[s.p2]>sp.tier[s.p1]?s.p2:s.p1,other=rarer===s.p1?s.p2:s.p1;
+  const map=key==='core'?{A:other,R:rarer}:{A:s.p1,B:s.p2};
+  const L=LAYOUTS[key],cnt={};L.cells.forEach(c=>{if(c!=='_')cnt[c]=(cnt[c]||0)+1});
+  const src=c=>idx[c]!=null&&idx[c]<i?'ได้จากขั้นที่ '+(idx[c]+1):st.bag.includes(c)?'มีอยู่แล้ว':'ต้องหามาก่อน — '+BASEWHY;
+  return{i,s,opts,rec,key,map,L,cnt,empty:L.cells.filter(c=>c==='_').length,fromA:src(s.p1),fromB:src(s.p2),simKey:sp.en+'|'+s.res+'|'+key};
+ });
+}
+const NAMEDIFF={'Purple Stock|Dusty Stock':'Game8 ใช้ชื่อ Black Velvet Stock','Moss Rose|Alpenglow':'Game8 ใช้ชื่อ Sunset / Pink Sunset','Moss Rose|Amberglow':'Game8 ใช้ชื่อ Sunset / Pink Sunset'};
+const BASEWHY='เป็นสีพื้นฐาน ไม่มีสูตรผสม ต้องหามาจากการเก็บ/ซื้อเมล็ด (Game8: Gathering)';
+const priceTxt=v=>v==null?'ยังไม่มีข้อมูลราคา':'ราคาตามชีต '+v+' (หน่วยยังไม่ยืนยัน)';
+const stepNote=n=>{const m=(n||'').match(/\((ได้สีย้อม[^)]*)\)/);return m?m[1]:''};
+const WATER='รดน้ำทุกวัน ระบบรีเซ็ต 05:00 น. แล้วจึงสุ่มงอก → ดอกใหม่มีโอกาสโผล่หลังรีเซ็ตรอบถัดไป (วันถัดไป) แต่ไม่การันตี และแหล่งข้อมูลไม่มีตัวเลขโอกาส';
+function gridHtml(sp,p){
+ const sim=st.sim[p.simKey]||[];
+ return`<div class="plot" style="--cols:${p.L.cols};grid-template-columns:repeat(${p.L.cols},64px)">`+p.L.cells.map((c,i)=>{
+  if(c==='_'){const on=sim.includes(i);return`<div class="cell empty ${on?'sprout':''}" data-cellsim="${esc(p.simKey)}:${i}" title="ช่องว่าง: จุดที่ดอกใหม่มีโอกาสเกิด">${on?fIcon(sp,p.s.res)+'<span class="spark">✨</span>':'<span class="mut">ว่าง</span>'}</div>`}
+  return`<div class="cell">${fIcon(sp,p.map[c])}<b>${c}</b></div>`}).join('')+`</div>`;
+}
+function blockHtml(sp,p,n){
+ const s=p.s,leg=Object.keys(p.cnt).map(k=>`<span class="chip">${fIcon(sp,p.map[k])}<b>${k}</b> = ${esc(cname(sp,p.map[k]))} × ${p.cnt[k]} ต้น</span>`).join('');
+ const lays=p.opts.length>1?`<div class="chips" style="margin:6px 0">${p.opts.map(k=>`<span class="chip pick ${p.key===k?'on':''}" data-lay="${esc(sp.en+'|'+s.res+':'+k)}">${LAYOUTS[k].ic} ${LAYOUTS[k].name}${p.rec===k?' · แนะนำ':''}</span>`).join('')}</div>`:'';
+ return`<div class="panel"><h3><span class="day">ขั้นที่ ${p.i+1}</span> ผสม ${chip(sp,s.p1)} + ${chip(sp,s.p2)} → ${chip(sp,s.res)}</h3>
+ <div class="mut">พ่อพันธุ์ ${esc(cname(sp,s.p1))} + แม่พันธุ์ ${esc(cname(sp,s.p2))} → ได้ ${esc(cname(sp,s.res))} · ${tierTxt(sp,s.res)} · ${priceTxt(s.price)}${stepNote(s.note)?' · '+esc(stepNote(s.note)):''}</div>
+ ${NAMEDIFF[sp.en+'|'+s.res]?`<div class="warn">⚠ ชื่อสีนี้ในชีตต่างจาก Game8 (${NAMEDIFF[sp.en+'|'+s.res]}) ตรวจสูตรตรงกับ Game8 ไม่ได้</div>`:''}
+ <p class="mut">${esc(cname(sp,s.p1))}: ${p.fromA}${s.p1!==s.p2?' · '+esc(cname(sp,s.p2))+': '+p.fromB:''}</p>
+ ${lays}<p class="mut">💡 ${p.L.hint}</p>
+ <div class="plotwrap">${gridHtml(sp,p)}<div><div class="chips">${leg}<span class="chip">${fIcon(sp,s.res)}✨ ${esc(cname(sp,s.res))} (ดอกใหม่) เกิดได้ในช่องว่าง ${p.empty} ช่อง</span></div>
+ <p class="small">🌱 <b>ปลูก:</b> ${Object.keys(p.cnt).map(k=>esc(cname(sp,p.map[k]))+' '+p.cnt[k]+' ต้น').join(' + ')} ตามตำแหน่ง A/B/R ในผัง</p>
+ <p class="small">💧 <b>รดน้ำ:</b> ${WATER}</p>
+ <p class="small">📍 <b>จุดที่ดอกใหม่มีโอกาสเกิด:</b> ช่อง "ว่าง" ทั้ง ${p.empty} ช่อง รอบต้นพ่อแม่พันธุ์ (กฎ: ในระยะ 8 ช่อง และเว้นว่างอย่างน้อย 1 ช่อง) ไม่มีตัวเลขเปอร์เซ็นต์ต่อช่องในแหล่งข้อมูล</p>
+ <div class="row"><button class="btn" data-simgo="${esc(p.simKey)}:${p.empty}">💧 รดน้ำ + สุ่มงอก (จำลอง)</button><button class="btn" data-simclr="${esc(p.simKey)}">ล้างผัง</button><span class="mut">แตะช่องว่างเพื่อลองวางเอง · งอก ${(st.sim[p.simKey]||[]).length}/${p.empty}</span></div></div></div></div>`;
+}
+function planSection(sp,r){
+ const plan=mkPlan(sp,r);if(!plan.length)return'';
+ let h=`<section class="card" id="planSec"><h2>🗺️ วางแผนปลูกสีเป้าหมาย</h2>
+ ${r.acquire.length?`<div class="warn">🌱 <b>ต้องหามาก่อนเริ่มขั้นที่ 1:</b> ${r.acquire.map(c=>chip(sp,c)).join(' ')}<br>${BASEWHY} · แหล่งตามชีต: ${esc(sp.src)}</div>`:''}
+ <ol class="steps">${plan.map(p=>`<li><span class="day">ขั้นที่ ${p.i+1}</span> ผสม ${chip(sp,p.s.p1)} + ${chip(sp,p.s.p2)} → ${chip(sp,p.s.res)}</li>`).join('')}</ol>
+ <div class="row"><button class="btn pri" id="saveImg">📷 บันทึกเป็นรูปภาพ</button><span class="mut" id="saveMsg"></span></div>
+ ${plan.map((p,i)=>blockHtml(sp,p,i)).join('')}
+ <div class="warn">กฎจากแหล่งข้อมูล (ชีต/Game8): ชนิดเดียวกันเท่านั้น · วางพ่อแม่พันธุ์ในระยะ 8 ช่อง · เว้นว่างอย่างน้อย 1 ช่อง · รดน้ำทุกวัน รีเซ็ต 05:00 · ให้เพื่อน/เพื่อนบ้านช่วยรดน้ำเพิ่มโอกาสติดสีใหม่ · ห้ามเก็บดอกหายาก (เก็บซ้ำแล้วเสื่อมเป็นสีธรรมดา)</div></section>`;
+ return h;
+}
+function pageFlower(){
+ const sp=SP[st.sp];
+ let h=`<section class="card"><h2>เลือกชนิดดอกไม้ <span class="mut">(${D.species.length} ชนิด)</span></h2><div class="chips">${D.species.map(s=>`<button type="button" class="chip pick big ${s.en===st.sp?'on':''}" data-sp="${esc(s.en)}">${fIcon(s,s.base[0])}${esc(s.th)}${s.uncertain?' <span class="tag w">⚠ ไม่แน่นอน</span>':''}</button>`).join('')}</div>
+ <details class="more"><summary>📍 แหล่งสีพื้นฐาน</summary><p class="mut">${esc(sp.src)}</p></details></section>`;
+ if(sp.uncertain){
+  h+=`<section class="card"><h2>${esc(sp.th)} <span class="tag w">⚠ ข้อมูลยังไม่แน่นอน</span></h2>
+  <div class="warn">ชีตระบุว่า "รอยืนยันสูตรผสม" จึงยังไม่มีสูตรผสมของพิทูเนีย แสดงเฉพาะ 6 สีและราคาที่มีในสมุด Omnidex เท่านั้น ห้ามถือเป็นสูตรยืนยันแล้ว</div>
+  <div class="chips">${Object.keys(sp.colors).map(c=>`<span class="chip ${tierCls(sp,c)}">${fIcon(sp,c)}${esc(sp.colors[c])} · ${esc(priceTxt(sp.price[c]))} <span class="tag">${tierTxt(sp,c)}</span></span>`).join('')}</div></section>`;
+  return h;
+ }
+ const all=Object.keys(sp.colors);
+ const sorted=all.slice().sort((a,b)=>(sp.tier[a]-sp.tier[b])||((sp.price[a]||0)-(sp.price[b]||0)));
+ h+=`<section class="card"><h2>1) สีที่มีอยู่แล้ว</h2><div class="chips">${all.map(c=>chip(sp,c,'pick '+(st.bag.includes(c)?'on':''),`data-bag="${esc(c)}"`)).join('')}</div>
+ <h2 style="margin-top:12px">2) สีที่ต้องการ <span class="mut">(เลือก 1 สี)</span></h2>
+ <div class="chips">${sorted.map(c=>`<button type="button" class="chip pick tgt ${tierCls(sp,c)} ${st.tgt.includes(c)?'on':''}" data-tgt="${esc(c)}">${fIcon(sp,c)}${esc(cname(sp,c))} <span class="tag">${tierTxt(sp,c)}</span></button>`).join('')}</div>
+ <div class="legend">${TIERLBL.map(t=>`<span class="chip ${t[2]}">${t[0]}</span>`).join('')}<span class="chip rn">ยังไม่มีข้อมูล</span></div>
+ <details class="more"><summary>ℹ️ ดูคำอธิบายระดับสี</summary><p class="mut">ชีตแบ่งระดับสี 4 ขั้น (สีพื้นฐาน → น้ำเงิน → ม่วง → ทอง) แสดงเป็นชื่อ Common / Rare / Epic / Legendary ตามลำดับ · Uncommon และ Mythic ยังไม่มีในข้อมูลเกม จึงไม่ถูกใช้ · ไม่ใช่เปอร์เซ็นต์โอกาสเกิด</p></details></section>`;
+ if(st.tgt.length){
+  const r=solve(sp,st.bag,st.tgt);
+  h+=`<section class="card"><h2>ผลลัพธ์</h2>`;
+  if(r.done.length)h+=`<p>✅ มีอยู่แล้ว: ${r.done.map(c=>esc(cname(sp,c))).join(', ')}</p>`;
+  if(r.impossible.length)h+=`<div class="warn">❌ ทางนี้ไม่มีในข้อมูล: ${r.impossible.map(c=>esc(cname(sp,c))).join(', ')} — ไม่มีสูตรผสมที่ไปถึงสีนี้จากสีที่มีอยู่หรือสีพื้นฐานของชนิดนี้ (ไม่เติมขั้นที่ไม่มีหลักฐาน)</div>`;
+  if(r.acquire.length)h+=`<h3>ต้องหามาก่อน (ไม่มีสูตรผสม)</h3><div class="chips">${r.acquire.map(c=>chip(sp,c)).join('')}</div><p class="mut">${BASEWHY} · แหล่งตามชีต: ${esc(sp.src)}</p>`;
+  h+=`<p class="mut">ลำดับการผสมและผังปลูกอยู่ในส่วน "วางแผนปลูกสีเป้าหมาย" ด้านล่าง</p></section>`;
+  h+=planSection(sp,r);
+ }
+ return h;
+}
+// ---- save plan as PNG (canvas only, no external libs) ----
+function wrap(ctx,t,w){const out=[];let cur='';for(const ch of t){if(ctx.measureText(cur+ch).width>w&&cur){out.push(cur);cur=ch}else cur+=ch}if(cur)out.push(cur);return out}
+function loadImg(u){return new Promise(res=>{if(!u)return res(null);const i=new Image();i.onload=()=>res(i);i.onerror=()=>res(null);i.src=u})}
+async function exportPlan(){
+ const sp=SP[st.sp],r=solve(sp,st.bag,st.tgt),plan=mkPlan(sp,r);if(!plan.length)return null;
+ const W=900,P=24,F='system-ui,"Noto Sans Thai","Sarabun",sans-serif';
+ const imgs={};for(const c of Object.keys(sp.colors))imgs[c]=await loadImg(D.icons.flowers[icKey(sp,c)]);
+ const c=document.createElement('canvas');c.width=W;const m=c.getContext('2d');
+ // pass 1 height
+ const layoutH=p=>Math.max(p.L.rows*68+8,110);
+ const notes=p=>[ '💧 '+WATER,'📍 ช่องว่างทั้ง '+p.empty+' ช่อง = จุดที่ดอกใหม่มีโอกาสเกิด (ระยะ 8 ช่อง เว้นว่าง ≥1 ช่อง) ไม่มีตัวเลขโอกาสในแหล่งข้อมูล'];
+ m.font='14px '+F;
+ let H=P+84;
+ const blocks=plan.map(p=>{const lines=notes(p).flatMap(t=>wrap(m,t,W-2*P));return{p,lines,h:34+layoutH(p)+lines.length*20+24}});
+ blocks.forEach(b=>H+=b.h);H+=60;
+ c.height=H;
+ m.fillStyle='#fdf6ee';m.fillRect(0,0,W,H);m.textBaseline='top';
+ m.fillStyle='#4a3b2f';m.font='bold 22px '+F;m.fillText('Petit Planet · แผนปลูก '+sp.th+' ('+sp.en+')',P,P);
+ m.font='14px '+F;m.fillStyle='#8a7766';m.fillText('สีเป้าหมาย: '+st.tgt.map(t=>cname(sp,t)+' ('+tierTxt(sp,t)+')').join(', '),P,P+34);
+ if(r.acquire.length){m.fillStyle='#b7791f';m.fillText('ต้องหามาก่อน (ไม่มีสูตรผสม): '+r.acquire.map(c=>cname(sp,c)).join(', '),P,P+54)}
+ let y=P+84;
+ for(const b of blocks){
+  const p=b.p,s=p.s;
+  m.fillStyle='#fff';m.strokeStyle='#efe0d0';m.lineWidth=1;m.beginPath();m.roundRect(P/2,y,W-P,b.h-8,12);m.fill();m.stroke();
+  m.fillStyle='#e0708f';m.font='bold 16px '+F;m.fillText('ขั้นที่ '+(p.i+1),P,y+10);
+  m.fillStyle='#4a3b2f';m.fillText('ผสม '+cname(sp,s.p1)+' + '+cname(sp,s.p2)+' → '+cname(sp,s.res)+'  ('+tierTxt(sp,s.res)+(s.price!=null?', ราคาชีต '+s.price:'')+')',P+150,y+10);
+  const gy=y+40;
+  p.L.cells.forEach((cell,i)=>{const x=P+(i%p.L.cols)*68,yy=gy+Math.floor(i/p.L.cols)*68;
+   m.fillStyle=cell==='_'?'#fff3d6':'#e6f4ea';m.fillRect(x,yy,64,64);m.strokeStyle='#d8c8b8';m.strokeRect(x,yy,64,64);
+   if(cell==='_'){m.fillStyle='#b7791f';m.font='13px '+F;m.fillText('ว่าง',x+20,yy+24)}
+   else{const col=p.map[cell],im=imgs[col];if(im)m.drawImage(im,x+12,yy+6,40,40);else{m.fillStyle=hex(col);m.beginPath();m.arc(x+32,yy+26,16,0,7);m.fill();m.stroke()}
+    m.fillStyle='#4a3b2f';m.font='bold 14px '+F;m.fillText(cell,x+28,yy+46)}});
+  const lx=P+p.L.cols*68+16;let ly=gy;m.font='14px '+F;m.fillStyle='#4a3b2f';
+  Object.keys(p.cnt).forEach(k=>{m.fillText(k+' = '+cname(sp,p.map[k])+' × '+p.cnt[k]+' ต้น',lx,ly);ly+=22});
+  m.fillText('✨ ดอกใหม่ ('+cname(sp,s.res)+') เกิดในช่อง "ว่าง" '+p.empty+' ช่อง',lx,ly);ly+=22;
+  m.fillStyle='#8a7766';wrap(m,p.L.name,W-lx-P).forEach(t=>{m.fillText(t,lx,ly);ly+=20});
+  let ny=gy+layoutH(p)+8;m.fillStyle='#8a7766';b.lines.forEach(t=>{m.fillText(t,P,ny);ny+=20});
+  y+=b.h;
+ }
+ m.fillStyle='#8a7766';m.font='12px '+F;m.fillText('ที่มา: Game8 และชีต "อะไรใน Petit Planet" · ข้อมูล '+D.dataDate+' · ข้อมูลอาจเปลี่ยนเมื่อมีอัปเดตเกม',P,H-40);
+ m.fillText('สร้างจาก Petit Planet ห้องครัวและสวนดอกไม้ (แฟนเมด ไม่เกี่ยวข้องกับผู้พัฒนาเกม)',P,H-22);
+ return new Promise(res=>c.toBlob(b=>res(b),'image/png'));
+}
+
+/* ---------- Page 2: cooking ---------- */
+const GROUPS={
+ 'ผลไม้':['สับปะรด','แอปเปิล','ลูกพลัม','มะม่วง','เมล่อน','บลูเบอร์รี','สตรอว์เบอร์รี','อะโวคาโด','แก้วมังกร','ผลกระบองเพชร'],
+ 'ผัก':['แครอท','มันฝรั่ง','มะเขือเทศ','แตงกวา','กะหล่ำปลี','มะเขือม่วง','มะเขือยาว','พริก','กระเทียม','หน่อไม้'],
+ 'ธัญพืช':['ข้าวสาลี','ข้าว','ข้าวโพด'],
+ 'ปลา':['ปลาทะเล','ปลาน้ำจืด'],
+ 'สัตว์ทะเล':['ปลา','ปลาทะเล','ปลาน้ำจืด','หอย','หอยเม่น','กุ้ง','ปู','ล็อบสเตอร์']
+};
+const SECTIONS=[['🍎 ผลไม้',GROUPS['ผลไม้']],['🥕 ผักและเครื่องปรุง',GROUPS['ผัก']],['🌾 ธัญพืช',GROUPS['ธัญพืช']],['🥛 นม ไข่ เนื้อ เห็ด ดอกไม้',['นม','ไข่','เนื้อสัตว์','เห็ด','ดอกไม้']],['🐟 ของทะเล',['ปลา','ปลาทะเล','ปลาน้ำจืด','หอย','หอยเม่น','กุ้ง','ปู','ปูเสฉวน','ล็อบสเตอร์']]];
+const SKIP=/สุ่มติด|^อาหาร|^เครื่องดื่ม|^ของหวาน|วัตถุดิบที่ไม่/;
+function parseRecipe(r){
+ const raw=r[4];if(SKIP.test(raw))return null;
+ const slots=[];let depth=0,cur='';
+ for(const ch of raw){if(ch==='(')depth++;if(ch===')')depth--;if(ch==='+'&&depth===0){slots.push(cur);cur=''}else cur+=ch}
+ slots.push(cur);
+ let altNote=false;
+ const parsed=slots.map(s=>s.trim()).filter(Boolean).map(s=>{
+  const rarity=(s.match(/\[([^\]]*)\]/)||[])[1]||'';
+  if(/\(/.test(s))altNote=true;
+  let t=s.replace('ผลไม้สีฟ้า/น้ำเงิน','ผลไม้สีฟ้า/ผลไม้สีน้ำเงิน').replace(/\[[^\]]*\]/g,'').replace(/\([^)]*\)?/g,'').replace(/Dreamcrown/g,'').trim();
+  const alts=t.split(/\/|หรือ/).map(x=>x.trim()).filter(Boolean);
+  return{alts,rarity,drm:/Dreamcrown/.test(s)};
+ }).filter(s=>s.alts.length);
+ return{slots:parsed,altNote};
+}
+const COOK=D.recipes.map((r,i)=>({r,p:parseRecipe(r)})).filter(x=>x.p);
+const SKIPPED=D.recipes.length-COOK.length;
+const CATNAMES=new Set(Object.keys(GROUPS));
+const known=new Set(SECTIONS.flatMap(s=>s[1]));
+const OTHERS=[...new Set(COOK.flatMap(x=>x.p.slots.flatMap(s=>s.alts)))].filter(t=>!known.has(t)&&!CATNAMES.has(t)).sort();
+function satisfy(alt,own){ // returns 0 no, 1 exact, 2 via category assumption
+ if(own[alt])return 1;
+ const g=GROUPS[alt];if(g&&g.some(x=>own[x]))return 2;
+ return 0;
+}
+function slotState(slot,own){let best=0;for(const a of slot.alts){const v=satisfy(a,own);if(v===1)return 1;if(v===2)best=2}return best}
+function rIcon(r){const u=D.icons.recipes[r[3]];return u?`<img src="${u}" alt="">`:`<span class="em">${r[1]==='oven'?'🔥':r[1]==='blender'?'🥤':'🍲'}</span>`}
+const EQN={pot:'🍲 หม้อ',oven:'🔥 เตาอบ',blender:'🥤 เครื่องปั่น',all:'🍽️ ทุกอุปกรณ์'};
+const SORTS=[['def','คงลำดับเริ่มต้น'],['eDesc','พลังงาน สูง-ต่ำ'],['eAsc','พลังงาน ต่ำ-สูง'],['pDesc','ราคาโดยประมาณ สูง-ต่ำ'],['pAsc','ราคาโดยประมาณ ต่ำ-สูง']];
+// sellTier (10/20/50 Dough, coarse, fan data meowdb.com, unverified) matched by exact English name; null = no data
+const SELLTIER={"aromatic fruit tea":10,"baked rice pudding":10,"blissful floral & fruit tea":10,"catch of the day soup":10,"country-style congee":10,"crab & clam stir-fry":10,"dazzling juice":10,"field & orchard salad":10,"fish baked clay pot rice":10,"fruit & veggie juice":10,"fried fish & tomato pizza":10,"full sail shrimp & fish soup":10,"grain porridge":10,"grilled fish & veggies":10,"hexian rice & wheat milk":10,"mushroom & fish broth":10,"mushroom soup":10,"sea urchin lobster bisque":10,"seafood congee":10,"spring noodle soup":10,"steamed seafood":10,"strawberry shortcake":10,"tomato braised fish":10,"tomato lobster bisque":10,"tranquil fruity rice brew":10,"veggie rice yogurt":10,"veggie stir-fry":10,"vibrant veggie juice":10,"waffle fruit tea":10,"wheat cake":10,"bamboo apple slushie":20,"bbq meatshrooms":20,"blueberry peach bun":20,"campfire-grilled fish":20,"carapulcra stew":20,"carrot & meat stew":20,"caterpillar fungus herbal remedy":20,"chilled fruit noodles":20,"chromabloom melon tea":20,"citrus peach bun":20,"cloud-froth wheat milk":20,"cloudlet cookies":20,"cream cheese garlic bun":20,"crimson tassel peach bun":20,"di san xian":20,"floral melon pie":20,"four seasons soup":20,"fruit-crusted baked fish":20,"fruit-infused fish stew":20,"fruity rice cake trio":20,"fruity wheat milk":20,"granny's veggie fried rice":20,"hearty fish & veggie ramen":20,"hearty mixed stew":20,"jumbo fish temaki":20,"kabuto rice bun":20,"rainbow fruit rice bowl":20,"rare crab & spring bamboo broth":20,"seafood clay pot rice":20,"seafood combo noodle soup":20,"shrimp & fish tempura":20,"spicy smash-atouille rice":20,"tricolor veggie rice bake":20,"urchin shell steamed egg":20,"dreamy coast seafood feast":50,"dreamy fish trio":50,"dreamy fresh-catch sushi":50,"dreamy garden's bounty feast":50,"dreamy golden fried rice":50,"dreamy grilled shrimp with fruit":50,"dreamy miracle garlic lobster":50,"dreamy ruby & emerald fish feast":50,"dreamy shellfish & seafood platter":50,"dreamy stargazy blueberry pie":50,"dreamy strawberry shortcake":50,"dreamy tomato noodle soup":50};
+const normN=x=>x.toLowerCase().replace(/[’']/g,"'").replace(/s+/g,' ').trim();
+const sellTier=r=>SELLTIER[normN(r[3])]??null;
+function sortRows(arr,get){const m=st.cook.sort,a=arr.map((o,i)=>[o,i]);
+ if(m==='eDesc')a.sort((p,q)=>get(q[0]).r[6]-get(p[0]).r[6]||p[1]-q[1]);
+ else if(m==='eAsc')a.sort((p,q)=>get(p[0]).r[6]-get(q[0]).r[6]||p[1]-q[1]);
+ else if(m==='pDesc'||m==='pAsc'){const d=m==='pDesc'?-1:1;a.sort((p,q)=>{const x=sellTier(get(p[0]).r),y=sellTier(get(q[0]).r);if(x==null&&y==null)return p[1]-q[1];if(x==null)return 1;if(y==null)return -1;return (x-y)*d||p[1]-q[1]})}
+ return a.map(p=>p[0])}
+const CAPIC={'ธัญพืช':'Corn'};
+function capsRow(a){return'<div class="caps" aria-label="'+esc(a.join(' + '))+'">'+a.map(n=>{const k=CAPIC[n],u=k&&D.icons.crops&&D.icons.crops[k];return'<span class="cap"><i>'+(u?'<img src="'+u+'" alt="">':'<span class="em">🌽</span>')+'</i>'+esc(n)+'</span>'}).join('')+'</div>'}
+function card(x,miss,badge){
+ const r=x.r;
+ return`<div class="rrow">${rIcon(r)}<div><b>${esc(r[2])}</b><small>${esc(r[3])}</small>
+ ${r[3]==='Grain Porridge'?capsRow(['ธัญพืช','ธัญพืช']):`<div class="ing">${esc(r[4])}</div>`}
+ <div>${badge||''}<span class="tag">${esc(r[0])}</span>${x.p.altNote?'<span class="tag w">มีสูตรทางเลือก</span>':''}</div>
+ ${miss&&miss.length?`<div class="miss">ขาด: <b>${miss.map(esc).join(', ')}</b></div>`:''}</div>
+ <div class="eq">${EQN[r[1]]||r[1]}</div><div class="en">⚡ +${r[6]}${sellTier(r)!=null?`<small class="pr">≈${sellTier(r)} Dough</small>`:''}</div></div>`;
+}
+const CROPIC={'สับปะรด':'Pineapple','แครอท':'Carrot','มันฝรั่ง':'Potato','มะเขือเทศ':'Tomato','ข้าวโพด':'Corn','ข้าวสาลี':'Wheat','ข้าว':'Rice','สตรอว์เบอร์รี':'Strawberry','บลูเบอร์รี':'Blueberry','กะหล่ำปลี':'Cabbage','เมล่อน':'Melon'};
+const EMO={'แอปเปิล':'🍎','ลูกพลัม':'🍑','มะม่วง':'🥭','อะโวคาโด':'🥑','แก้วมังกร':'🐉','ผลกระบองเพชร':'🌵','แตงกวา':'🥒','มะเขือม่วง':'🍆','มะเขือยาว':'🍆','พริก':'🌶️','กระเทียม':'🧄','หน่อไม้':'🎋','นม':'🥛','ไข่':'🥚','เนื้อสัตว์':'🥩','เห็ด':'🍄','ปลา':'🐟','ปลาทะเล':'🐟','ปลาน้ำจืด':'🐟','หอย':'🐚','หอยเม่น':'🦔','กุ้ง':'🦐','ปู':'🦀','ปูเสฉวน':'🐚','ล็อบสเตอร์':'🦞','ผลไม้':'🍎','ผัก':'🥬'};
+function ingIcon(n){
+ if(n==='ดอกไม้'){const u=D.icons.flowers['White Lily'];if(u)return`<img src="${u}" alt="">`}
+ const k=CROPIC[n],u=k&&D.icons.crops&&D.icons.crops[k];if(u)return`<img src="${u}" alt="">`;
+ let e=EMO[n];if(!e)e=/ผลไม้/.test(n)?'🍇':/ผัก/.test(n)?'🥬':/ปลา/.test(n)?'🐟':'🍽️';
+ return`<span class="em">${e}</span>`;
+}
+const noRealIcon=n=>!(n==='ดอกไม้'&&D.icons.flowers['White Lily'])&&!(CROPIC[n]&&D.icons.crops&&D.icons.crops[CROPIC[n]]);
+let clrArm=0,clrTimer=0;
+function pageCook(){
+ const own=st.cook.own;const n=Object.values(own).filter(Boolean).length;
+ const sec=(t,items)=>`<div class="igrp"><h3>${t}</h3><div class="chips">${items.map(i=>`<span class="chip pick ${own[i]?'on':''}" data-own="${esc(i)}">${ingIcon(i)}${esc(i)}</span>`).join('')}</div></div>`;
+ let h=`<section class="card ingbox"><div class="ighead"><h2>วัตถุดิบที่มี <span class="mut">(เลือกแล้ว ${n})</span></h2><button class="btn ${clrArm?"arm":""}" id="clr">${clrArm?"กดอีกครั้งเพื่อยืนยันล้าง":"ล้างทั้งหมด"}</button></div>
+ ${SECTIONS.map(s=>sec(s[0],s[1])).join('')}${sec('✨ หมวดสี/อื่นๆ (ต้องเลือกเองตามสีของวัตถุดิบ)',OTHERS)}
+ </section>`;
+ const sortBar=`<div class="sortbar"><label for="sortSel"><b>เรียงลำดับ:</b></label><select id="sortSel">${SORTS.map(o=>`<option value="${o[0]}" ${st.cook.sort===o[0]?'selected':''}>${o[1]}</option>`).join('')}</select></div><p class="mut">💰 ราคาโดยประมาณ (ข้อมูลแฟนเกม ยังไม่ยืนยัน): ระดับหยาบ 10 / 20 / 50 Dough ขึ้นกับวัตถุดิบ ไม่ใช่ตัวเลขตายตัว · เมนูที่ไม่มีข้อมูลราคาจะอยู่ท้ายสุดเสมอเมื่อเรียงตามราคา · แหล่งที่มา: meowdb.com/db/petit-planet/recipes</p>`;
+ const now=[],near=[];
+ for(const x of COOK){
+  const stt=x.p.slots.map(s=>slotState(s,own));
+  const miss=x.p.slots.filter((s,i)=>!stt[i]);
+  if(!miss.length)now.push({x,inf:stt.includes(2)});
+  else if(miss.length===1&&n>0)near.push({x,miss:miss[0].alts});
+ }
+ h+=`<section class="card"><h2>🍽️ ทำได้เลย (${now.length})</h2>${sortBar}`;
+ if(!n)h+=`<p class="mut">เลือกวัตถุดิบด้านบนเพื่อดูเมนู</p>`;
+ else{
+  h+=`<div class="warn">การจับคู่หมวด เช่น "ผลไม้" กับแอปเปิล เป็นข้อสันนิษฐานจากชื่อในชีต ไม่ใช่ข้อมูลยืนยัน เมนูที่ใช้ข้อสันนิษฐานนี้มีป้าย "ตามหมวด" · เมนูที่ต้องใช้อาหารสำเร็จรูปหรือรสลึกลับ ${SKIPPED} รายการไม่ถูกคำนวณ</div>
+  <div class="rlist">${sortRows(now,o=>o.x).map(o=>card(o.x,null,o.inf?'<span class="tag w">ตามหมวด</span>':'<span class="tag ok">ตรงชื่อ</span>')).join('')||'<p class="mut">ยังไม่มีเมนูที่ครบ</p>'}</div>`;
+ }
+ h+=`</section>`;
+ if(n)h+=`<section class="card"><h2>🛒 ขาดอีกอย่างเดียว (${near.length})</h2><div class="rlist">${sortRows(near,o=>o.x).slice(0,60).map(o=>card(o.x,o.miss)).join('')}</div>${near.length>60?`<p class="mut">แสดง 60 รายการแรก</p>`:''}</section>`;
+ return h;
+}
+
+/* ---------- render / events ---------- */
+function render(){
+ document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.p===st.page));
+ const y=scrollY;
+ $('#app').innerHTML=st.page==='flower'?pageFlower():st.page==='cook'?pageCook():pageCook();
+ scrollTo(0,y);
+}
+document.addEventListener('change',e=>{if(e.target.id==='sortSel'){st.cook.sort=e.target.value;render();const el=document.getElementById('sortSel');if(el)el.focus()}});
+document.addEventListener('click',e=>{
+ const n=e.target.closest('#nav button');if(n){st.page=n.dataset.p;render();return}
+ const sb=e.target.closest('[data-sp]');if(sb){st.sp=sb.dataset.sp;st.bag=[];st.tgt=[];render();return}
+ const b=e.target.closest('[data-bag]');if(b){const c=b.dataset.bag,i=st.bag.indexOf(c);i<0?st.bag.push(c):st.bag.splice(i,1);render();return}
+ const t=e.target.closest('[data-tgt]');if(t){const c=t.dataset.tgt,i=st.tgt.indexOf(c);st.tgt=[c];render();return}
+ const o=e.target.closest('[data-own]');if(o){st.cook.own[o.dataset.own]=!st.cook.own[o.dataset.own];render();return}
+ const l=e.target.closest('[data-lay]');if(l){const [k,v]=l.dataset.lay.split(':');st.lay[k]=v;render();return}
+ const cs=e.target.closest('[data-cellsim]');if(cs){const q=cs.dataset.cellsim,j=q.lastIndexOf(':'),k=q.slice(0,j),i=+q.slice(j+1),a=st.sim[k]||(st.sim[k]=[]);const x=a.indexOf(i);x<0?a.push(i):a.splice(x,1);render();return}
+ const sg=e.target.closest('[data-simgo]');if(sg){const q=sg.dataset.simgo,j=q.lastIndexOf(':'),k=q.slice(0,j),a=st.sim[k]||(st.sim[k]=[]);
+  const cells=LAYOUTS[k.split('|')[2]].cells,free=cells.map((c,i)=>c==='_'&&!a.includes(i)?i:-1).filter(i=>i>=0);if(free.length)a.push(free[Math.floor(Math.random()*free.length)]);render();return}
+ const sc=e.target.closest('[data-simclr]');if(sc){st.sim[sc.dataset.simclr]=[];render();return}
+ if(e.target.id==='clr'){if(!clrArm){clrArm=1;clearTimeout(clrTimer);clrTimer=setTimeout(()=>{clrArm=0;if(st.page==='cook')render()},3000);render();return}
+  clearTimeout(clrTimer);clrArm=0;st.cook.own={};render();return}
+ if(e.target.id==='saveImg'){const msg=$('#saveMsg');msg.textContent='กำลังสร้างรูป...';
+  exportPlan().then(bl=>{if(!bl){msg.textContent='ยังไม่มีแผนให้บันทึก';return}
+   const u=URL.createObjectURL(bl),a=document.createElement('a');a.href=u;a.download='petit-planet-plan-'+st.sp.toLowerCase().replace(/\s+/g,'-')+'.png';document.body.appendChild(a);a.click();a.remove();
+   setTimeout(()=>URL.revokeObjectURL(u),4000);msg.textContent='บันทึกรูปแล้ว ('+Math.round(bl.size/1024)+' KB)';window.__lastPlanBlobSize=bl.size}).catch(err=>{msg.textContent='บันทึกรูปไม่สำเร็จ: '+err.message})}
+});
+render();
+// visitor counter (same tracker as the farm planner: GoatCounter, cookie-less, no personal data). Shown only if the owner enabled the public counter.
+(function(){
+ if(!/^https?:$/.test(location.protocol))return;
+ setTimeout(()=>{fetch('https://fortpark21.goatcounter.com/counter/'+encodeURIComponent('/petit-planet-kitchen-garden')+'.json').then(r=>r.ok?r.json():null).then(j=>{
+  if(j&&j.count)$('#counter').textContent='👀 ผู้เข้าใช้งาน '+j.count+' ครั้ง (นับแบบไม่เก็บข้อมูลส่วนตัว)'}).catch(()=>{})},1500);
+})();
+</script></body></html>
