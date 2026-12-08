@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- VERSION: 1.1 -->
+<!-- VERSION: 1.2 -->
 <html lang="th"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Petit Planet · Farming Layout Planner</title>
@@ -188,7 +188,7 @@ details.fold[open]>summary::after{transform:rotate(180deg)}
 <div id="md" hidden><img id="mi" alt="ผังปลูก"><span style="color:#fff">แตะค้าง/คลิกขวาที่รูปเพื่อบันทึก</span><button class="b" id="mc">ปิด</button></div>
 <div id="toast" role="status" aria-live="polite"></div>
 <script>
-const VERSION="1.1";
+const VERSION="1.2";
 document.getElementById('app-version').textContent='v'+VERSION;
 const $=s=>document.querySelector(s),grid=(R,C,v)=>Array.from({length:R},()=>Array(C).fill(v));
 const CROPS0=[
@@ -420,4 +420,6 @@ mq.addEventListener('change',()=>syncMob());
 setTheme(document.documentElement.getAttribute('data-theme')||'light');syncMob(true);
 let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(draw,150)});
 renderPanels();draw();
-</script></body></html>
+</script>
+<script data-goatcounter="https://fortpark21.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body></html>
