@@ -154,7 +154,7 @@ details.fold[open]>summary::after{transform:rotate(180deg)}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style></head><body>
-<header><h1>🪐 Petit Planet · ผังปลูกผัก</h1><span class="hud-badge">Precision Farming</span><span id="app-version" style="font-size:.7rem;opacity:.7;white-space:nowrap"></span><a class="b pri kg" href="https://fortpark21.github.io/petit-planet-farm-planner/kitchen-garden/" target="_blank" rel="noopener">🍳 ครัวในสวน</a><button class="b ic" id="theme" type="button" aria-label="สลับธีม" title="สลับธีม">🌙</button></header>
+<header><h1>🪐 Petit Planet · ผังปลูกผัก</h1><span class="hud-badge">Precision Farming</span><span id="app-version" style="font-size:.7rem;opacity:.7;white-space:nowrap"></span><a class="b pri kg" href="https://fortpark21.github.io/petit-planet-farm-planner/kitchen-garden/" target="_blank" rel="noopener">🍳 ครัวในสวน</a><button class="b ic" id="lang" type="button" aria-label="Language / ภาษา" title="Language / ภาษา" style="font-size:.8rem">EN</button><button class="b ic" id="theme" type="button">🌙</button></header>
 <main class="app">
 <div class="side drawer" id="dl" aria-label="เมล็ด &amp; เป้าหมาย">
  <div class="dh"><b>🎒 เมล็ด &amp; เป้าหมาย</b><button class="b ic" type="button" data-dr="board" aria-label="ปิด">✕</button></div>
@@ -195,6 +195,112 @@ details.fold[open]>summary::after{transform:rotate(180deg)}
 <script>
 const VERSION="1.4";
 document.getElementById('app-version').textContent='v'+VERSION;
+/* ===== i18n: Thai is the source text; EN maps Thai → English. T('ไทย {0}',x) fills {n}. ===== */
+let LANG='th';try{LANG=localStorage.getItem('pp-lang')||(/^th/i.test(navigator.language)?'th':'en')}catch(e){}
+const EN={
+'🪐 Petit Planet · ผังปลูกผัก':'🪐 Petit Planet · Farming Layout Planner',
+'🍳 ครัวในสวน':'🍳 Kitchen Garden',
+'เมล็ด & เป้าหมาย':'Seeds & Goals','🎒 เมล็ด & เป้าหมาย':'🎒 Seeds & Goals',
+'ปิด':'Close','เครื่องมือ':'Tools','เมนูด้านล่าง':'Bottom menu','ผังปลูก':'Planting layout',
+'🎯 เป้าหมายผลผลิต':'🎯 Harvest Goal','⏱️ ตัวกรองเวลาโต':'⏱️ Growth Time Filter',
+'🎒 คลังเมล็ดพันธุ์':'🎒 Seed Inventory','➕ เพิ่มพืชเอง':'➕ Add Custom Crop','ชื่อ':'Name',
+'1 วัน':'1 day','2 วัน':'2 days','เพิ่ม':'Add',
+'ข้อมูลพืช/ระยะโตเป็นค่าตั้งต้นโดยประมาณ ติ๊กและแก้จำนวนได้ตามเกมจริง':'Crop data and growth times are rough defaults. Tick and edit amounts to match your game.',
+'💎 คลังพืชกลายพันธุ์ของฉัน':'💎 My Mutated Crops',
+'พืชสมบูรณ์/ประหลาดเป็นชนิดไหนก็ได้ เลือกชนิด + สถานะ + จำนวน แล้วกด "เพิ่ม" รายการจะไปอยู่ใน "คลังเมล็ดพันธุ์" ด้านบน ติ๊กเพื่อใช้งานได้เลย (เป้าหมาย Dreamcrown จะจัดบล็อก 2x2 = Plump + Strange + เมล็ดปกติ 2 เม็ดของชนิดเดียวกัน — ต้องติ๊กเมล็ดปกติชนิดนั้นด้วย)':'Plump/Strange can be any crop. Pick the crop + status + amount, then press "Add". It appears in "Seed Inventory" above; tick it to use it. (The Dreamcrown goal builds a 2x2 block = Plump + Strange + 2 normal seeds of the same crop — tick that normal seed too.)',
+'🟡 สมบูรณ์ (Plump)':'🟡 Plump','🟣 ประหลาด (Strange)':'🟣 Strange',
+'⚡ ทางลัด: โหลดผัง 5x7 + หุ่นไล่กา (ใช้เฉพาะเมล็ดที่ติ๊กไว้)':'⚡ Shortcut: load 5x7 layout + scarecrow (uses only ticked seeds)',
+'⚡ ทางลัด: แปลง 6x7 + หุ่นไล่กา 2 ตัว':'⚡ Shortcut: 6x7 plot + 2 scarecrows',
+'กำหนดขนาดแปลง':'Set plot size',
+'ปรับจำนวนแถว/คอลัมน์ด้วย +/− (ทุกช่องพร้อมปลูกอัตโนมัติ)':'Adjust rows/columns with +/− (all tiles are plantable by default)',
+'ปักหุ่นไล่กา':'Place scarecrows',
+'กดปุ่ม 🧑‍🌾 แล้วแตะช่องดินเพื่อย้าย/วางเอง (แตะซ้ำเพื่อเอาออก) · 1 ตัวดูแล 30 ช่อง · แค่เลือกจำนวนตัว แล้วกด 🎯 ระบบวางจุดที่ดีที่สุดให้ และตอนกดจัดผังหุ่นไล่กาจะอยู่ที่เดิม':'Press 🧑‍🌾 then tap a soil tile to move/place one (tap again to remove) · 1 scarecrow covers 30 tiles · or just pick a count and press 🎯 to auto-place them; scarecrows stay put when you generate the layout',
+'เลือกเมล็ด + เป้าหมาย':'Pick seeds + goal','ติ๊กเมล็ดที่มี ใส่จำนวน และเลือกเป้าหมาย':'Tick the seeds you have, enter amounts, and choose a goal',
+'🎒 ไปที่คลังเมล็ด':'🎒 Go to seed inventory',
+'กดจัดผัง':'Generate layout','✨ จัดผังอัตโนมัติ':'✨ Auto-arrange',
+'ปรับแก้ด้วยมือ (ไม่บังคับ)':'Manual tweaks (optional)',
+'เลือกเครื่องมือด้านล่าง: 👆 ดูข้อมูล · 🌱 ปลูก (เลือกเมล็ดก่อน) · 🧽 ลบ แล้วแตะ/ลากลงช่อง':'Choose a tool below: 👆 Inspect · 🌱 Plant (pick a seed first) · 🧽 Erase, then tap/drag on tiles',
+'🧹 ล้างพืช':'🧹 Clear crops','แสดงสถานะ':'Show status',
+'กรอบทอง = อยู่ในระยะหุ่นไล่กา · กรอบแดง = นอกระยะ · P=Plump S=Strange ★=Dreamcrown':'Gold border = within scarecrow range · Red border = out of range · P=Plump S=Strange ★=Dreamcrown',
+'สรุป & แชร์':'Summary & Share','📊 สรุป & แชร์':'📊 Summary & Share',
+'🔎 ช่องที่เลือก':'🔎 Selected Tile','📊 สรุป':'📊 Summary','🧪 คำแนะนำปุ๋ย':'🧪 Fertilizer Tips','💾 บันทึก / แชร์':'💾 Save / Share',
+'🔗 สร้างโค้ดแชร์':'🔗 Create share code','📥 โหลดโค้ด':'📥 Load code','วางโค้ดแชร์ที่นี่':'Paste share code here',
+'บันทึกอัตโนมัติในเบราว์เซอร์นี้':'Auto-saved in this browser','🌾 กระดานผัง':'🌾 Board',
+'แตะค้าง/คลิกขวาที่รูปเพื่อบันทึก':'Long-press / right-click the image to save',
+'สลับเป็นธีมกลางวัน':'Switch to light theme','สลับเป็นธีมกลางคืน':'Switch to dark theme',
+// goals / filters
+'เน้นจำนวน / เกลี่ยเท่ากัน':'Quantity / even spread','ทุกชนิดสัดส่วนเท่าๆ กัน':'Equal share of every crop',
+'เน้นพืชสมบูรณ์ (Plump)':'Focus on Plump','บล็อกชนิดเดียวกัน 2x2 / 3x3 ให้ทุกช่องมีโอกาสติด P มากที่สุด':'Same-crop 2x2 / 3x3 blocks so every tile has the best chance of P',
+'เน้นพืชประหลาด (Strange)':'Focus on Strange','สลับแบบหมากรุก':'Checkerboard pattern',
+'ผสมสมดุล Plump + Strange':'Balanced Plump + Strange','กลุ่ม 2x2 + แนวปะทะต่างสี':'2x2 groups + mixed-crop borders',
+'พืชระดับสูงสุด (Dreamcrown)':'Top tier (Dreamcrown)','บล็อก 2x2: Plump + Strange + เมล็ดปกติ 2 เม็ดชนิดเดียวกัน (ใช้คลังกลายพันธุ์)':'2x2 block: Plump + Strange + 2 normal seeds of the same crop (uses mutated inventory)',
+'ทั้งหมด':'All','โต 1 วัน':'1-day growth','โต 2 วัน':'2-day growth','{0} วัน':'{0} day(s)',
+'ลด {0}':'Decrease {0}','จำนวน {0}':'Amount of {0}','เพิ่ม {0}':'Increase {0}',
+// scarecrows / tools / sizer
+'หุ่นไล่กา':'Scarecrows','ตัว':'','แนะนำ {0} ตัว':'Suggested: {0}','ลดหุ่นไล่กา':'Fewer scarecrows','เพิ่มหุ่นไล่กา':'More scarecrows',
+'🎯 วางจุดที่ดีที่สุดให้':'🎯 Auto-place best spots','🧑‍🌾 วางหุ่นไล่กา':'🧑‍🌾 Place scarecrow',
+'👆 ดูข้อมูล':'👆 Inspect','🌱 ปลูก':'🌱 Plant','🧽 ลบ':'🧽 Erase','🧑‍🌾 หุ่นไล่กา':'🧑‍🌾 Scarecrows',
+'แถว':'Rows','คอลัมน์':'Columns','ลดแถว':'Fewer rows','เพิ่มแถว':'More rows','ลดคอลัมน์':'Fewer columns','เพิ่มคอลัมน์':'More columns',
+'ติ๊กเมล็ดในคลังเพื่อเลือกปลูก':'Tick seeds in the inventory to plant them',
+'คู่ Dreamcrown:':'Dreamcrown pairs:','ขาด':'missing',
+// tiles / status
+'🌱 ช่องปลูกที่ใช้งาน':'🌱 Active plots','ช่อง':'tiles','คลุมไม่ถึง {0} ช่อง':'Not covered: {0} tiles','คลุมครบทุกช่อง':'All tiles covered',
+'ไม่ใช้หุ่นไล่กา':'No scarecrow','🎒 เมล็ดที่เลือกไว้':'🎒 Seeds selected','ไม่พอ ขาด {0}':'Short by {0}','เพียงพอ':'Enough',
+'เลือกแล้ว {0} รายการ':'{0} selected','ยังไม่ได้เลือก':'None selected',
+'ไม่ใช้หุ่นไล่กา (0 ตัว) — วางแผนผังโดยไม่มีหุ่นไล่กา (ถ้าต้องการ เพิ่มได้ 1 ตัวดูแล 30 ช่อง)':'No scarecrow (0) — planning without one (add one if you like; 1 scarecrow covers 30 tiles)',
+'ช่องปลูก {0} ช่อง เกินที่หุ่นไล่กา {1} ตัวดูแล ({2}) ควรวางเพิ่มอย่างน้อย {3} ตัว':'{0} plots exceed what {1} scarecrow(s) cover ({2}); add at least {3} more',
+'หุ่นไล่กาดูแลครบทุกช่อง':'Scarecrows cover every tile',
+// Dreamcrown guide
+'ขั้นตอนทำ Dreamcrown':'How to make a Dreamcrown','ต้องถึง Farming Level 6 ก่อน':'Reach Farming Level 6 first',
+'<b>Plump:</b> ปลูกพืชชนิดเดียวกัน 6 ต้นเป็นแปลง 2x3 ใส่ปุ๋ยคุณภาพอย่างน้อย 3 ต้น':'<b>Plump:</b> plant 6 of the same crop in a 2x3 plot and use quality fertilizer on at least 3',
+'<b>Strange:</b> ปลูกชนิดเดิม 3 ต้น ประกบกับพืชอีกชนิด 3 ต้น (ใส่ปุ๋ยคุณภาพที่ฝั่งชนิดเดิม)':'<b>Strange:</b> plant 3 of the same crop next to 3 of another crop (quality fertilizer on the original crop side)',
+'เมื่อได้ Plump และ Strange ชนิดเดียวกันแล้ว วางติดกันและ <b>ห้ามเก็บเกี่ยว</b>':'Once you have Plump and Strange of the same crop, place them side by side and <b>do not harvest</b>',
+'ปลูกเมล็ดชนิดเดิมอีก 2 ต้นติดกับคู่เดิมเป็นสี่เหลี่ยม 2x2 ใส่ปุ๋ย รดน้ำ แล้วรอ':'Plant 2 more seeds of the same crop next to the pair to form a 2x2 square, fertilize, water, and wait',
+'ถ้าไม่ได้ Dreamcrown ให้เก็บเฉพาะ 2 ต้นปกติ แล้วปลูกใหม่ ห้ามแตะ Plump/Strange เดิม':'If you don\'t get a Dreamcrown, harvest only the 2 normal plants and replant; never touch the original Plump/Strange',
+'<b>ต้องใช้พืชประหลาด (Strange) และพืชสมบูรณ์ (Plump) ชนิดเดียวกัน</b> ถ้าปลูกได้ให้ขุด Plump/Strange เก็บไว้เพื่อใช้ทำรอบถัดไป':'<b>You need a Strange and a Plump of the same crop.</b> If you grow them, dig up the Plump/Strange and keep them for the next round.',
+'ไม่มีการรับประกัน 100% และอาจต้องรอหลายรอบรีเซ็ตเซิร์ฟเวอร์ · ผังขั้นเตรียมของแอป (Strange แบบสลับหมากรุก 3+3) เป็นการจัดวางตามกฎ "ติดต่างชนิด ≥2 ด้าน" ของแอปนี้ ไม่ใช่ตัวเลขยืนยันจากเกม':'Not guaranteed 100%; it may take several server resets. · The app\'s prep layout (checkerboard Strange 3+3) follows this app\'s own rule "touch a different crop on ≥2 sides" and is not a confirmed in-game figure.',
+'ต้องมี Plump และ Strange ชนิดเดียวกันก่อน':'You need a Plump and a Strange of the same crop first',
+'ตอนนี้ยังไม่มี Plump และ Strange ในคลัง':'you have neither Plump nor Strange yet','ตอนนี้มี Plump และ Strange แต่คนละชนิดกัน':'you have Plump and Strange, but of different crops',
+'ตอนนี้มี Plump แต่ยังไม่มี Strange':'you have Plump but no Strange yet','ตอนนี้มี Strange แต่ยังไม่มี Plump':'you have Strange but no Plump yet',
+'(เพิ่มได้ที่ "💎 คลังพืชกลายพันธุ์ของฉัน" และติ๊กใช้งาน)':'(add them in "💎 My Mutated Crops" and tick them)',
+// stats / info / fertilizer
+'ใช้ {0}':'Used {0}','มี {0}':'Have {0}','เหลือ {0}':'Left {0}','ยังไม่มีพืช':'No crops yet','มูลค่ารวม':'Total value',
+'ตัวเลขนับ “ช่องที่มีโอกาส” ไม่ใช่ตัวการันตี (ในเกมสุ่มเกิด): Plump = ปลูกชนิดเดียวกันเป็นกลุ่ม 2x2, Strange = ติดพืชต่างชนิด ตั้งแต่ 2 ด้านขึ้นไป (S ตัวเล็ก = ติด 1 ด้าน โอกาสต่ำกว่า), Dreamcrown = บล็อก 2x2 ที่มี Plump 1 + Strange 1 + เมล็ดปกติ 2 เม็ดชนิดเดียวกัน (หรือ 2x3 โดย P/S อยู่ตรงกลาง)':'Counts are tiles with a chance, not guarantees (the game rolls randomly): Plump = same crop in a 2x2 group, Strange = touching a different crop on 2+ sides (small s = 1 side, lower chance), Dreamcrown = a 2x2 block with 1 Plump + 1 Strange + 2 normal seeds of the same crop (or 2x3 with P/S in the middle).',
+'แตะ/ชี้ที่ช่องเพื่อดูสถานะ':'Tap/hover a tile to see its status','ช่องนี้ปิดอยู่':'This tile is disabled',
+"Ol' Trusty ดูแล 30 ช่องที่ใกล้ที่สุด":"Ol' Trusty covers the 30 nearest tiles",
+'แถว {0} คอลัมน์ {1}:':'Row {0}, column {1}:','ว่าง':'Empty',
+'🟡 Plump (กลายพันธุ์แล้ว)':'🟡 Plump (already mutated)','🟡 Plump — มีโอกาสเกิด (ปลูกชนิดเดียวกันเป็นกลุ่ม 2x2)':'🟡 Plump — possible (same crop in a 2x2 group)',
+'🟣 Strange (กลายพันธุ์แล้ว)':'🟣 Strange (already mutated)','🟣 Strange — มีโอกาสเกิด (ติดต่างชนิด {0} ด้าน ยิ่งมากยิ่งสูง)':'🟣 Strange — possible (touching a different crop on {0} sides; more sides = higher chance)',
+'👑 Dreamcrown — ครบเงื่อนไขบล็อก (Plump+Strange+เมล็ด 2 เม็ด)':'👑 Dreamcrown — block requirements met (Plump+Strange+2 seeds)',
+'ยังไม่เข้าเงื่อนไขกลายพันธุ์':'Does not meet mutation conditions yet','🛡️ อยู่ในระยะหุ่นไล่กา':'🛡️ Within scarecrow range','⚠️ นอกระยะหุ่นไล่กา':'⚠️ Out of scarecrow range',
+'เพิ่มจำนวนผลผลิต — เหมาะกับสายเน้นปริมาณ':'Increases yield — good for quantity-focused play','เพิ่มโอกาสกลายพันธุ์ — เหมาะกับสาย Plump/Strange/Dreamcrown':'Raises mutation chance — good for Plump/Strange/Dreamcrown',
+'เสริม':'optional','ร่นเวลาโต เหมาะเมื่อมีพืช 2 วัน และอยากเก็บเร็วขึ้น':'Shortens growth time; useful for 2-day crops when you want to harvest sooner',
+'ชื่อปุ๋ยตามที่ระบุไว้ ผลจริงตรวจสอบในเกมอีกครั้ง':'Fertilizer names as listed; double-check actual effects in game',
+// toasts
+'เลือกเมล็ดในคลังก่อนนะ 🌱':'Pick seeds in the inventory first 🌱',
+' · ⚠️ ต้องมี Plump และ Strange ชนิดเดียวกันก่อน จึงวางขั้นเตรียมให้ {0}: Plump 2x3 (6 ต้น) + Strange ({0}3 + {1}3) — ดูขั้นตอนด้านล่าง':' · ⚠️ You need a Plump and Strange of the same crop first, so a prep layout was placed for {0}: Plump 2x3 (6 plants) + Strange ({0}3 + {1}3) — see the steps below',
+' · ⚠️ ต้องมี Plump และ Strange ชนิดเดียวกันก่อน (ตอนนี้ยังไม่มี) และเมล็ดไม่พอวางแปลงเตรียม (ต้องมีชนิดหลัก ≥9 เม็ด + อีกชนิด ≥3 เม็ด)':' · ⚠️ You need a Plump and Strange of the same crop first (you have none yet) and there are not enough seeds for the prep plot (need ≥9 of a main crop + ≥3 of another)',
+'เมล็ดไม่พอ เหลือช่องว่าง {0} ช่อง':'Not enough seeds; {0} tiles left empty','จัดผังเรียบร้อย ✨':'Layout ready ✨',
+' · มูลค่ารวม {0} · Plump {1} ช่อง':' · Total value {0} · Plump {1} tiles',' · Dreamcrown {0} บล็อก':' · Dreamcrown {0} block(s)',
+' · ชนิด {0} ต้องติ๊กเมล็ดปกติอย่างน้อย 2 เม็ดด้วยถึงทำ Dreamcrown ได้':' · Crop {0} also needs at least 2 normal seeds ticked to make a Dreamcrown',
+'ยังไม่มีช่องปลูกในแปลง':'No plantable tiles in the plot',
+'วาง {0} ตัวแล้ว เหลือช่องที่คลุมไม่ได้น้อยที่สุด {1} ช่อง — ลองเพิ่มหุ่นอีกตัว':'Placed {0}; fewest uncovered tiles possible: {1} — try adding another scarecrow',
+'วาง {0} ตัว คลุมครบทุกช่อง ✅':'Placed {0}; every tile covered ✅',
+'ติ๊กเลือกเมล็ดในคลังก่อน แล้วกดทางลัดอีกครั้ง 🌱':'Tick seeds in the inventory first, then press the shortcut again 🌱',
+'ใช้ {0} (เลือกครบ 3 ชนิดจะได้สัดส่วน 10:10:10)':'Using {0} (pick 3 crops for a 10:10:10 split)','โหลดผังแล้ว ใช้ {0}':'Layout loaded, using {0}',
+'โหลดแปลง 6x7 + หุ่นไล่กา 2 ตัวแล้ว':'Loaded 6x7 plot + 2 scarecrows.','(คลุมไม่ถึง {0} ช่อง)':'(not covered: {0} tiles)',' · กด ✨ จัดผังอัตโนมัติ ต่อได้':' · now press ✨ Auto-arrange',
+'ใส่ชื่อพืชก่อน':'Enter a crop name first','คัดลอกโค้ดแล้ว':'Code copied','สร้างโค้ดแล้ว คัดลอกจากช่องข้อความ':'Code created; copy it from the text box','สร้างโค้ดแล้ว':'Code created',
+'โหลดผังแล้ว':'Layout loaded','โค้ดไม่ถูกต้อง':'Invalid code',
+'เพิ่มลงคลังเมล็ดพันธุ์แล้ว ติ๊กใช้งานได้ที่ "คลังเมล็ดพันธุ์" ด้านบน':'Added to the seed inventory; tick it in "Seed Inventory" above to use it',
+'🪐 Petit Planet · ผังปลูก':'🪐 Petit Planet · Planting Layout','ใช้เมล็ด:':'Seeds used:'
+};
+const CN={wheat:'Wheat',rice:'Rice',pepper:'Chili Pepper',tomato:'Tomato',potato:'Potato',pineapple:'Pineapple',carrot:'Carrot',corn:'Corn',cabbage:'Cabbage',eggplant:'Eggplant',cucumber:'Cucumber',garlic:'Garlic',melon:'Melon',strawberry:'Strawberry',blueberry:'Blueberry',dragonfruit:'Dragon Fruit',passionfruit:'Passion Fruit'},
+cn=c=>LANG==='en'&&CN[c.id]||c.n,has=k=>Object.hasOwn(EN,k),
+T=(s,...a)=>{let r=LANG==='en'&&has(s)?EN[s]:s;a.forEach((v,i)=>r=r.split('{'+i+'}').join(v));return r},
+orig=new WeakMap(),ATTR=['placeholder','aria-label','title','alt'];
+function trDom(){const L=LANG==='en',w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let n;
+ while(n=w.nextNode()){const o=orig.has(n)?orig.get(n):n.data,k=o.trim();if(has(k)){orig.set(n,o);n.data=L?o.replace(k,()=>EN[k]):o}}
+ document.querySelectorAll('[placeholder],[aria-label],[title],[alt]').forEach(e=>ATTR.forEach(a=>{const o=e.getAttribute('data-o-'+a)??e.getAttribute(a);if(o!==null&&has(o)){e.setAttribute('data-o-'+a,o);e.setAttribute(a,L?EN[o]:o)}}))}
 const $=s=>document.querySelector(s),grid=(R,C,v)=>Array.from({length:R},()=>Array(C).fill(v));
 const CROPS0=[
 {id:'wheat',n:'ข้าวสาลี',e:'🌾',d:1,c:'#f3dc84'},{id:'rice',n:'ข้าว',e:'🍚',d:1,c:'#f1ece0'},{id:'pepper',n:'พริก',e:'🌶️',d:1,c:'#f4a0a0'},
@@ -221,7 +327,7 @@ inv,goal:o.goal in GOALS?o.goal:'hybrid',filt:[0,1,2].includes(o.filt)?o.filt:0}
 CROPS0.forEach(c=>{if(!S.crops.some(x=>x.id===c.id)){S.crops.push({...c});if(!S.inv[c.id])S.inv[c.id]={on:false,n:10}}})}
 const save=()=>{try{localStorage.setItem(K,ser())}catch(e){}};
 function toast(t){const e=$('#toast');e.textContent='';String(t).split(/(\d[\d,.]*)/).forEach((s,i)=>{if(!s)return;if(i%2){const b=document.createElement('b');b.textContent=s;e.appendChild(b)}else e.appendChild(document.createTextNode(s))});e.classList.add('s');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('s'),2600)}
-const cp=id=>{if(id&&id.includes(':')){const[s,t]=id.split(':'),b=S.crops.find(c=>c.id===s);return b&&{...b,id,n:b.n+(t==='P'?' (Plump)':' (Strange)')}}return S.crops.find(c=>c.id===id)},sp=id=>id&&id.split(':')[0],mutItems=()=>Object.keys(S.inv).filter(k=>k.includes(':')).map(k=>cp(k)).filter(Boolean),isSc=(r,c)=>{if(isSc.a!==S.sc||isSc.n!==S.sc.length){isSc.a=S.sc;isSc.n=S.sc.length;isSc.s=new Set(S.sc.map(p=>p[0]*1000+p[1]))}return isSc.s.has(r*1000+c)};
+const cp=id=>{if(id&&id.includes(':')){const[s,t]=id.split(':'),b=S.crops.find(c=>c.id===s);return b&&{...b,id,n:cn(b)+(t==='P'?' (Plump)':' (Strange)')}}return S.crops.find(c=>c.id===id)},sp=id=>id&&id.split(':')[0],mutItems=()=>Object.keys(S.inv).filter(k=>k.includes(':')).map(k=>cp(k)).filter(Boolean),isSc=(r,c)=>{if(isSc.a!==S.sc||isSc.n!==S.sc.length){isSc.a=S.sc;isSc.n=S.sc.length;isSc.s=new Set(S.sc.map(p=>p[0]*1000+p[1]))}return isSc.s.has(r*1000+c)};
 const inb=(r,c)=>r>=0&&c>=0&&r<S.R&&c<S.C,pl=(r,c)=>inb(r,c)&&S.on[r][c]&&!isSc(r,c);
 const ok=c=>!S.filt||c.d===S.filt,sel=()=>[...S.crops,...mutItems()].filter(c=>ok(c)&&S.inv[c.id]&&S.inv[c.id].on);
 function an(){const{R,C}=S,g=S.cr,F=Array.from({length:R},()=>Array.from({length:C},()=>({p:0,s:0,d:0})));
@@ -248,42 +354,42 @@ function draw(){const g=$('#grid');if(g.dataset.k!==S.R+'x'+S.C+'x'+Math.max(28,
   if(on&&!sc){act++;if(S.sc.length){k+=V[r][c]?' cv':' nc';if(!V[r][c])un++}}if(sc)k+=' sc';
   el.className=k;el.style.background=cr&&on&&!sc?cr.c:'';
   const f=A[r][c];el.innerHTML=sc?'🧑‍🌾':cr&&on?cr.e+(id.includes(':')?'<u>'+(id.endsWith(':P')?'🟡':'🟣')+'</u>':'')+(S.ov&&(f.p||f.s)?'<i>'+(f.p?'P':'')+(f.s>=2?'S':f.s?'s':'')+(f.d?'★':'')+'</i>':''):''});
- $('#scn').textContent=S.sc.length;$('#screc').textContent=`แนะนำ ${Math.ceil((act+S.sc.length)/31)} ตัว`;const sn=sel().length,tot=sel().reduce((a,c)=>a+S.inv[c.id].n,0);
- $('#tiles').innerHTML=`<div class="tile main">🌱 ช่องปลูกที่ใช้งาน<b>${act}</b>ช่อง</div><div class="tile">🧑‍🌾 หุ่นไล่กา<b>${S.sc.length}</b>${S.sc.length?(un?`<span class="warn">คลุมไม่ถึง ${un} ช่อง</span>`:'<span class="ok">คลุมครบทุกช่อง</span>'):'ไม่ใช้หุ่นไล่กา'}</div><div class="tile">🎒 เมล็ดที่เลือกไว้<b class="${tot<act?'warn':'ok'}">${tot}</b>${tot<act?'ไม่พอ ขาด '+(act-tot):'เพียงพอ'}</div>`;
- [['s1',act>0],['s2',S.sc.length>0],['s3',sn>0],['s4',S.cr.some(r=>r.some(Boolean))]].forEach(([i,v])=>$('#'+i).classList.toggle('done',v));$('#s3i').textContent=sn?`เลือกแล้ว ${sn} รายการ`:'ยังไม่ได้เลือก';
+ $('#scn').textContent=S.sc.length;$('#screc').textContent=T('แนะนำ {0} ตัว',Math.ceil((act+S.sc.length)/31));const sn=sel().length,tot=sel().reduce((a,c)=>a+S.inv[c.id].n,0);
+ $('#tiles').innerHTML=`<div class="tile main">${T('🌱 ช่องปลูกที่ใช้งาน')}<b>${act}</b>${T('ช่อง')}</div><div class="tile">${T('🧑‍🌾 หุ่นไล่กา')}<b>${S.sc.length}</b>${S.sc.length?(un?`<span class="warn">${T('คลุมไม่ถึง {0} ช่อง',un)}</span>`:`<span class="ok">${T('คลุมครบทุกช่อง')}</span>`):T('ไม่ใช้หุ่นไล่กา')}</div><div class="tile">${T('🎒 เมล็ดที่เลือกไว้')}<b class="${tot<act?'warn':'ok'}">${tot}</b>${tot<act?T('ไม่พอ ขาด {0}',act-tot):T('เพียงพอ')}</div>`;
+ [['s1',act>0],['s2',S.sc.length>0],['s3',sn>0],['s4',S.cr.some(r=>r.some(Boolean))]].forEach(([i,v])=>$('#'+i).classList.toggle('done',v));$('#s3i').textContent=sn?T('เลือกแล้ว {0} รายการ',sn):T('ยังไม่ได้เลือก');
  const need=Math.ceil(act/30),w=$('#warn');
- w.innerHTML=!act?'':!S.sc.length?'<span class="mut">ℹ️ ไม่ใช้หุ่นไล่กา (0 ตัว) — วางแผนผังโดยไม่มีหุ่นไล่กา (ถ้าต้องการ เพิ่มได้ 1 ตัวดูแล 30 ช่อง)</span>':act>S.sc.length*30?`<span class="warn">⚠️ ช่องปลูก ${act} ช่อง เกินที่หุ่นไล่กา ${S.sc.length} ตัวดูแล (${S.sc.length*30}) ควรวางเพิ่มอย่างน้อย ${need-S.sc.length} ตัว</span>`:'<span class="ok">✅ หุ่นไล่กาดูแลครบทุกช่อง</span>';
+ w.innerHTML=!act?'':!S.sc.length?'<span class="mut">ℹ️ '+T('ไม่ใช้หุ่นไล่กา (0 ตัว) — วางแผนผังโดยไม่มีหุ่นไล่กา (ถ้าต้องการ เพิ่มได้ 1 ตัวดูแล 30 ช่อง)')+'</span>':act>S.sc.length*30?`<span class="warn">⚠️ ${T('ช่องปลูก {0} ช่อง เกินที่หุ่นไล่กา {1} ตัวดูแล ({2}) ควรวางเพิ่มอย่างน้อย {3} ตัว',act,S.sc.length,S.sc.length*30,need-S.sc.length)}</span>`:'<span class="ok">✅ '+T('หุ่นไล่กาดูแลครบทุกช่อง')+'</span>';
  stats(A);info();fert();dg();save();wideFlag()}
-const DG='<b>👑 ขั้นตอนทำ Dreamcrown</b><ol style="margin:6px 0 6px 1.2em;padding:0"><li>ต้องถึง Farming Level 6 ก่อน</li><li><b>Plump:</b> ปลูกพืชชนิดเดียวกัน 6 ต้นเป็นแปลง 2x3 ใส่ปุ๋ยคุณภาพอย่างน้อย 3 ต้น</li><li><b>Strange:</b> ปลูกชนิดเดิม 3 ต้น ประกบกับพืชอีกชนิด 3 ต้น (ใส่ปุ๋ยคุณภาพที่ฝั่งชนิดเดิม)</li><li>เมื่อได้ Plump และ Strange ชนิดเดียวกันแล้ว วางติดกันและ <b>ห้ามเก็บเกี่ยว</b></li><li>ปลูกเมล็ดชนิดเดิมอีก 2 ต้นติดกับคู่เดิมเป็นสี่เหลี่ยม 2x2 ใส่ปุ๋ย รดน้ำ แล้วรอ</li><li>ถ้าไม่ได้ Dreamcrown ให้เก็บเฉพาะ 2 ต้นปกติ แล้วปลูกใหม่ ห้ามแตะ Plump/Strange เดิม</li></ol><b>ต้องใช้พืชประหลาด (Strange) และพืชสมบูรณ์ (Plump) ชนิดเดียวกัน</b> ถ้าปลูกได้ให้ขุด Plump/Strange เก็บไว้เพื่อใช้ทำรอบถัดไป<br><span class="mut">ไม่มีการรับประกัน 100% และอาจต้องรอหลายรอบรีเซ็ตเซิร์ฟเวอร์ · ผังขั้นเตรียมของแอป (Strange แบบสลับหมากรุก 3+3) เป็นการจัดวางตามกฎ "ติดต่างชนิด ≥2 ด้าน" ของแอปนี้ ไม่ใช่ตัวเลขยืนยันจากเกม</span>';
+const DG=()=>`<b>👑 ${T('ขั้นตอนทำ Dreamcrown')}</b><ol style="margin:6px 0 6px 1.2em;padding:0"><li>${T('ต้องถึง Farming Level 6 ก่อน')}</li><li>${T('<b>Plump:</b> ปลูกพืชชนิดเดียวกัน 6 ต้นเป็นแปลง 2x3 ใส่ปุ๋ยคุณภาพอย่างน้อย 3 ต้น')}</li><li>${T('<b>Strange:</b> ปลูกชนิดเดิม 3 ต้น ประกบกับพืชอีกชนิด 3 ต้น (ใส่ปุ๋ยคุณภาพที่ฝั่งชนิดเดิม)')}</li><li>${T('เมื่อได้ Plump และ Strange ชนิดเดียวกันแล้ว วางติดกันและ <b>ห้ามเก็บเกี่ยว</b>')}</li><li>${T('ปลูกเมล็ดชนิดเดิมอีก 2 ต้นติดกับคู่เดิมเป็นสี่เหลี่ยม 2x2 ใส่ปุ๋ย รดน้ำ แล้วรอ')}</li><li>${T('ถ้าไม่ได้ Dreamcrown ให้เก็บเฉพาะ 2 ต้นปกติ แล้วปลูกใหม่ ห้ามแตะ Plump/Strange เดิม')}</li></ol>${T('<b>ต้องใช้พืชประหลาด (Strange) และพืชสมบูรณ์ (Plump) ชนิดเดียวกัน</b> ถ้าปลูกได้ให้ขุด Plump/Strange เก็บไว้เพื่อใช้ทำรอบถัดไป')}<br><span class="mut">${T('ไม่มีการรับประกัน 100% และอาจต้องรอหลายรอบรีเซ็ตเซิร์ฟเวอร์ · ผังขั้นเตรียมของแอป (Strange แบบสลับหมากรุก 3+3) เป็นการจัดวางตามกฎ "ติดต่างชนิด ≥2 ด้าน" ของแอปนี้ ไม่ใช่ตัวเลขยืนยันจากเกม')}</span>`;
 function dreamChk(){const m={};sel().filter(c=>c.id.includes(':')&&S.inv[c.id].n>0).forEach(c=>{const[a,t]=c.id.split(':');(m[a]=m[a]||{P:0,S:0})[t]+=S.inv[c.id].n});const ks=Object.keys(m);if(ks.some(k=>m[k].P&&m[k].S))return'';
  const P=ks.some(k=>m[k].P),Q=ks.some(k=>m[k].S);
- return'⚠️ ต้องมี Plump และ Strange ชนิดเดียวกันก่อน — '+(!ks.length?'ตอนนี้ยังไม่มี Plump และ Strange ในคลัง':P&&Q?'ตอนนี้มี Plump และ Strange แต่คนละชนิดกัน':P?'ตอนนี้มี Plump แต่ยังไม่มี Strange':'ตอนนี้มี Strange แต่ยังไม่มี Plump')+' (เพิ่มได้ที่ "💎 คลังพืชกลายพันธุ์ของฉัน" และติ๊กใช้งาน)'}
-function dg(){const e=$('#dg'),ck=S.goal==='dream'?dreamChk():'',h=S.goal==='dream'?(ck?'<div class="warn" style="font-weight:700;margin-bottom:6px">'+ck+'</div>':'')+DG:'';if(e.dataset.h===h)return;e.dataset.h=h;e.innerHTML=h;e.style.cssText=h?'margin-top:8px;padding:10px 12px;border:2px dashed var(--line);border-radius:14px;font-size:.85rem;line-height:1.5':''}
+ return'⚠️ '+T('ต้องมี Plump และ Strange ชนิดเดียวกันก่อน')+' — '+T(!ks.length?'ตอนนี้ยังไม่มี Plump และ Strange ในคลัง':P&&Q?'ตอนนี้มี Plump และ Strange แต่คนละชนิดกัน':P?'ตอนนี้มี Plump แต่ยังไม่มี Strange':'ตอนนี้มี Strange แต่ยังไม่มี Plump')+' '+T('(เพิ่มได้ที่ "💎 คลังพืชกลายพันธุ์ของฉัน" และติ๊กใช้งาน)')}
+function dg(){const e=$('#dg'),ck=S.goal==='dream'?dreamChk():'',h=S.goal==='dream'?(ck?'<div class="warn" style="font-weight:700;margin-bottom:6px">'+ck+'</div>':'')+DG():'';if(e.dataset.h===h)return;e.dataset.h=h;e.innerHTML=h;e.style.cssText=h?'margin-top:8px;padding:10px 12px;border:2px dashed var(--line);border-radius:14px;font-size:.85rem;line-height:1.5':''}
 function stats(A){A=A||an();const u={};let p=0,s=0,d=0;
  for(let r=0;r<S.R;r++)for(let c=0;c<S.C;c++)if(pl(r,c)&&S.cr[r][c]){u[S.cr[r][c]]=(u[S.cr[r][c]]||0)+1;p+=A[r][c].p;s+=+(A[r][c].s>=2);d+=A[r][c].d}
- const rows=[...S.crops,...mutItems()].filter(c=>u[c.id]||S.inv[c.id].on).map(c=>[c,S.inv[c.id].n||0]).map(([c,n])=>{const l=n-(u[c.id]||0);return`<tr><td>${c.e} ${c.n}</td><td>ใช้ ${u[c.id]||0}</td><td>มี ${n}</td><td class="${l<0?'warn':'ok'}">เหลือ ${l}</td></tr>`}).join('');
- $('#stats').innerHTML=`<table>${rows||'<tr><td>ยังไม่มีพืช</td></tr>'}</table><div class="row"><span class="chip">🟡 Plump ${p}</span><span class="chip">🟣 Strange ${s}</span><span class="chip">👑 Dream ${d}</span><span class="chip">💰 มูลค่ารวม ${fmtV(val(A))}</span></div><p class="mut">ตัวเลขนับ “ช่องที่มีโอกาส” ไม่ใช่ตัวการันตี (ในเกมสุ่มเกิด): Plump = ปลูกชนิดเดียวกันเป็นกลุ่ม 2x2, Strange = ติดพืชต่างชนิด ตั้งแต่ 2 ด้านขึ้นไป (S ตัวเล็ก = ติด 1 ด้าน โอกาสต่ำกว่า), Dreamcrown = บล็อก 2x2 ที่มี Plump 1 + Strange 1 + เมล็ดปกติ 2 เม็ดชนิดเดียวกัน (หรือ 2x3 โดย P/S อยู่ตรงกลาง)</p>`}
+ const rows=[...S.crops,...mutItems()].filter(c=>u[c.id]||S.inv[c.id].on).map(c=>[c,S.inv[c.id].n||0]).map(([c,n])=>{const l=n-(u[c.id]||0);return`<tr><td>${c.e} ${cn(c)}</td><td>${T('ใช้ {0}',u[c.id]||0)}</td><td>${T('มี {0}',n)}</td><td class="${l<0?'warn':'ok'}">${T('เหลือ {0}',l)}</td></tr>`}).join('');
+ $('#stats').innerHTML=`<table>${rows||`<tr><td>${T('ยังไม่มีพืช')}</td></tr>`}</table><div class="row"><span class="chip">🟡 Plump ${p}</span><span class="chip">🟣 Strange ${s}</span><span class="chip">👑 Dream ${d}</span><span class="chip">💰 ${T('มูลค่ารวม')} ${fmtV(val(A))}</span></div><p class="mut">${T('ตัวเลขนับ “ช่องที่มีโอกาส” ไม่ใช่ตัวการันตี (ในเกมสุ่มเกิด): Plump = ปลูกชนิดเดียวกันเป็นกลุ่ม 2x2, Strange = ติดพืชต่างชนิด ตั้งแต่ 2 ด้านขึ้นไป (S ตัวเล็ก = ติด 1 ด้าน โอกาสต่ำกว่า), Dreamcrown = บล็อก 2x2 ที่มี Plump 1 + Strange 1 + เมล็ดปกติ 2 เม็ดชนิดเดียวกัน (หรือ 2x3 โดย P/S อยู่ตรงกลาง)')}</p>`}
 function info(){infoCore();$('#minfo').innerHTML=$('#info').innerHTML;mark()}
 function mark(){document.querySelectorAll('#grid>.hv').forEach(e=>e.classList.remove('hv'));if(hov){const el=document.querySelector(`#grid>div[data-r="${hov[0]}"][data-c="${hov[1]}"]`);if(el)el.classList.add('hv')}}
 function wideFlag(){const g=$('#grid'),w=$('#boardW');g.classList.toggle('wide',g.scrollWidth>w.clientWidth+1)}
-function infoCore(){const e=$('#info');if(!hov){e.textContent='แตะ/ชี้ที่ช่องเพื่อดูสถานะ';return}
- const[r,c]=hov;if(!inb(r,c)||!S.on[r][c]){e.textContent='ช่องนี้ปิดอยู่';return}
- if(isSc(r,c)){e.textContent='🧑‍🌾 Ol\' Trusty ดูแล 30 ช่องที่ใกล้ที่สุด';return}
+function infoCore(){const e=$('#info');if(!hov){e.textContent=T('แตะ/ชี้ที่ช่องเพื่อดูสถานะ');return}
+ const[r,c]=hov;if(!inb(r,c)||!S.on[r][c]){e.textContent=T('ช่องนี้ปิดอยู่');return}
+ if(isSc(r,c)){e.textContent='🧑‍🌾 '+T("Ol' Trusty ดูแล 30 ช่องที่ใกล้ที่สุด");return}
  const id=S.cr[r][c],cr=id&&cp(id),f=an()[r][c];
- e.innerHTML=`<b>แถว ${r+1} คอลัมน์ ${c+1}: ${cr?cr.e+' '+cr.n:'ว่าง'}</b><br>`+(cr?[f.p&&(id.includes(':')?'🟡 Plump (กลายพันธุ์แล้ว)':'🟡 Plump — มีโอกาสเกิด (ปลูกชนิดเดียวกันเป็นกลุ่ม 2x2)'),f.s&&(id.includes(':')?'🟣 Strange (กลายพันธุ์แล้ว)':`🟣 Strange — มีโอกาสเกิด (ติดต่างชนิด ${f.s} ด้าน ยิ่งมากยิ่งสูง)`),f.d&&'👑 Dreamcrown — ครบเงื่อนไขบล็อก (Plump+Strange+เมล็ด 2 เม็ด)'].filter(Boolean).join('<br>')||'ยังไม่เข้าเงื่อนไขกลายพันธุ์':'')+(S.sc.length?'<br>'+(cover()[r][c]?'🛡️ อยู่ในระยะหุ่นไล่กา':'⚠️ นอกระยะหุ่นไล่กา'):'')}
+ e.innerHTML=`<b>${T('แถว {0} คอลัมน์ {1}:',r+1,c+1)} ${cr?cr.e+' '+cn(cr):T('ว่าง')}</b><br>`+(cr?[f.p&&T(id.includes(':')?'🟡 Plump (กลายพันธุ์แล้ว)':'🟡 Plump — มีโอกาสเกิด (ปลูกชนิดเดียวกันเป็นกลุ่ม 2x2)'),f.s&&(id.includes(':')?T('🟣 Strange (กลายพันธุ์แล้ว)'):T('🟣 Strange — มีโอกาสเกิด (ติดต่างชนิด {0} ด้าน ยิ่งมากยิ่งสูง)',f.s)),f.d&&T('👑 Dreamcrown — ครบเงื่อนไขบล็อก (Plump+Strange+เมล็ด 2 เม็ด)')].filter(Boolean).join('<br>')||T('ยังไม่เข้าเงื่อนไขกลายพันธุ์'):'')+(S.sc.length?'<br>'+(cover()[r][c]?T('🛡️ อยู่ในระยะหุ่นไล่กา'):T('⚠️ นอกระยะหุ่นไล่กา')):'')}
 function fert(){const g=S.goal,t=g==='balanced'?['YieldBoost','เพิ่มจำนวนผลผลิต — เหมาะกับสายเน้นปริมาณ']:['QualityPro','เพิ่มโอกาสกลายพันธุ์ — เหมาะกับสาย Plump/Strange/Dreamcrown'];
- $('#fert').innerHTML=`<b>🥇 ${t[0]}</b><br>${t[1]}<br><b>⚡ FastGro</b> (เสริม)<br>ร่นเวลาโต เหมาะเมื่อมีพืช 2 วัน และอยากเก็บเร็วขึ้น<p class="mut">ชื่อปุ๋ยตามที่ระบุไว้ ผลจริงตรวจสอบในเกมอีกครั้ง</p>`}
+ $('#fert').innerHTML=`<b>🥇 ${t[0]}</b><br>${T(t[1])}<br><b>⚡ FastGro</b> (${T('เสริม')})<br>${T('ร่นเวลาโต เหมาะเมื่อมีพืช 2 วัน และอยากเก็บเร็วขึ้น')}<p class="mut">${T('ชื่อปุ๋ยตามที่ระบุไว้ ผลจริงตรวจสอบในเกมอีกครั้ง')}</p>`}
 function renderPanels(){
- $('#goals').innerHTML=Object.entries(GOALS).map(([k,v])=>`<label class="g"><input type="radio" name="gl" value="${k}" ${S.goal===k?'checked':''}><span>${v[0]}<small>${v[1]}</small></span></label>`).join('');
- $('#filt').innerHTML=[[0,'ทั้งหมด'],[1,'โต 1 วัน'],[2,'โต 2 วัน']].map(([v,t])=>`<button class="b ${S.filt===v?'on':''}" data-f="${v}">${t}</button>`).join('');
- $('#inv').innerHTML=[...S.crops,...mutItems()].map(c=>{const i=S.inv[c.id]||(S.inv[c.id]={on:false,n:10});return`<div class="inv ${i.on?'on':'u'} ${ok(c)?'':'off'}"><input type="checkbox" data-i="${c.id}" ${i.on?'checked':''} ${ok(c)?'':'disabled'}><span>${c.e}${c.id.includes(':')?(c.id.endsWith(':P')?'🟡':'🟣'):''} ${c.n} <span class="chip">${c.d} วัน</span>${c.id.includes(':')?`<button class="b" data-md="${c.id}">✕</button>`:''}</span><span class="inv-step"><button class="b" type="button" data-dn="${c.id}" data-d="-1" aria-label="ลด ${c.n}">−</button><input type="number" min="0" inputmode="numeric" class="inv-val" data-n="${c.id}" value="${i.n}" aria-label="จำนวน ${c.n}"><button class="b" type="button" data-dn="${c.id}" data-d="1" aria-label="เพิ่ม ${c.n}">+</button></span></div>`}).join('');
- const SCUI='หุ่นไล่กา <button class="b" data-sc="-" aria-label="ลดหุ่นไล่กา">−</button> <b id="scn"></b> ตัว <button class="b" data-sc="+" aria-label="เพิ่มหุ่นไล่กา">+</button> <span class="mut" id="screc"></span> <button class="b pri" data-sc="best">🎯 วางจุดที่ดีที่สุดให้</button> ';const cur=S.tool||'view',TB=a=>a.map(([k,t])=>`<button class="b ${cur===k?'on':''}" data-t="${k}" aria-pressed="${cur===k}">${t}</button>`).join('');$('#tools2').innerHTML=SCUI+TB([['scare','🧑‍🌾 วางหุ่นไล่กา']]);$('#hotbar').innerHTML=TB([['view','👆 ดูข้อมูล'],['seed','🌱 ปลูก'],['erase','🧽 ลบ'],['scare','🧑‍🌾 หุ่นไล่กา']]);$('#grid').classList.toggle('view',!S.tool);
- $('#sizer').innerHTML=`แถว <button class="b" data-z="R-" aria-label="ลดแถว">−</button> <b>${S.R}</b> <button class="b" data-z="R+" aria-label="เพิ่มแถว">+</button> คอลัมน์ <button class="b" data-z="C-" aria-label="ลดคอลัมน์">−</button> <b>${S.C}</b> <button class="b" data-z="C+" aria-label="เพิ่มคอลัมน์">+</button>`;
+ $('#goals').innerHTML=Object.entries(GOALS).map(([k,v])=>`<label class="g"><input type="radio" name="gl" value="${k}" ${S.goal===k?'checked':''}><span>${T(v[0])}<small>${T(v[1])}</small></span></label>`).join('');
+ $('#filt').innerHTML=[[0,'ทั้งหมด'],[1,'โต 1 วัน'],[2,'โต 2 วัน']].map(([v,t])=>`<button class="b ${S.filt===v?'on':''}" data-f="${v}">${T(t)}</button>`).join('');
+ $('#inv').innerHTML=[...S.crops,...mutItems()].map(c=>{const i=S.inv[c.id]||(S.inv[c.id]={on:false,n:10});return`<div class="inv ${i.on?'on':'u'} ${ok(c)?'':'off'}"><input type="checkbox" data-i="${c.id}" ${i.on?'checked':''} ${ok(c)?'':'disabled'}><span>${c.e}${c.id.includes(':')?(c.id.endsWith(':P')?'🟡':'🟣'):''} ${cn(c)} <span class="chip">${T('{0} วัน',c.d)}</span>${c.id.includes(':')?`<button class="b" data-md="${c.id}">✕</button>`:''}</span><span class="inv-step"><button class="b" type="button" data-dn="${c.id}" data-d="-1" aria-label="${T('ลด {0}',cn(c))}">−</button><input type="number" min="0" inputmode="numeric" class="inv-val" data-n="${c.id}" value="${i.n}" aria-label="${T('จำนวน {0}',cn(c))}"><button class="b" type="button" data-dn="${c.id}" data-d="1" aria-label="${T('เพิ่ม {0}',cn(c))}">+</button></span></div>`}).join('');
+ const SCUI=T('หุ่นไล่กา')+' <button class="b" data-sc="-" aria-label="'+T('ลดหุ่นไล่กา')+'">−</button> <b id="scn"></b> '+T('ตัว')+' <button class="b" data-sc="+" aria-label="'+T('เพิ่มหุ่นไล่กา')+'">+</button> <span class="mut" id="screc"></span> <button class="b pri" data-sc="best">'+T('🎯 วางจุดที่ดีที่สุดให้')+'</button> ';const cur=S.tool||'view',TB=a=>a.map(([k,t])=>`<button class="b ${cur===k?'on':''}" data-t="${k}" aria-pressed="${cur===k}">${T(t)}</button>`).join('');$('#tools2').innerHTML=SCUI+TB([['scare','🧑‍🌾 วางหุ่นไล่กา']]);$('#hotbar').innerHTML=TB([['view','👆 ดูข้อมูล'],['seed','🌱 ปลูก'],['erase','🧽 ลบ'],['scare','🧑‍🌾 หุ่นไล่กา']]);$('#grid').classList.toggle('view',!S.tool);
+ $('#sizer').innerHTML=`${T('แถว')} <button class="b" data-z="R-" aria-label="${T('ลดแถว')}">−</button> <b>${S.R}</b> <button class="b" data-z="R+" aria-label="${T('เพิ่มแถว')}">+</button> ${T('คอลัมน์')} <button class="b" data-z="C-" aria-label="${T('ลดคอลัมน์')}">−</button> <b>${S.C}</b> <button class="b" data-z="C+" aria-label="${T('เพิ่มคอลัมน์')}">+</button>`;
  const L=sel();if(!L.find(c=>c.id===S.seed))S.seed=L[0]&&L[0].id;
- $('#seeds').innerHTML=L.map(c=>`<button class="b ${S.tool==='seed'&&S.seed===c.id?'on':''}" data-s="${c.id}">${c.e} ${c.n}</button>`).join('')||'<span class="mut">ติ๊กเมล็ดในคลังเพื่อเลือกปลูก</span>';
- $('#msp').innerHTML=S.crops.map(c=>`<option value="${c.id}">${c.e} ${c.n}</option>`).join('');
+ $('#seeds').innerHTML=L.map(c=>`<button class="b ${S.tool==='seed'&&S.seed===c.id?'on':''}" data-s="${c.id}">${c.e} ${cn(c)}</button>`).join('')||'<span class="mut">'+T('ติ๊กเมล็ดในคลังเพื่อเลือกปลูก')+'</span>';
+ $('#msp').innerHTML=S.crops.map(c=>`<option value="${c.id}">${c.e} ${cn(c)}</option>`).join('');
  const pr={};mutItems().forEach(c=>{const[s,t]=c.id.split(':');(pr[s]=pr[s]||{P:0,S:0})[t]+=S.inv[c.id].n});
- $('#mlist').innerHTML=(Object.keys(pr).length?'<div class="mut">'+Object.entries(pr).map(([k,v])=>`${cp(k).e} คู่ Dreamcrown: ${Math.min(v.P,v.S)}`+(v.P&&v.S?'':` (ขาด ${v.P?'Strange':'Plump'})`)).join(' · ')+'</div>':'');
+ $('#mlist').innerHTML=(Object.keys(pr).length?'<div class="mut">'+Object.entries(pr).map(([k,v])=>`${cp(k).e} ${T('คู่ Dreamcrown:')} ${Math.min(v.P,v.S)}`+(v.P&&v.S?'':` (${T('ขาด')} ${v.P?'Strange':'Plump'})`)).join(' · ')+'</div>':'');
  $('#ov').checked=S.ov}
 function resize(R,C){R=Math.max(1,Math.min(20,R));C=Math.max(1,Math.min(20,C));const o=S.on,k=S.cr;
  S.on=Array.from({length:R},(_,r)=>Array.from({length:C},(_,c)=>o[r]&&o[r][c]!==undefined?o[r][c]:true));
@@ -299,10 +405,10 @@ function quotas(N,L,used={}){const q={};L.forEach(c=>q[c.id]=0);let left=N,act=L
  ตัวคูณโบนัสต่อช่อง: Plump +50% · Strange +50% · Dreamcrown +100% (ปรับที่ VAL) — ค่าเหล่านี้เป็นสมมติฐาน ไม่ใช่ตัวเลขจากเกม */
 const PRICE={},VAL={p:.5,s:.5,d:1},price=id=>PRICE[sp(id)]>0?PRICE[sp(id)]:1;
 function val(A){A=A||an();let t=0;for(let r=0;r<S.R;r++)for(let c=0;c<S.C;c++){const id=S.cr[r][c];if(!id||!pl(r,c))continue;const f=A[r][c];t+=price(id)*(1+VAL.p*f.p+VAL.s*+(f.s>=2)+VAL.d*f.d)}return t}
-const fmtV=v=>(Math.round(v*100)/100).toLocaleString('th-TH');
+const fmtV=v=>(Math.round(v*100)/100).toLocaleString(LANG==='en'?'en-US':'th-TH');
 const rng=a=>()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
 const SEEDS=40,CLIMB=3000;
-function gen(){const L=sel();if(!L.length)return toast('เลือกเมล็ดในคลังก่อนนะ 🌱');
+function gen(){const L=sel();if(!L.length)return toast(T('เลือกเมล็ดในคลังก่อนนะ 🌱'));
  const{R,C}=S,G=S.cr;G.forEach(r=>r.fill(null));let pairs=0,lack='';const used={};
  if(S.goal==='dream'){const m={};sel().filter(c=>c.id.includes(':')).forEach(c=>{const[s,t]=c.id.split(':');(m[s]=m[s]||{P:0,S:0})[t]+=S.inv[c.id].n});const f=(r,c)=>pl(r,c)&&!G[r][c];
   for(const s in m){const pn=sel().some(c=>c.id===s)?S.inv[s].n:0;let k=Math.min(m[s].P,m[s].S,Math.floor(pn/2));if(m[s].P&&m[s].S&&!k)lack=s;
@@ -313,7 +419,7 @@ function gen(){const L=sel();if(!L.length)return toast('เลือกเมล
   if(A0&&B0)out:for(let r=0;r<R-1;r++)for(let c=0;c<C-2;c++){if(!fit(r,c))continue;for(const[dr,dc]of[[0,3],[2,0],[0,-3],[-2,0]]){if(!fit(r+dr,c+dc))continue;
    for(let i=0;i<2;i++)for(let j=0;j<3;j++){G[r+i][c+j]=A0;G[r+dr+i][c+dc+j]=(i+j)%2?B0:A0}
    used[A0]=(used[A0]||0)+9;used[B0]=(used[B0]||0)+3;ph=1;break out}}
-  stage=ph?` · ⚠️ ต้องมี Plump และ Strange ชนิดเดียวกันก่อน จึงวางขั้นเตรียมให้ ${cp(A0).e}: Plump 2x3 (6 ต้น) + Strange (${cp(A0).e}3 + ${cp(B0).e}3) — ดูขั้นตอนด้านล่าง`:' · ⚠️ ต้องมี Plump และ Strange ชนิดเดียวกันก่อน (ตอนนี้ยังไม่มี) และเมล็ดไม่พอวางแปลงเตรียม (ต้องมีชนิดหลัก ≥9 เม็ด + อีกชนิด ≥3 เม็ด)'}
+  stage=ph?T(' · ⚠️ ต้องมี Plump และ Strange ชนิดเดียวกันก่อน จึงวางขั้นเตรียมให้ {0}: Plump 2x3 (6 ต้น) + Strange ({0}3 + {1}3) — ดูขั้นตอนด้านล่าง',cp(A0).e,cp(B0).e):T(' · ⚠️ ต้องมี Plump และ Strange ชนิดเดียวกันก่อน (ตอนนี้ยังไม่มี) และเมล็ดไม่พอวางแปลงเตรียม (ต้องมีชนิดหลัก ≥9 เม็ด + อีกชนิด ≥3 เม็ด)')}
  const base=G.map(r=>r.slice()),lock=base.map(r=>r.map(Boolean)),mode=S.goal;let miss=0;
  // สร้างผังหนึ่งแบบจากค่า seed (PRNG แบบกำหนดค่าตายตัว: seed เดิม = ผังเดิมเสมอ)
  const fill=seed=>{const rnd=rng(seed),cells=[];for(let r=0;r<R;r++)for(let c=0;c<C;c++)G[r][c]=base[r][c];
@@ -350,7 +456,7 @@ function gen(){const L=sel();if(!L.length)return toast('เลือกเมล
   for(let i=0;i<fc.length;i++)for(let j=i+1;j<fc.length;j++){const[a,b]=fc[i],[x,y]=fc[j];if(G[a][b]===G[x][y])continue;if(ev++>=CLIMB)break climb;
    const t=G[a][b];G[a][b]=G[x][y];G[x][y]=t;const v=score();if(v>bV+1e-9){bV=v;imp=true}else{G[x][y]=G[a][b];G[a][b]=t}}
   if(!imp)break}
- draw();const A2=an();let pc=0;for(let r=0;r<R;r++)for(let c=0;c<C;c++)if(pl(r,c)&&G[r][c]&&A2[r][c].p)pc++;toast((miss?`เมล็ดไม่พอ เหลือช่องว่าง ${miss} ช่อง`:'จัดผังเรียบร้อย ✨')+` · มูลค่ารวม ${fmtV(val(A2))} · Plump ${pc} ช่อง`+(pairs?` · Dreamcrown ${pairs} บล็อก`:'')+(lack?` · ชนิด ${cp(lack).e} ต้องติ๊กเมล็ดปกติอย่างน้อย 2 เม็ดด้วยถึงทำ Dreamcrown ได้`:'')+stage)}
+ draw();const A2=an();let pc=0;for(let r=0;r<R;r++)for(let c=0;c<C;c++)if(pl(r,c)&&G[r][c]&&A2[r][c].p)pc++;toast((miss?T('เมล็ดไม่พอ เหลือช่องว่าง {0} ช่อง',miss):T('จัดผังเรียบร้อย ✨'))+T(' · มูลค่ารวม {0} · Plump {1} ช่อง',fmtV(val(A2)),pc)+(pairs?T(' · Dreamcrown {0} บล็อก',pairs):'')+(lack?T(' · ชนิด {0} ต้องติ๊กเมล็ดปกติอย่างน้อย 2 เม็ดด้วยถึงทำ Dreamcrown ได้',cp(lack).e):'')+stage)}
 let DL=0;
 function setSc(n,fresh){if(fresh&&performance.now()>DL)DL=performance.now()+1500;const A=[];S.on.forEach((row,r)=>row.forEach((v,c)=>v&&A.push([r,c])));n=Math.max(0,Math.min(n,A.length));
  if(!n){S.sc=[];renderPanels();draw();return}
@@ -367,12 +473,12 @@ function setSc(n,fresh){if(fresh&&performance.now()>DL)DL=performance.now()+1500
   res=Bx.map(i=>A[i])}
  S.sc=res;res.forEach(([r,c])=>S.cr[r][c]=null);renderPanels();draw()}
 const uncov=()=>{const V=cover();let u=0;for(let r=0;r<S.R;r++)for(let c=0;c<S.C;c++)if(pl(r,c)&&!V[r][c])u++;return u};
-function bestSc(){const act=S.on.flat().filter(Boolean).length;if(!act)return toast('ยังไม่มีช่องปลูกในแปลง');const rec=Math.max(1,Math.ceil(act/31)),auto=!S.sc.length;let n=S.sc.length||rec;DL=performance.now()+4000;setSc(n,true);
+function bestSc(){const act=S.on.flat().filter(Boolean).length;if(!act)return toast(T('ยังไม่มีช่องปลูกในแปลง'));const rec=Math.max(1,Math.ceil(act/31)),auto=!S.sc.length;let n=S.sc.length||rec;DL=performance.now()+4000;setSc(n,true);
  while(auto&&uncov()>0&&n<rec+3&&performance.now()<DL)setSc(++n,true);
- const u=uncov();toast(u?`วาง ${S.sc.length} ตัวแล้ว เหลือช่องที่คลุมไม่ได้น้อยที่สุด ${u} ช่อง — ลองเพิ่มหุ่นอีกตัว`:`วาง ${S.sc.length} ตัว คลุมครบทุกช่อง ✅`)}
-function preset(){const P=sel().sort((a,b)=>S.inv[b.id].n-S.inv[a.id].n).slice(0,3);if(!P.length)return toast('ติ๊กเลือกเมล็ดในคลังก่อน แล้วกดทางลัดอีกครั้ง 🌱');const m={R:P[0].id,Y:P[1%P.length].id,G:P[2%P.length].id,S:'S'},L=['#YYGRR#','GYYGRRG','YRRSGGY','GRRGYYR','#GGRYY#'];
+ const u=uncov();toast(u?T('วาง {0} ตัวแล้ว เหลือช่องที่คลุมไม่ได้น้อยที่สุด {1} ช่อง — ลองเพิ่มหุ่นอีกตัว',S.sc.length,u):T('วาง {0} ตัว คลุมครบทุกช่อง ✅',S.sc.length))}
+function preset(){const P=sel().sort((a,b)=>S.inv[b.id].n-S.inv[a.id].n).slice(0,3);if(!P.length)return toast(T('ติ๊กเลือกเมล็ดในคลังก่อน แล้วกดทางลัดอีกครั้ง 🌱'));const m={R:P[0].id,Y:P[1%P.length].id,G:P[2%P.length].id,S:'S'},L=['#YYGRR#','GYYGRRG','YRRSGGY','GRRGYYR','#GGRYY#'];
  S.R=5;S.C=7;S.on=L.map(s=>[...s].map(x=>x!=='#'));S.cr=L.map(s=>[...s].map(x=>x==='#'||x==='S'?null:m[x]));S.sc=[[2,3]];
- S.goal='hybrid';renderPanels();draw();toast(P.length<3?`ใช้ ${P.map(c=>c.e).join(' ')} (เลือกครบ 3 ชนิดจะได้สัดส่วน 10:10:10)`:`โหลดผังแล้ว ใช้ ${P.map(c=>c.e).join(' ')}`)}
+ S.goal='hybrid';renderPanels();draw();toast(T(P.length<3?'ใช้ {0} (เลือกครบ 3 ชนิดจะได้สัดส่วน 10:10:10)':'โหลดผังแล้ว ใช้ {0}',P.map(c=>c.e).join(' ')))}
 function apply([r,c]){const t=S.tool;if(!t)return;drag.n++;
  if(t==='scare'){if(drag.n===1&&S.on[r][c]){S.cr[r][c]=null;S.sc=isSc(r,c)?S.sc.filter(s=>!(s[0]===r&&s[1]===c)):[...S.sc,[r,c]]}}
  else if(t==='seed'){if(pl(r,c)&&S.seed)S.cr[r][c]=S.seed}
@@ -403,15 +509,15 @@ $('#inv').onclick=e=>{const b=e.target.closest('button[data-dn]');if(!b)return;i
 $('#ov').onchange=e=>{S.ov=e.target.checked;draw()};
 $('#go3').onclick=()=>{if(isMob()){openDr('dl');setTimeout(()=>{const v=$('#inv');v.focus({preventScroll:true});v.scrollIntoView({behavior:'smooth',block:'start'})},80)}else $('#inv').scrollIntoView({behavior:'smooth',block:'center'})};
 $('#gen').onclick=gen;$('#preset').onclick=preset;
-function preset67(){S.R=6;S.C=7;S.on=Array.from({length:6},()=>Array(7).fill(true));S.cr=Array.from({length:6},()=>Array(7).fill(null));S.sc=[[1,3],[4,3]];renderPanels();draw();const u=uncov();toast(`โหลดแปลง 6x7 + หุ่นไล่กา 2 ตัวแล้ว`+(u?` (คลุมไม่ถึง ${u} ช่อง)`:' คลุมครบทุกช่อง')+` · กด ✨ จัดผังอัตโนมัติ ต่อได้`)}
+function preset67(){S.R=6;S.C=7;S.on=Array.from({length:6},()=>Array(7).fill(true));S.cr=Array.from({length:6},()=>Array(7).fill(null));S.sc=[[1,3],[4,3]];renderPanels();draw();const u=uncov();toast(T('โหลดแปลง 6x7 + หุ่นไล่กา 2 ตัวแล้ว')+' '+(u?T('(คลุมไม่ถึง {0} ช่อง)',u):T('คลุมครบทุกช่อง'))+T(' · กด ✨ จัดผังอัตโนมัติ ต่อได้'))}
 $('#preset67').onclick=preset67;
 $('#clr').onclick=()=>{S.cr.forEach(r=>r.fill(null));draw()};
-$('#aadd').onclick=()=>{const n=$('#an').value.trim();if(!n)return toast('ใส่ชื่อพืชก่อน');const id='x'+Date.now();
+$('#aadd').onclick=()=>{const n=$('#an').value.trim();if(!n)return toast(T('ใส่ชื่อพืชก่อน'));const id='x'+Date.now();
  S.crops.push({id,n,e:$('#ae').value.trim()||'🌱',d:+$('#ad').value,c:$('#ac').value});S.inv[id]={on:true,n:10};$('#an').value='';renderPanels();draw()};
-$('#share').onclick=()=>{const c=btoa(unescape(encodeURIComponent(ser())));$('#code').value=c;try{navigator.clipboard.writeText(c).then(()=>toast('คัดลอกโค้ดแล้ว'),()=>toast('สร้างโค้ดแล้ว คัดลอกจากช่องข้อความ'))}catch(e){toast('สร้างโค้ดแล้ว')}};
-$('#load').onclick=()=>{try{des(decodeURIComponent(escape(atob($('#code').value.trim()))));renderPanels();build();draw();toast('โหลดผังแล้ว')}catch(e){toast('โค้ดไม่ถูกต้อง')}};
+$('#share').onclick=()=>{const c=btoa(unescape(encodeURIComponent(ser())));$('#code').value=c;try{navigator.clipboard.writeText(c).then(()=>toast(T('คัดลอกโค้ดแล้ว')),()=>toast(T('สร้างโค้ดแล้ว คัดลอกจากช่องข้อความ')))}catch(e){toast(T('สร้างโค้ดแล้ว'))}};
+$('#load').onclick=()=>{try{des(decodeURIComponent(escape(atob($('#code').value.trim()))));renderPanels();build();draw();toast(T('โหลดผังแล้ว'))}catch(e){toast(T('โค้ดไม่ถูกต้อง'))}};
 $('#mc').onclick=()=>$('#md').hidden=true;
-$('#madd').onclick=()=>{const sp=$('#msp').value,st=$('#mst').value,n=Math.max(1,+$('#mn').value||1),k=sp+':'+st,x=S.inv[k];S.inv[k]={on:true,n:(x?x.n:0)+n};renderPanels();draw();toast('เพิ่มลงคลังเมล็ดพันธุ์แล้ว ติ๊กใช้งานได้ที่ "คลังเมล็ดพันธุ์" ด้านบน')};
+$('#madd').onclick=()=>{const sp=$('#msp').value,st=$('#mst').value,n=Math.max(1,+$('#mn').value||1),k=sp+':'+st,x=S.inv[k];S.inv[k]={on:true,n:(x?x.n:0)+n};renderPanels();draw();toast(T('เพิ่มลงคลังเมล็ดพันธุ์แล้ว ติ๊กใช้งานได้ที่ "คลังเมล็ดพันธุ์" ด้านบน'))};
 
 $('#png').onclick=()=>{const cs=80,p=28,{R,C}=S,A=an(),W=Math.max(C*cs+p*2,360),u={},EF='"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif',TF='Mali,"Noto Sans Thai",Tahoma,sans-serif',INK='#3f3127',CREAM='#f7f3ea',SOIL='#7a5138',GOLD='#f2c14e',HUD='#332e29';
  for(let r=0;r<R;r++)for(let c=0;c<C;c++){const id=S.cr[r][c];if(S.on[r][c]&&!isSc(r,c)&&id)u[id]=(u[id]||0)+1}
@@ -420,20 +526,20 @@ $('#png').onclick=()=>{const cs=80,p=28,{R,C}=S,A=an(),W=Math.max(C*cs+p*2,360),
  const oy=66,LH=30,H=oy+R*cs+p+34+lines.length*LH,ox=(W-C*cs)/2,cv=document.createElement('canvas');cv.width=W;cv.height=H;
  const x=cv.getContext('2d');x.fillStyle=CREAM;x.fillRect(0,0,W,H);
  x.strokeStyle='#cfc0a4';x.lineWidth=2;x.setLineDash([7,6]);x.beginPath();x.roundRect(9,9,W-18,H-18,22);x.stroke();x.setLineDash([]);
- x.textBaseline='middle';x.textAlign='left';x.font='600 20px '+TF;const tt='🪐 Petit Planet · ผังปลูก',tw=x.measureText(tt).width;
+ x.textBaseline='middle';x.textAlign='left';x.font='600 20px '+TF;const tt=T('🪐 Petit Planet · ผังปลูก'),tw=x.measureText(tt).width;
  x.fillStyle=HUD;x.beginPath();x.roundRect(p-4,18,tw+36,40,20);x.fill();x.fillStyle='#fbf6ea';x.fillText(tt,p+14,39);
  x.textAlign='center';
  for(let r=0;r<R;r++)for(let c=0;c<C;c++){if(!S.on[r][c])continue;const id=S.cr[r][c],cr=id&&cp(id),sc=isSc(r,c),X=ox+c*cs,Y=oy+r*cs;
   x.fillStyle=sc?'#fff0c4':cr?cr.c:SOIL;x.beginPath();x.roundRect(X+3,Y+3,cs-6,cs-6,18);x.fill();
   x.lineWidth=sc?4:2;x.strokeStyle=sc?GOLD:cr?'rgba(63,49,39,.28)':'#5d3c28';x.stroke();
   x.font='38px '+EF;x.fillStyle=INK;if(sc)x.fillText('🧑‍🌾',X+cs/2,Y+cs/2);else if(cr){x.fillText(cr.e,X+cs/2,Y+cs/2);const f=A[r][c],b=(f.p?'P':'')+(f.s>=2?'S':f.s?'s':'')+(f.d?'★':'');if(b){x.font='700 13px '+TF;x.fillStyle=INK;x.textAlign='right';x.fillText(b,X+cs-9,Y+cs-12);x.textAlign='center'}}}
- x.textAlign='left';x.fillStyle=INK;x.font='600 16px '+TF;x.fillText('ใช้เมล็ด:',p,oy+R*cs+p-2);
+ x.textAlign='left';x.fillStyle=INK;x.font='600 16px '+TF;x.fillText(T('ใช้เมล็ด:'),p,oy+R*cs+p-2);
  x.font='18px '+EF;lines.forEach((s,i)=>x.fillText(s,p,oy+R*cs+p+22+i*LH));
  $('#mi').src=cv.toDataURL('image/png');$('#md').hidden=false;
  try{const a=document.createElement('a');a.href=$('#mi').src;a.download='petit-planet-layout.png';a.click()}catch(e){}};
 /* ===== UI: ธีม / Bottom Sheet / พับกาง ===== */
 const mq=matchMedia('(max-width:1023.98px)'),isMob=()=>mq.matches;let curDr=null;
-function setTheme(th,keep){document.documentElement.setAttribute('data-theme',th);if(keep){try{localStorage.setItem('pp-theme',th)}catch(e){}}const b=$('#theme');b.textContent=th==='dark'?'☀️':'🌙';b.setAttribute('aria-label',th==='dark'?'สลับเป็นธีมกลางวัน':'สลับเป็นธีมกลางคืน');b.title=b.getAttribute('aria-label')}
+function setTheme(th,keep){document.documentElement.setAttribute('data-theme',th);if(keep){try{localStorage.setItem('pp-theme',th)}catch(e){}}const b=$('#theme');b.textContent=th==='dark'?'☀️':'🌙';b.setAttribute('aria-label',T(th==='dark'?'สลับเป็นธีมกลางวัน':'สลับเป็นธีมกลางคืน'));b.title=b.getAttribute('aria-label')}
 $('#theme').onclick=()=>setTheme(document.documentElement.getAttribute('data-theme')==='dark'?'light':'dark',true);
 try{matchMedia('(prefers-color-scheme:dark)').addEventListener('change',e=>{let s=null;try{s=localStorage.getItem('pp-theme')}catch(x){}if(!s)setTheme(e.matches?'dark':'light')})}catch(e){}
 function openDr(id){curDr=id||null;['dl','dr'].forEach(k=>{const d=$('#'+k),o=k===curDr;d.classList.toggle('open',o);if(isMob())d.setAttribute('aria-hidden',String(!o))});$('#bd').classList.toggle('show',!!curDr);document.body.classList.toggle('lock',!!curDr&&isMob());document.querySelectorAll('#bbar [data-dr]').forEach(b=>{if(b.dataset.dr==='board')return;const on=b.dataset.dr===curDr;b.classList.toggle('on',on);b.setAttribute('aria-expanded',String(on))});if(curDr)setTimeout(()=>{const c=$('#'+curDr+' [data-dr]');c&&c.focus({preventScroll:true})},40)}
@@ -444,7 +550,10 @@ function syncMob(init){const m=isMob();['dl','dr'].forEach(k=>{const d=$('#'+k);
 mq.addEventListener('change',()=>syncMob());
 setTheme(document.documentElement.getAttribute('data-theme')||'light');syncMob(true);
 let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(draw,150)});
-renderPanels();draw();
+function setLang(l,keep){LANG=l;if(keep)try{localStorage.setItem('pp-lang',l)}catch(e){}
+ document.documentElement.lang=l;$('#lang').textContent=l==='en'?'ไทย':'EN';trDom();setTheme(document.documentElement.getAttribute('data-theme'));renderPanels();draw()}
+$('#lang').onclick=()=>setLang(LANG==='en'?'th':'en',true);
+setLang(LANG);
 </script>
 <script data-goatcounter="https://fortpark21.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body></html>
