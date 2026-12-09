@@ -119,7 +119,83 @@ details.more{margin:10px 0}details.more summary{cursor:pointer;font-weight:600;m
 .plot{width:100%;max-width:calc(var(--cols)*64px + (var(--cols) - 1)*4px);grid-template-columns:repeat(var(--cols),minmax(0,1fr))!important}
 .plot .cell{width:100%;height:auto;aspect-ratio:1/1;min-width:0}
 .plot .cell img{width:62%;height:auto;max-width:34px}.plot .cell .sw{width:60%;height:auto;aspect-ratio:1/1;max-width:26px}}
+/* v12 dreamy theme: warm, soft, cosy home-planet feel (overrides above) */
+:root{--bg:#ffeede;--bg2:#e8dcf8;--sky1:#ffe8d4;--sky2:#fde1ea;--sky3:#e6def9;--sky4:#d5ecf4;
+ --card:#fffaf2;--card2:#fffdf8;--ink:#4a3340;--mut:#7b6470;--ac:#ffd27a;--acink:#4a2f1d;--acedge:#eaa650;--ac2:#ffeab8;
+ --bd:#f0d8c4;--stitch:#f4c3cb;--hud:rgba(255,250,243,.88);--hudink:#4a3340;--warnbg:#fff1d2;--warn:#94590c;--cellbg:#7fc25a;--focus:#ff8fb1;
+ --shadow:0 8px 24px rgba(160,100,120,.16);--glow:rgba(255,190,140,.45)}
+:root[data-theme=dark]{--bg:#1a1340;--bg2:#2d1d5e;--sky1:#17123a;--sky2:#2a1c58;--sky3:#4a2a6e;--sky4:#7a3f73;
+ --card:#2b2358;--card2:#352b6a;--ink:#fbf3ea;--mut:#c5b9e0;--ac:#ffd27a;--acink:#4a2f1d;--acedge:#c98a2e;--ac2:#5a4a86;
+ --bd:#4b3f86;--stitch:#6a5aa8;--hud:rgba(30,23,70,.88);--hudink:#fbf3ea;--warnbg:#4d3d2a;--warn:#ffd596;--cellbg:#4f9a3d;--focus:#ffa6c4;
+ --shadow:0 8px 28px rgba(8,4,30,.45);--glow:rgba(255,160,200,.25)}
+body{background-image:linear-gradient(180deg,var(--sky1) 0%,var(--sky2) 40%,var(--sky3) 75%,var(--sky4) 100%);background-attachment:fixed;color:var(--ink)}
+.sky{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+.sky .stars{position:absolute;inset:0;background-image:radial-gradient(2px 2px at 12% 18%,#fff 60%,transparent 62%),radial-gradient(1.5px 1.5px at 28% 64%,#fff 60%,transparent 62%),radial-gradient(2px 2px at 47% 12%,#fff 60%,transparent 62%),radial-gradient(1.5px 1.5px at 63% 48%,#fff 60%,transparent 62%),radial-gradient(2.5px 2.5px at 78% 22%,#fff 60%,transparent 62%),radial-gradient(1.5px 1.5px at 90% 70%,#fff 60%,transparent 62%),radial-gradient(2px 2px at 8% 86%,#fff 60%,transparent 62%),radial-gradient(1.5px 1.5px at 55% 90%,#fff 60%,transparent 62%);opacity:.9;animation:twinkle 5s ease-in-out infinite alternate}
+.sky .stars.b{background-image:radial-gradient(2px 2px at 20% 40%,#fff 60%,transparent 62%),radial-gradient(2.5px 2.5px at 38% 28%,#fff 60%,transparent 62%),radial-gradient(1.5px 1.5px at 70% 80%,#fff 60%,transparent 62%),radial-gradient(2px 2px at 85% 8%,#fff 60%,transparent 62%),radial-gradient(1.5px 1.5px at 5% 52%,#fff 60%,transparent 62%),radial-gradient(2px 2px at 95% 45%,#fff 60%,transparent 62%);animation-delay:2.5s;animation-duration:7s}
+:root:not([data-theme=dark]) .sky .stars{display:none}
+.sky .pl{position:absolute;animation:floaty 9s ease-in-out infinite alternate;filter:drop-shadow(0 6px 14px var(--glow))}
+.sky .p1{width:150px;top:70px;right:-34px}.sky .p2{width:90px;bottom:90px;left:-22px;animation-delay:-4s}
+.sky .sp{position:absolute;width:22px;animation:twinkle 4s ease-in-out infinite alternate}
+.sky .s1{top:150px;left:7%}.sky .s2{top:42%;right:6%;animation-delay:1.5s}.sky .s3{bottom:18%;left:42%;animation-delay:3s;width:16px}
+@keyframes twinkle{from{opacity:.35;transform:scale(.9)}to{opacity:1;transform:scale(1.08)}}
+@keyframes floaty{from{transform:translateY(-8px) rotate(-3deg)}to{transform:translateY(10px) rotate(3deg)}}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+header{background:var(--hud);color:var(--hudink);border:2px solid var(--stitch);border-top:0;border-radius:0 0 30px 30px;box-shadow:var(--shadow);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);padding:14px 22px}
+h1,header h1{color:var(--hudink);font-size:1.3rem;letter-spacing:.2px;text-shadow:0 2px 0 rgba(255,210,122,.55)}
+.btn{background:var(--card2);border:2px solid var(--acedge);border-radius:18px;box-shadow:0 4px 0 var(--acedge),0 8px 16px rgba(190,120,100,.14);transition:transform .15s,box-shadow .15s,background .15s}
+.btn:hover{transform:translateY(-2px);background:var(--ac2);box-shadow:0 6px 0 var(--acedge),0 12px 20px rgba(190,120,100,.2)}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--acedge)}
+.btn.pri{background:linear-gradient(180deg,#ffe29a,#ffc96a);color:var(--acink)}
+.btn.pri:hover{background:linear-gradient(180deg,#ffeaa9,#ffd27a)}
+header .btn{color:var(--acink)}
+:root[data-theme=dark] .btn:not(.pri){color:var(--ink)}
+nav button{background:var(--card2);border:2px solid var(--stitch);border-radius:999px;box-shadow:0 4px 0 var(--stitch);transition:transform .15s,box-shadow .15s,background .15s;color:var(--ink)}
+nav button:hover{transform:translateY(-2px);background:var(--ac2)}
+nav button.on{background:linear-gradient(180deg,#ffe29a,#ffc96a);color:var(--acink);border-color:var(--acedge);box-shadow:0 4px 0 var(--acedge),0 8px 18px var(--glow)}
+section.card,.panel{background:var(--card);border:2px solid var(--bd);border-radius:28px;box-shadow:var(--shadow)}
+section.card::after{inset:6px;border:1.5px dashed var(--stitch);border-radius:22px}
+.panel{background:var(--card2);border-radius:22px;box-shadow:none}
+h2{font-size:1.12rem}
+h2,h3{color:var(--ink)}
+.chip{background:var(--card2);border:2px solid var(--bd);border-radius:999px;color:var(--ink)}
+.chip.pick{box-shadow:0 3px 0 var(--bd);transition:transform .15s,box-shadow .15s,filter .15s,background .15s}
+.chip.pick:hover{transform:translateY(-2px);filter:none;border-color:var(--acedge);box-shadow:0 5px 0 var(--bd),0 8px 14px var(--glow)}
+.chip.pick:active{transform:translateY(2px);box-shadow:none}
+.chip.on{background:var(--ac2);border-color:var(--acedge);box-shadow:0 3px 0 var(--acedge),0 6px 14px var(--glow);color:var(--ink)}
+.chip.tgt.on{outline:3px solid var(--focus)}
+.chip.r0,.chip.r1,.chip.r2,.chip.r3,.chip.r4,.chip.r5,.chip.rn{color:#3b2a33}
+.day{background:var(--ac);color:var(--acink);font-weight:700;border:1.5px solid var(--acedge)}
+ol.steps li{background:var(--card2);border:1.5px solid var(--bd);border-radius:16px}
+.warn{background:var(--warnbg);color:var(--warn);border:1.5px dashed var(--acedge);border-radius:16px}
+.rc,.res,.igrp{border-radius:18px}
+.rlist{border-radius:20px;box-shadow:var(--shadow)}
+.rrow .eq{background:var(--ac2);color:var(--ink)}
+.rrow .en{background:linear-gradient(180deg,#a8683d,#855028)}
+.ingbox .chip.on{background:linear-gradient(180deg,#a8683d,#855028);border-color:#855028}
+/* garden plot: soft grass tiles like the in-game guide */
+.plot{gap:6px;padding:10px;border-radius:22px;background:rgba(255,255,255,.35);border:2px dashed var(--stitch);width:max-content;max-width:100%}
+.cell{border:2px solid #5a9a3a;border-radius:22%;background:radial-gradient(circle at 30% 22%,#a3dd7e 0,var(--cellbg) 55%,#5ea23d 100%);box-shadow:inset 0 3px 0 rgba(255,255,255,.28),inset 0 -4px 0 rgba(0,0,0,.12),0 3px 6px rgba(70,110,50,.25);color:#1f3d1b;position:relative}
+.cell::before{content:'';position:absolute;inset:0;border-radius:inherit;background:repeating-linear-gradient(115deg,transparent 0 5px,rgba(255,255,255,.08) 5px 6px);pointer-events:none}
+.cell img,.cell .sw{position:relative;filter:drop-shadow(0 2px 2px rgba(0,0,0,.25))}
+.cell b{position:relative;background:rgba(255,255,255,.88);color:#2d4a37;border-radius:9px;padding:0 7px;line-height:1.35;font-size:.74rem}
+.cell.empty{background:var(--warnbg);border:2px dashed var(--acedge);box-shadow:none;color:var(--warn)}
+.cell.empty::before{display:none}
+.cell.empty:hover{outline:3px solid var(--focus);transform:scale(1.06) rotate(-1deg)}
+.cell.sprout{outline:3px solid var(--gold);background:radial-gradient(circle,#fff8d6,var(--warnbg));animation:bob 2.4s ease-in-out infinite}
+.spark{animation:twinkle 1.6s ease-in-out infinite alternate}
+footer{color:var(--mut)}footer a{color:#c2477a;font-weight:600}
+:root[data-theme=dark] footer a{color:#ffb3cf}
+select,input[type=number]{background:var(--card2);border:1.5px solid var(--bd);border-radius:12px;color:var(--ink)}
+@media(max-width:560px){.sky .p1{width:100px;top:90px;right:-30px}.sky .p2{width:64px}.plot{padding:6px;gap:4px}}
+@media(prefers-reduced-motion:reduce){.sky *,.cell.sprout,.spark{animation:none!important}.btn,.chip,nav button{transition:none}}
 </style></head><body>
+<div class="sky" aria-hidden="true"><div class="stars"></div><div class="stars b"></div>
+ <svg class="pl p1" viewBox="0 0 160 120"><defs><radialGradient id="pg" cx="35%" cy="30%"><stop offset="0" stop-color="#ffe3c4"/><stop offset=".6" stop-color="#ffb48a"/><stop offset="1" stop-color="#f08a9a"/></radialGradient></defs><path d="M10 74 Q80 112 150 56" fill="none" stroke="#c9b5f2" stroke-width="9" stroke-linecap="round" opacity=".9"/><circle cx="80" cy="60" r="38" fill="url(#pg)"/><circle cx="65" cy="48" r="7" fill="#ffd2b0" opacity=".8"/><circle cx="96" cy="74" r="5" fill="#f5a5a5" opacity=".7"/><path d="M12 62 Q82 24 152 76" fill="none" stroke="#c9b5f2" stroke-width="9" stroke-linecap="round" opacity=".95" stroke-dasharray="0 0" clip-path="inset(0 0 0 0)" transform="translate(0 0)" style="mix-blend-mode:normal"/></svg>
+ <svg class="pl p2" viewBox="0 0 100 100"><defs><radialGradient id="mg" cx="35%" cy="30%"><stop offset="0" stop-color="#fff6dc"/><stop offset="1" stop-color="#f4cf8f"/></radialGradient></defs><circle cx="50" cy="50" r="38" fill="url(#mg)"/><circle cx="38" cy="40" r="7" fill="#eab96e" opacity=".6"/><circle cx="62" cy="62" r="9" fill="#eab96e" opacity=".5"/><circle cx="58" cy="32" r="4" fill="#eab96e" opacity=".5"/></svg>
+ <svg class="sp s1" viewBox="0 0 24 24"><path d="M12 0C13 8 16 11 24 12 16 13 13 16 12 24 11 16 8 13 0 12 8 11 11 8 12 0Z" fill="#ffc86a"/></svg>
+ <svg class="sp s2" viewBox="0 0 24 24"><path d="M12 0C13 8 16 11 24 12 16 13 13 16 12 24 11 16 8 13 0 12 8 11 11 8 12 0Z" fill="#f59ec0"/></svg>
+ <svg class="sp s3" viewBox="0 0 24 24"><path d="M12 0C13 8 16 11 24 12 16 13 13 16 12 24 11 16 8 13 0 12 8 11 11 8 12 0Z" fill="#b9a2ee"/></svg>
+</div>
 <header>
  <h1>🌸 Petit Planet ห้องครัวและสวนดอกไม้</h1>
  <div class="row" style="margin:0">
@@ -193,12 +269,12 @@ function mkPlan(sp,r){
  const idx={};r.steps.forEach((s,i)=>idx[s.res]=i);
  return r.steps.map((s,i)=>{
   const same=s.p1===s.p2,mx=Math.max(sp.tier[s.p1],sp.tier[s.p2]);
-  const opts=same?['checker']:['pairs','core','cols','diag','ring'];
+  const opts=same?['checker','pairs','cols','diag','ring']:['pairs','core','cols','diag','ring'];
   const rec=same?'checker':mx>=2?'core':'pairs';
   const pick=st.lay[sp.en+'|'+s.res];const key=opts.includes(pick)?pick:rec;
   const rarer=sp.tier[s.p2]>sp.tier[s.p1]?s.p2:s.p1,other=rarer===s.p1?s.p2:s.p1;
   const map=key==='core'?{A:other,R:rarer}:{A:s.p1,B:s.p2};
-  const L=LAYOUTS[key],cnt={};L.cells.forEach(c=>{if(c!=='_')cnt[c]=(cnt[c]||0)+1});
+  const L0=LAYOUTS[key],L=same&&key!=='checker'?{...L0,hint:'(พ่อแม่สีเดียวกัน: A และ B คือดอกสีเดียวกัน) '+L0.hint}:L0,cnt={};L.cells.forEach(c=>{if(c!=='_')cnt[c]=(cnt[c]||0)+1});
   const src=c=>idx[c]!=null&&idx[c]<i?'ได้จากขั้นที่ '+(idx[c]+1):st.bag.includes(c)?'มีอยู่แล้ว':'ต้องหามาก่อน — '+BASEWHY;
   return{i,s,opts,rec,key,map,L,cnt,empty:L.cells.filter(c=>c==='_').length,fromA:src(s.p1),fromB:src(s.p2),simKey:sp.en+'|'+s.res+'|'+key};
  });
