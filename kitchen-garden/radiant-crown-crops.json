@@ -1,0 +1,1626 @@
+{
+ "unlock_requirements": {
+  "plump_and_strange": 1,
+  "dreamcrown": 6,
+  "radiant_crown": 12
+ },
+ "color_mapping_guide": {
+  "Aqua": [
+   "Teal",
+   "Aqua",
+   "Cyan",
+   "Mint"
+  ],
+  "Cerulean": [
+   "Sky Blue",
+   "Blue",
+   "Cerulean",
+   "Indigo"
+  ],
+  "Azure": [
+   "Blue",
+   "Cobalt",
+   "Sky Blue",
+   "Light Blue"
+  ],
+  "Roseate": [
+   "Pink",
+   "Rose",
+   "Coral",
+   "Blush"
+  ],
+  "Lilac": [
+   "Purple",
+   "Lilac",
+   "Violet",
+   "Lavender"
+  ],
+  "Nebula": [
+   "Violet",
+   "Black Velvet",
+   "Twilight",
+   "Dark Purple"
+  ],
+  "Jade": [
+   "Green",
+   "Lime",
+   "Emerald",
+   "Jade"
+  ],
+  "Peridot": [
+   "Lime",
+   "Yellow-Green",
+   "Chartreuse"
+  ],
+  "Amber": [
+   "Orange",
+   "Amber",
+   "Tangerine",
+   "Golden Yellow"
+  ],
+  "Sunflare": [
+   "Yellow",
+   "Gold",
+   "Golden Yellow",
+   "Amber"
+  ],
+  "Honeyhaze": [
+   "Cream",
+   "Yellow",
+   "Golden Yellow",
+   "Beige"
+  ],
+  "Frost": [
+   "White",
+   "Silver",
+   "Ice Blue",
+   "Cream"
+  ]
+ },
+ "color_alias_guess": {
+  "Ice Blue": "Blue Ice",
+  "Light Blue": "Baby Blue",
+  "Rose": "Rose Pink"
+ },
+ "color_mapping_resolved": {
+  "Aqua": [
+   "Teal"
+  ],
+  "Cerulean": [
+   "Sky Blue",
+   "Blue"
+  ],
+  "Azure": [
+   "Blue",
+   "Sky Blue",
+   "Baby Blue"
+  ],
+  "Roseate": [
+   "Pink",
+   "Rose Pink",
+   "Coral",
+   "Blush"
+  ],
+  "Lilac": [
+   "Purple",
+   "Violet",
+   "Lavender"
+  ],
+  "Nebula": [
+   "Violet",
+   "Black Velvet",
+   "Twilight"
+  ],
+  "Jade": [
+   "Green",
+   "Lime"
+  ],
+  "Peridot": [
+   "Lime"
+  ],
+  "Amber": [
+   "Orange",
+   "Tangerine",
+   "Golden Yellow"
+  ],
+  "Sunflare": [
+   "Yellow",
+   "Golden Yellow"
+  ],
+  "Honeyhaze": [
+   "Cream",
+   "Yellow",
+   "Golden Yellow"
+  ],
+  "Frost": [
+   "White",
+   "Blue Ice",
+   "Cream"
+  ]
+ },
+ "crops": [
+  {
+   "id": "wheat",
+   "name_en": "Wheat",
+   "name_th": "ข้าวสาลี",
+   "harvest_count": 1,
+   "growth_days": 1,
+   "unlock_level": 2,
+   "dreamcrown": "Dreamcrown Wheat",
+   "radiant_crowns": [
+    {
+     "name": "Aqua Crown Wheat",
+     "color_theme": "Aqua",
+     "sell_price": 225,
+     "tier": "Radiant Crown",
+     "icon_hash": "6e361a385ab2a5f6"
+    },
+    {
+     "name": "Roseate Crown Wheat",
+     "color_theme": "Roseate",
+     "sell_price": 225,
+     "tier": "Radiant Crown",
+     "icon_hash": "7c047283dfba2f23"
+    },
+    {
+     "name": "Jade Crown Wheat",
+     "color_theme": "Jade",
+     "sell_price": 225,
+     "tier": "Radiant Crown",
+     "icon_hash": "45e362d78ef46903"
+    },
+    {
+     "name": "Cerulean Crown Wheat",
+     "color_theme": "Cerulean",
+     "sell_price": 270,
+     "tier": "Radiant Crown",
+     "icon_hash": "7a033e5935b7c6d6"
+    }
+   ],
+   "plain_price": 12,
+   "category": "Grain"
+  },
+  {
+   "id": "rice",
+   "name_en": "Rice",
+   "name_th": "ข้าว",
+   "harvest_count": 1,
+   "growth_days": 1,
+   "unlock_level": 1,
+   "dreamcrown": "Dreamcrown Rice",
+   "radiant_crowns": [
+    {
+     "name": "Lilac Crown Rice",
+     "color_theme": "Lilac",
+     "sell_price": 225,
+     "tier": "Radiant Crown",
+     "icon_hash": "b1588583dced64d2"
+    },
+    {
+     "name": "Roseate Crown Rice",
+     "color_theme": "Roseate",
+     "sell_price": 225,
+     "tier": "Radiant Crown",
+     "icon_hash": "897effc92bf8eb24"
+    },
+    {
+     "name": "Jade Crown Rice",
+     "color_theme": "Jade",
+     "sell_price": 225,
+     "tier": "Radiant Crown",
+     "icon_hash": "efe0a1cd1d120823"
+    },
+    {
+     "name": "Cerulean Crown Rice",
+     "color_theme": "Cerulean",
+     "sell_price": 270,
+     "tier": "Radiant Crown",
+     "icon_hash": "68d0194e23b6b07f"
+    }
+   ],
+   "plain_price": 12,
+   "category": "Grain"
+  },
+  {
+   "id": "corn",
+   "name_en": "Corn",
+   "name_th": "ข้าวโพด",
+   "harvest_count": 3,
+   "growth_days": 2,
+   "unlock_level": 4,
+   "dreamcrown": "Dreamcrown Corn",
+   "radiant_crowns": [
+    {
+     "name": "Lilac Crown Corn",
+     "color_theme": "Lilac",
+     "sell_price": 450,
+     "tier": "Radiant Crown",
+     "icon_hash": "8b36b43d554b3c86"
+    },
+    {
+     "name": "Azure Crown Corn",
+     "color_theme": "Azure",
+     "sell_price": 450,
+     "tier": "Radiant Crown",
+     "icon_hash": "842342b6118bcc47"
+    },
+    {
+     "name": "Jade Crown Corn",
+     "color_theme": "Jade",
+     "sell_price": 450,
+     "tier": "Radiant Crown",
+     "icon_hash": "61ce1983d65a8ff3"
+    },
+    {
+     "name": "Cerulean Crown Corn",
+     "color_theme": "Cerulean",
+     "sell_price": 540,
+     "tier": "Radiant Crown",
+     "icon_hash": "e3148ba514ff585c"
+    }
+   ],
+   "plain_price": 24,
+   "category": "Grain"
+  },
+  {
+   "id": "tomato",
+   "name_en": "Tomato",
+   "name_th": "มะเขือเทศ",
+   "harvest_count": 3,
+   "growth_days": 2,
+   "unlock_level": 2,
+   "dreamcrown": "Dreamcrown Tomato",
+   "radiant_crowns": [
+    {
+     "name": "Roseate Crown Tomato",
+     "color_theme": "Roseate",
+     "sell_price": 450,
+     "tier": "Radiant Crown",
+     "icon_hash": "27a1e82f8f5eb245"
+    },
+    {
+     "name": "Amber Crown Tomato",
+     "color_theme": "Amber",
+     "sell_price": 450,
+     "tier": "Radiant Crown",
+     "icon_hash": "38ee1e94d9a31c3f"
+    },
+    {
+     "name": "Jade Crown Tomato",
+     "color_theme": "Jade",
+     "sell_price": 450,
+     "tier": "Radiant Crown",
+     "icon_hash": "721444cb7884c380"
+    },
+    {
+     "name": "Nebula Crown Tomato",
+     "color_theme": "Nebula",
+     "sell_price": 540,
+     "tier": "Radiant Crown",
+     "icon_hash": "c90ecc08d401f43f"
+    }
+   ],
+   "plain_price": 24,
+   "category": "Vegetable"
+  },
+  {
+   "id": "potato",
+   "name_en": "Potato",
+   "name_th": "มันฝรั่ง",
+   "harvest_count": 3,
+   "growth_days": 2,
+   "unlock_level": 3,
+   "dreamcrown": "Dreamcrown Potato",
+   "radiant_crowns": [
+    {
+     "name": "Roseate Crown Potato",
+     "color_theme": "Roseate",
+     "sell_price": 450,
+     "tier": "Radiant Crown",
+     "icon_hash": "549b2ba5cb370ced"
+    },
+    {
+     "name": "Amber Crown Potato",
+     "color_theme": "Amber",
+     "sell_price": 450,
+     "tier": "Radiant Crown",
+     "icon_hash": "1db1d28475b9a631"
+    },
+    {
+     "name": "Jade Crown Potato",
+     "color_theme": "Jade",
+     "sell_price": 450,
+     "tier": "Radiant Crown",
+     "icon_hash": "4e05ea64e0706a98"
+    },
+    {
+     "name": "Nebula Crown Potato",
+     "color_theme": "Nebula",
+     "sell_price": 540,
+     "tier": "Radiant Crown",
+     "icon_hash": "22c69a1cef2bef57"
+    }
+   ],
+   "plain_price": 24,
+   "category": "Vegetable"
+  },
+  {
+   "id": "cabbage",
+   "name_en": "Cabbage",
+   "name_th": "กะหล่ำปลี",
+   "harvest_count": 3,
+   "growth_days": 2,
+   "unlock_level": 5,
+   "dreamcrown": "Dreamcrown Cabbage",
+   "radiant_crowns": [
+    {
+     "name": "Roseate Crown Cabbage",
+     "color_theme": "Roseate",
+     "sell_price": 450,
+     "tier": "Radiant Crown",
+     "icon_hash": "121deebf4cc6e83a"
+    },
+    {
+     "name": "Amber Crown Cabbage",
+     "color_theme": "Amber",
+     "sell_price": 450,
+     "tier": "Radiant Crown",
+     "icon_hash": "d2e1b215bfb90b37"
+    },
+    {
+     "name": "Azure Crown Cabbage",
+     "color_theme": "Azure",
+     "sell_price": 450,
+     "tier": "Radiant Crown",
+     "icon_hash": "757d57f1f9a3935d"
+    },
+    {
+     "name": "Honeyhaze Crown Cabbage",
+     "color_theme": "Honeyhaze",
+     "sell_price": 540,
+     "tier": "Radiant Crown",
+     "icon_hash": "8f8dde94247b0a5e"
+    }
+   ],
+   "plain_price": 24,
+   "category": "Vegetable"
+  },
+  {
+   "id": "pepper",
+   "name_en": "Pepper",
+   "name_th": "พริก",
+   "harvest_count": 1,
+   "growth_days": 1,
+   "unlock_level": 1,
+   "dreamcrown": "Dreamcrown Pepper",
+   "radiant_crowns": [
+    {
+     "name": "Lilac Crown Pepper",
+     "color_theme": "Lilac",
+     "sell_price": 225,
+     "tier": "Radiant Crown",
+     "icon_hash": "59efa310d80c7ef5"
+    },
+    {
+     "name": "Jade Crown Pepper",
+     "color_theme": "Jade",
+     "sell_price": 225,
+     "tier": "Radiant Crown",
+     "icon_hash": "162edea179ec6ee8"
+    },
+    {
+     "name": "Roseate Crown Pepper",
+     "color_theme": "Roseate",
+     "sell_price": 225,
+     "tier": "Radiant Crown",
+     "icon_hash": "751063e897b0fef5"
+    },
+    {
+     "name": "Frost Crown Pepper",
+     "color_theme": "Frost",
+     "sell_price": 270,
+     "tier": "Radiant Crown",
+     "icon_hash": "131bc26c28c7e2e5"
+    }
+   ],
+   "plain_price": 12,
+   "category": "Vegetable"
+  },
+  {
+   "id": "cucumber",
+   "name_en": "Cucumber",
+   "name_th": "แตงกวา",
+   "harvest_count": 3,
+   "growth_days": 2,
+   "unlock_level": 6,
+   "dreamcrown": "Dreamcrown Cucumber",
+   "radiant_crowns": [
+    {
+     "name": "Azure Crown Cucumber",
+     "color_theme": "Azure",
+     "sell_price": 450,
+     "tier": "Radiant Crown",
+     "icon_hash": "46a88c85bde32d0a"
+    },
+    {
+     "name": "Roseate Crown Cucumber",
+     "color_theme": "Roseate",
+     "sell_price": 450,
+     "tier": "Radiant Crown",
+     "icon_hash": "6bbd49de1066a193"
+    },
+    {
+     "name": "Amber Crown Cucumber",
+     "color_theme": "Amber",
+     "sell_price": 450,
+     "tier": "Radiant Crown",
+     "icon_hash": "7c2908b2f7a35773"
+    },
+    {
+     "name": "Sunflare Crown Cucumber",
+     "color_theme": "Sunflare",
+     "sell_price": 540,
+     "tier": "Radiant Crown",
+     "icon_hash": "9594443570caecd5"
+    }
+   ],
+   "plain_price": 24,
+   "category": "Vegetable"
+  },
+  {
+   "id": "carrot",
+   "name_en": "Carrot",
+   "name_th": "แครอท",
+   "harvest_count": 3,
+   "growth_days": 2,
+   "unlock_level": 3,
+   "dreamcrown": "Dreamcrown Carrot",
+   "radiant_crowns": [
+    {
+     "name": "Aqua Crown Carrot",
+     "color_theme": "Aqua",
+     "sell_price": 450,
+     "tier": "Radiant Crown",
+     "icon_hash": "3938757e2088ca78"
+    },
+    {
+     "name": "Jade Crown Carrot",
+     "color_theme": "Jade",
+     "sell_price": 450,
+     "tier": "Radiant Crown",
+     "icon_hash": "bed8f16a7b58c117"
+    },
+    {
+     "name": "Lilac Crown Carrot",
+     "color_theme": "Lilac",
+     "sell_price": 450,
+     "tier": "Radiant Crown",
+     "icon_hash": "3aca275ea3e29728"
+    },
+    {
+     "name": "Honeyhaze Crown Carrot",
+     "color_theme": "Honeyhaze",
+     "sell_price": 540,
+     "tier": "Radiant Crown",
+     "icon_hash": "0c43cb267680c13a"
+    }
+   ],
+   "plain_price": 24,
+   "category": "Vegetable"
+  },
+  {
+   "id": "eggplant",
+   "name_en": "Eggplant",
+   "name_th": "มะเขือยาว",
+   "harvest_count": 3,
+   "growth_days": 2,
+   "unlock_level": 5,
+   "dreamcrown": "Dreamcrown Eggplant",
+   "radiant_crowns": [
+    {
+     "name": "Amber Crown Eggplant",
+     "color_theme": "Amber",
+     "sell_price": 450,
+     "tier": "Radiant Crown",
+     "icon_hash": "93720cfe4d1feecb"
+    },
+    {
+     "name": "Aqua Crown Eggplant",
+     "color_theme": "Aqua",
+     "sell_price": 450,
+     "tier": "Radiant Crown",
+     "icon_hash": "3e60892638e4a94b"
+    },
+    {
+     "name": "Jade Crown Eggplant",
+     "color_theme": "Jade",
+     "sell_price": 450,
+     "tier": "Radiant Crown",
+     "icon_hash": "b13a1e8a78587a40"
+    },
+    {
+     "name": "Sunflare Crown Eggplant",
+     "color_theme": "Sunflare",
+     "sell_price": 540,
+     "tier": "Radiant Crown",
+     "icon_hash": "ab946497a8839fde"
+    }
+   ],
+   "plain_price": 24,
+   "category": "Vegetable"
+  },
+  {
+   "id": "garlic",
+   "name_en": "Garlic",
+   "name_th": "กระเทียม",
+   "harvest_count": 1,
+   "growth_days": 1,
+   "unlock_level": 1,
+   "dreamcrown": "Dreamcrown Garlic",
+   "radiant_crowns": [
+    {
+     "name": "Jade Crown Garlic",
+     "color_theme": "Jade",
+     "sell_price": 225,
+     "tier": "Radiant Crown",
+     "icon_hash": "6ccbaa8428ad64fa"
+    },
+    {
+     "name": "Aqua Crown Garlic",
+     "color_theme": "Aqua",
+     "sell_price": 225,
+     "tier": "Radiant Crown",
+     "icon_hash": "a58662f1df5ef148"
+    },
+    {
+     "name": "Lilac Crown Garlic",
+     "color_theme": "Lilac",
+     "sell_price": 225,
+     "tier": "Radiant Crown",
+     "icon_hash": "ad72e4f89abac2fc"
+    },
+    {
+     "name": "Honeyhaze Crown Garlic",
+     "color_theme": "Honeyhaze",
+     "sell_price": 270,
+     "tier": "Radiant Crown",
+     "icon_hash": "c139b8dd2e54ba3e"
+    }
+   ],
+   "plain_price": 12,
+   "category": "Vegetable"
+  },
+  {
+   "id": "passion_fruit",
+   "name_en": "Passion Fruit",
+   "name_th": "เสาวรส",
+   "harvest_count": 3,
+   "growth_days": 2,
+   "unlock_level": 1,
+   "dreamcrown": "Dreamcrown Passion Fruit",
+   "radiant_crowns": [
+    {
+     "name": "Roseate Crown Passion Fruit",
+     "color_theme": "Roseate",
+     "sell_price": 450,
+     "tier": "Radiant Crown",
+     "icon_hash": "ead8e8ab04e790b8"
+    },
+    {
+     "name": "Jade Crown Passion Fruit",
+     "color_theme": "Jade",
+     "sell_price": 450,
+     "tier": "Radiant Crown",
+     "icon_hash": "5612270ea9998999"
+    },
+    {
+     "name": "Azure Crown Passion Fruit",
+     "color_theme": "Azure",
+     "sell_price": 450,
+     "tier": "Radiant Crown",
+     "icon_hash": "925696815cabc51e"
+    },
+    {
+     "name": "Peridot Crown Passion Fruit",
+     "color_theme": "Peridot",
+     "sell_price": 540,
+     "tier": "Radiant Crown",
+     "icon_hash": "1c5551480de70223"
+    }
+   ],
+   "plain_price": 24,
+   "category": "Fruit"
+  },
+  {
+   "id": "melon",
+   "name_en": "Melon",
+   "name_th": "เมลอน",
+   "harvest_count": 3,
+   "growth_days": 2,
+   "unlock_level": 4,
+   "dreamcrown": "Dreamcrown Melon",
+   "radiant_crowns": [
+    {
+     "name": "Roseate Crown Melon",
+     "color_theme": "Roseate",
+     "sell_price": 450,
+     "tier": "Radiant Crown",
+     "icon_hash": "e4d4230ffdfb6edc"
+    },
+    {
+     "name": "Aqua Crown Melon",
+     "color_theme": "Aqua",
+     "sell_price": 450,
+     "tier": "Radiant Crown",
+     "icon_hash": "23cc9ecc6f03f5b9"
+    },
+    {
+     "name": "Lilac Crown Melon",
+     "color_theme": "Lilac",
+     "sell_price": 450,
+     "tier": "Radiant Crown",
+     "icon_hash": "8cbe5c0945cedb1c"
+    },
+    {
+     "name": "Frost Crown Melon",
+     "color_theme": "Frost",
+     "sell_price": 540,
+     "tier": "Radiant Crown",
+     "icon_hash": "fec094cc756bba04"
+    }
+   ],
+   "plain_price": 24,
+   "category": "Fruit"
+  },
+  {
+   "id": "pineapple",
+   "name_en": "Pineapple",
+   "name_th": "สับปะรด",
+   "harvest_count": 3,
+   "growth_days": 2,
+   "unlock_level": 3,
+   "dreamcrown": "Dreamcrown Pineapple",
+   "radiant_crowns": [
+    {
+     "name": "Roseate Crown Pineapple",
+     "color_theme": "Roseate",
+     "sell_price": 450,
+     "tier": "Radiant Crown",
+     "icon_hash": "ff701da0717a2277"
+    },
+    {
+     "name": "Azure Crown Pineapple",
+     "color_theme": "Azure",
+     "sell_price": 450,
+     "tier": "Radiant Crown",
+     "icon_hash": "c1bebdab0b36b137"
+    },
+    {
+     "name": "Jade Crown Pineapple",
+     "color_theme": "Jade",
+     "sell_price": 450,
+     "tier": "Radiant Crown",
+     "icon_hash": "ce105b096a960fe8"
+    },
+    {
+     "name": "Peridot Crown Pineapple",
+     "color_theme": "Peridot",
+     "sell_price": 540,
+     "tier": "Radiant Crown",
+     "icon_hash": "d5b10de5ec01ada7"
+    }
+   ],
+   "plain_price": 24,
+   "category": "Fruit"
+  },
+  {
+   "id": "strawberry",
+   "name_en": "Strawberry",
+   "name_th": "สตรอว์เบอร์รี",
+   "harvest_count": 3,
+   "growth_days": 2,
+   "unlock_level": 6,
+   "dreamcrown": "Dreamcrown Strawberry",
+   "radiant_crowns": [
+    {
+     "name": "Amber Crown Strawberry",
+     "color_theme": "Amber",
+     "sell_price": 450,
+     "tier": "Radiant Crown",
+     "icon_hash": "04ea13ac1d0607de"
+    },
+    {
+     "name": "Azure Crown Strawberry",
+     "color_theme": "Azure",
+     "sell_price": 450,
+     "tier": "Radiant Crown",
+     "icon_hash": "be483fa803f8839c"
+    },
+    {
+     "name": "Lilac Crown Strawberry",
+     "color_theme": "Lilac",
+     "sell_price": 450,
+     "tier": "Radiant Crown",
+     "icon_hash": "f48811671902c063"
+    },
+    {
+     "name": "Frost Crown Strawberry",
+     "color_theme": "Frost",
+     "sell_price": 540,
+     "tier": "Radiant Crown",
+     "icon_hash": "677476bae15f2ef3"
+    }
+   ],
+   "plain_price": 24,
+   "category": "Fruit"
+  },
+  {
+   "id": "dragon_fruit",
+   "name_en": "Dragon Fruit",
+   "name_th": "แก้วมังกร",
+   "harvest_count": 1,
+   "growth_days": 1,
+   "unlock_level": 1,
+   "dreamcrown": "Dreamcrown Dragon Fruit",
+   "radiant_crowns": [
+    {
+     "name": "Lilac Crown Dragon Fruit",
+     "color_theme": "Lilac",
+     "sell_price": 225,
+     "tier": "Radiant Crown",
+     "icon_hash": "ceb7dfc4724ca6f7"
+    },
+    {
+     "name": "Azure Crown Dragon Fruit",
+     "color_theme": "Azure",
+     "sell_price": 225,
+     "tier": "Radiant Crown",
+     "icon_hash": "71925785c08f5d67"
+    },
+    {
+     "name": "Jade Crown Dragon Fruit",
+     "color_theme": "Jade",
+     "sell_price": 225,
+     "tier": "Radiant Crown",
+     "icon_hash": "780801bf019aa6bd"
+    },
+    {
+     "name": "Nebula Crown Dragon Fruit",
+     "color_theme": "Nebula",
+     "sell_price": 270,
+     "tier": "Radiant Crown",
+     "icon_hash": "afe349868aa25896"
+    }
+   ],
+   "plain_price": 12,
+   "category": "Fruit"
+  },
+  {
+   "id": "blueberry",
+   "name_en": "Blueberry",
+   "name_th": "บลูเบอร์รี",
+   "harvest_count": 3,
+   "growth_days": 2,
+   "unlock_level": 1,
+   "dreamcrown": "Dreamcrown Blueberry",
+   "radiant_crowns": [
+    {
+     "name": "Aqua Crown Blueberry",
+     "color_theme": "Aqua",
+     "sell_price": 450,
+     "tier": "Radiant Crown",
+     "icon_hash": "05a90287ffaabd4f"
+    },
+    {
+     "name": "Amber Crown Blueberry",
+     "color_theme": "Amber",
+     "sell_price": 450,
+     "tier": "Radiant Crown",
+     "icon_hash": "a930edb920c84954"
+    },
+    {
+     "name": "Lilac Crown Blueberry",
+     "color_theme": "Lilac",
+     "sell_price": 450,
+     "tier": "Radiant Crown",
+     "icon_hash": "b8b80987f812fc9c"
+    },
+    {
+     "name": "Peridot Crown Blueberry",
+     "color_theme": "Peridot",
+     "sell_price": 540,
+     "tier": "Radiant Crown",
+     "icon_hash": "af8b49170d01e544"
+    }
+   ],
+   "plain_price": 24,
+   "category": "Fruit"
+  }
+ ],
+ "flower_species": [
+  {
+   "en": "Lily",
+   "th": "ลิลลี่",
+   "base": [
+    "White",
+    "Yellow",
+    "Teal"
+   ],
+   "rec": [
+    {
+     "p1": "White",
+     "p2": "Yellow",
+     "res": "Golden Yellow",
+     "tier": 1,
+     "price": 12,
+     "note": "ขั้นที่ 1"
+    },
+    {
+     "p1": "Teal",
+     "p2": "Teal",
+     "res": "Mauve",
+     "tier": 1,
+     "price": 12,
+     "note": "ขั้นที่ 1 (ใช้ต่อยอดขั้น 2)"
+    },
+    {
+     "p1": "Mauve",
+     "p2": "Mauve",
+     "res": "Black Velvet",
+     "tier": 2,
+     "price": 48,
+     "note": "ขั้นที่ 2 (ได้สีย้อมผมดำ/แดง)"
+    }
+   ],
+   "colors": {
+    "White": "ขาว",
+    "Yellow": "เหลือง",
+    "Golden Yellow": "เหลืองอร่าม",
+    "Teal": "เขียวอมฟ้า",
+    "Mauve": "ม่วงสนธยา",
+    "Black Velvet": "กำมะหยี่ดำ"
+   },
+   "tier": {
+    "White": 0,
+    "Yellow": 0,
+    "Golden Yellow": 1,
+    "Teal": 0,
+    "Mauve": 1,
+    "Black Velvet": 2
+   }
+  },
+  {
+   "en": "King Protea",
+   "th": "คิงโพรเทีย",
+   "base": [
+    "Purple",
+    "White",
+    "Red"
+   ],
+   "rec": [
+    {
+     "p1": "Purple",
+     "p2": "White",
+     "res": "Blush",
+     "tier": 1,
+     "price": 12,
+     "note": "ขั้นที่ 1"
+    },
+    {
+     "p1": "Red",
+     "p2": "Red",
+     "res": "Russet",
+     "tier": 1,
+     "price": 12,
+     "note": "ขั้นที่ 1 (ใช้ต่อยอดขั้น 2)"
+    },
+    {
+     "p1": "Russet",
+     "p2": "Russet",
+     "res": "Sunset",
+     "tier": 2,
+     "price": 48,
+     "note": "ขั้นที่ 2"
+    }
+   ],
+   "colors": {
+    "Purple": "ม่วง",
+    "White": "ขาว",
+    "Blush": "ครีมพีช",
+    "Red": "แดง",
+    "Russet": "ชากุหลาบ",
+    "Sunset": "เพลิงอัสดง"
+   },
+   "tier": {
+    "Purple": 0,
+    "White": 0,
+    "Blush": 1,
+    "Red": 0,
+    "Russet": 1,
+    "Sunset": 2
+   }
+  },
+  {
+   "en": "Bellflower",
+   "th": "ดอกระฆัง",
+   "base": [
+    "White",
+    "Teal",
+    "Yellow"
+   ],
+   "rec": [
+    {
+     "p1": "White",
+     "p2": "White",
+     "res": "Coral",
+     "tier": 1,
+     "price": 12,
+     "note": "ขั้นที่ 1 (ใช้ต่อยอดขั้น 2)"
+    },
+    {
+     "p1": "Teal",
+     "p2": "Yellow",
+     "res": "Sky Blue",
+     "tier": 1,
+     "price": 12,
+     "note": "ขั้นที่ 1"
+    },
+    {
+     "p1": "Yellow",
+     "p2": "Coral",
+     "res": "Rose Pink",
+     "tier": 2,
+     "price": 48,
+     "note": "ขั้นที่ 2 (ใช้ต่อยอดขั้น 3)"
+    },
+    {
+     "p1": "Rose Pink",
+     "p2": "Rose Pink",
+     "res": "Starlace",
+     "tier": 3,
+     "price": 240,
+     "note": "ขั้นที่ 3 (หายากสูงสุด)"
+    }
+   ],
+   "colors": {
+    "White": "ขาว",
+    "Coral": "ชมพูอ่อน",
+    "Teal": "เขียวอมฟ้า",
+    "Yellow": "เหลือง",
+    "Sky Blue": "ฟ้าอ่อน",
+    "Rose Pink": "ชมพูสด",
+    "Starlace": "ประกายดาว"
+   },
+   "tier": {
+    "White": 0,
+    "Coral": 1,
+    "Teal": 0,
+    "Yellow": 0,
+    "Sky Blue": 1,
+    "Rose Pink": 2,
+    "Starlace": 3
+   }
+  },
+  {
+   "en": "Amaryllis",
+   "th": "ว่านสี่ทิศ",
+   "base": [
+    "Orange",
+    "White",
+    "Red"
+   ],
+   "rec": [
+    {
+     "p1": "Orange",
+     "p2": "White",
+     "res": "Canary",
+     "tier": 1,
+     "price": 12,
+     "note": "ขั้นที่ 1 (ใช้ต่อยอดขั้น 2)"
+    },
+    {
+     "p1": "Red",
+     "p2": "White",
+     "res": "Blush",
+     "tier": 1,
+     "price": 12,
+     "note": "ขั้นที่ 1"
+    },
+    {
+     "p1": "Canary",
+     "p2": "Canary",
+     "res": "Lime",
+     "tier": 2,
+     "price": 48,
+     "note": "ขั้นที่ 2"
+    }
+   ],
+   "colors": {
+    "Orange": "ส้ม",
+    "White": "ขาว",
+    "Canary": "เหลืองคานารี",
+    "Red": "แดง",
+    "Blush": "ครีมพีช",
+    "Lime": "เขียวฤดูร้อน"
+   },
+   "tier": {
+    "Orange": 0,
+    "White": 0,
+    "Canary": 1,
+    "Red": 0,
+    "Blush": 1,
+    "Lime": 2
+   }
+  },
+  {
+   "en": "Sunflower",
+   "th": "ทานตะวัน",
+   "base": [
+    "Red",
+    "Yellow",
+    "Green"
+   ],
+   "rec": [
+    {
+     "p1": "Red",
+     "p2": "Yellow",
+     "res": "Tangerine",
+     "tier": 1,
+     "price": 12,
+     "note": "ขั้นที่ 1 (ใช้ต่อยอดขั้น 2)"
+    },
+    {
+     "p1": "Green",
+     "p2": "Green",
+     "res": "Cream",
+     "tier": 1,
+     "price": 12,
+     "note": "ขั้นที่ 1 (ใช้ต่อยอดขั้น 2)"
+    },
+    {
+     "p1": "Tangerine",
+     "p2": "Cream",
+     "res": "Pastel Pink",
+     "tier": 2,
+     "price": 48,
+     "note": "ขั้นที่ 2"
+    }
+   ],
+   "colors": {
+    "Red": "แดง",
+    "Yellow": "เหลือง",
+    "Tangerine": "แสด",
+    "Green": "เขียว",
+    "Cream": "เหลืองครีม",
+    "Pastel Pink": "ชมพูอ่อน"
+   },
+   "tier": {
+    "Red": 0,
+    "Yellow": 0,
+    "Tangerine": 1,
+    "Green": 0,
+    "Cream": 1,
+    "Pastel Pink": 2
+   }
+  },
+  {
+   "en": "Daisy",
+   "th": "เดซี่",
+   "base": [
+    "White",
+    "Yellow",
+    "Teal"
+   ],
+   "rec": [
+    {
+     "p1": "White",
+     "p2": "Yellow",
+     "res": "Pastel Pink",
+     "tier": 1,
+     "price": 12,
+     "note": "ขั้นที่ 1 (ใช้ต่อยอดขั้น 2)"
+    },
+    {
+     "p1": "Teal",
+     "p2": "Teal",
+     "res": "Lime",
+     "tier": 1,
+     "price": 12,
+     "note": "ขั้นที่ 1 (ใช้ต่อยอดขั้น 2)"
+    },
+    {
+     "p1": "Pastel Pink",
+     "p2": "Lime",
+     "res": "Violet",
+     "tier": 2,
+     "price": 48,
+     "note": "ขั้นที่ 2"
+    }
+   ],
+   "colors": {
+    "White": "ขาว",
+    "Yellow": "เหลือง",
+    "Pastel Pink": "ชมพูอ่อน",
+    "Teal": "เขียวอมฟ้า",
+    "Lime": "เขียวฤดูร้อน",
+    "Violet": "ม่วงเข้ม"
+   },
+   "tier": {
+    "White": 0,
+    "Yellow": 0,
+    "Pastel Pink": 1,
+    "Teal": 0,
+    "Lime": 1,
+    "Violet": 2
+   }
+  },
+  {
+   "en": "Mooncycle Rose",
+   "th": "กุหลาบจันทรา",
+   "base": [
+    "Pink",
+    "Blue",
+    "Teal"
+   ],
+   "rec": [
+    {
+     "p1": "Pink",
+     "p2": "Blue",
+     "res": "Mauve",
+     "tier": 1,
+     "price": 12,
+     "note": "ขั้นที่ 1 (ใช้ต่อยอดขั้น 2)"
+    },
+    {
+     "p1": "Teal",
+     "p2": "Teal",
+     "res": "Cream",
+     "tier": 1,
+     "price": 12,
+     "note": "ขั้นที่ 1"
+    },
+    {
+     "p1": "Mauve",
+     "p2": "Mauve",
+     "res": "Black Velvet",
+     "tier": 2,
+     "price": 48,
+     "note": "ขั้นที่ 2 (ได้สีย้อมผมดำ/แดง)"
+    }
+   ],
+   "colors": {
+    "Pink": "ชมพู",
+    "Blue": "น้ำเงิน",
+    "Mauve": "ม่วงสนธยา",
+    "Teal": "เขียวอมฟ้า",
+    "Cream": "เหลืองครีม",
+    "Black Velvet": "กำมะหยี่ดำ"
+   },
+   "tier": {
+    "Pink": 0,
+    "Blue": 0,
+    "Mauve": 1,
+    "Teal": 0,
+    "Cream": 1,
+    "Black Velvet": 2
+   }
+  },
+  {
+   "en": "Dwarf Dahlia",
+   "th": "ดาเลียแคระ",
+   "base": [
+    "Orange",
+    "Yellow",
+    "Teal"
+   ],
+   "rec": [
+    {
+     "p1": "Orange",
+     "p2": "Yellow",
+     "res": "Pastel Pink",
+     "tier": 1,
+     "price": 12,
+     "note": "ขั้นที่ 1 (ใช้ต่อยอดขั้น 2)"
+    },
+    {
+     "p1": "Teal",
+     "p2": "Yellow",
+     "res": "Cream",
+     "tier": 1,
+     "price": 12,
+     "note": "ขั้นที่ 1 (ใช้ต่อยอดขั้น 2)"
+    },
+    {
+     "p1": "Pastel Pink",
+     "p2": "Pastel Pink",
+     "res": "Amethyst",
+     "tier": 2,
+     "price": 48,
+     "note": "ขั้นที่ 2"
+    },
+    {
+     "p1": "Pastel Pink",
+     "p2": "Cream",
+     "res": "Blush",
+     "tier": 2,
+     "price": 48,
+     "note": "ขั้นที่ 2"
+    }
+   ],
+   "colors": {
+    "Orange": "ส้ม",
+    "Yellow": "เหลือง",
+    "Pastel Pink": "ชมพูอ่อน",
+    "Teal": "เขียวอมฟ้า",
+    "Cream": "เหลืองครีม",
+    "Amethyst": "ม่วงอมแดง",
+    "Blush": "ครีมพีช"
+   },
+   "tier": {
+    "Orange": 0,
+    "Yellow": 0,
+    "Pastel Pink": 1,
+    "Teal": 0,
+    "Cream": 1,
+    "Amethyst": 2,
+    "Blush": 2
+   }
+  },
+  {
+   "en": "Purple Stock",
+   "th": "ไวโอเล็ต",
+   "base": [
+    "Pink",
+    "Purple",
+    "Teal"
+   ],
+   "rec": [
+    {
+     "p1": "Pink",
+     "p2": "Purple",
+     "res": "Fuchsia",
+     "tier": 1,
+     "price": 12,
+     "note": "ขั้นที่ 1 (ใช้ต่อยอดขั้น 2)"
+    },
+    {
+     "p1": "Pink",
+     "p2": "Teal",
+     "res": "Primrose",
+     "tier": 1,
+     "price": 12,
+     "note": "ขั้นที่ 1 (ใช้ต่อยอดขั้น 3)"
+    },
+    {
+     "p1": "Fuchsia",
+     "p2": "Purple",
+     "res": "Twilight",
+     "tier": 2,
+     "price": 48,
+     "note": "ขั้นที่ 2 (ใช้ต่อยอดขั้น 3)"
+    },
+    {
+     "p1": "Twilight",
+     "p2": "Twilight",
+     "res": "Dusty Stock",
+     "tier": 3,
+     "price": 240,
+     "note": "ขั้นที่ 3 (ได้สีย้อมผมขาว/ดำ)"
+    },
+    {
+     "p1": "Twilight",
+     "p2": "Primrose",
+     "res": "Nightstar",
+     "tier": 3,
+     "price": 240,
+     "note": "ขั้นที่ 3 (หายากสูงสุด)"
+    }
+   ],
+   "colors": {
+    "Pink": "ชมพู",
+    "Purple": "ม่วง",
+    "Fuchsia": "แดงสด",
+    "Teal": "เขียวอมฟ้า",
+    "Primrose": "เหลืองอ่อน",
+    "Twilight": "ม่วงรัตติกาล",
+    "Dusty Stock": "หมอกกำมะหยี่",
+    "Nightstar": "ประดับดาว"
+   },
+   "tier": {
+    "Pink": 0,
+    "Purple": 0,
+    "Fuchsia": 1,
+    "Teal": 0,
+    "Primrose": 1,
+    "Twilight": 2,
+    "Dusty Stock": 3,
+    "Nightstar": 3
+   }
+  },
+  {
+   "en": "Canna",
+   "th": "พุทธรักษา",
+   "base": [
+    "Red",
+    "Orange",
+    "Yellow"
+   ],
+   "rec": [
+    {
+     "p1": "Red",
+     "p2": "Orange",
+     "res": "Blush",
+     "tier": 1,
+     "price": 12,
+     "note": "ขั้นที่ 1 (ใช้ต่อยอดขั้น 3)"
+    },
+    {
+     "p1": "Yellow",
+     "p2": "Yellow",
+     "res": "Saffron",
+     "tier": 1,
+     "price": 12,
+     "note": "ขั้นที่ 1 (ใช้ต่อยอดขั้น 2)"
+    },
+    {
+     "p1": "Saffron",
+     "p2": "Saffron",
+     "res": "Jade Gold",
+     "tier": 2,
+     "price": 48,
+     "note": "ขั้นที่ 2 (ใช้ต่อยอดขั้น 3)"
+    },
+    {
+     "p1": "Jade Gold",
+     "p2": "Blush",
+     "res": "Champagne",
+     "tier": 3,
+     "price": 240,
+     "note": "ขั้นที่ 3 (หายากสูงสุด)"
+    }
+   ],
+   "colors": {
+    "Red": "แดง",
+    "Orange": "ส้ม",
+    "Blush": "ครีมพีช",
+    "Yellow": "เหลือง",
+    "Saffron": "ทองเจิดจ้า",
+    "Jade Gold": "ทองหยก",
+    "Champagne": "แชมเปญ"
+   },
+   "tier": {
+    "Red": 0,
+    "Orange": 0,
+    "Blush": 1,
+    "Yellow": 0,
+    "Saffron": 1,
+    "Jade Gold": 2,
+    "Champagne": 3
+   }
+  },
+  {
+   "en": "Moss Rose",
+   "th": "คุณนายตื่นสาย",
+   "base": [
+    "White",
+    "Purple",
+    "Yellow"
+   ],
+   "rec": [
+    {
+     "p1": "White",
+     "p2": "Purple",
+     "res": "Fuchsia",
+     "tier": 1,
+     "price": 12,
+     "note": "ขั้นที่ 1 (ใช้ต่อยอดขั้น 2)"
+    },
+    {
+     "p1": "Purple",
+     "p2": "Yellow",
+     "res": "Tangerine",
+     "tier": 1,
+     "price": 12,
+     "note": "ขั้นที่ 1"
+    },
+    {
+     "p1": "Fuchsia",
+     "p2": "White",
+     "res": "Blush",
+     "tier": 2,
+     "price": 48,
+     "note": "ขั้นที่ 2 (ใช้ต่อยอดขั้น 3)"
+    },
+    {
+     "p1": "Blush",
+     "p2": "Blush",
+     "res": "Alpenglow",
+     "tier": 3,
+     "price": 240,
+     "note": "ขั้นที่ 3 (หายากสูงสุด)"
+    },
+    {
+     "p1": "Yellow",
+     "p2": "Blush",
+     "res": "Amberglow",
+     "tier": 3,
+     "price": 240,
+     "note": "ขั้นที่ 3 (หายากสูงสุด)"
+    }
+   ],
+   "colors": {
+    "White": "ขาว",
+    "Purple": "ม่วง",
+    "Fuchsia": "แดงสด",
+    "Yellow": "เหลือง",
+    "Tangerine": "แสด",
+    "Blush": "ครีมพีช",
+    "Alpenglow": "ชมพูระเรื่อ",
+    "Amberglow": "ประกายอัสดง"
+   },
+   "tier": {
+    "White": 0,
+    "Purple": 0,
+    "Fuchsia": 1,
+    "Yellow": 0,
+    "Tangerine": 1,
+    "Blush": 2,
+    "Alpenglow": 3,
+    "Amberglow": 3
+   }
+  },
+  {
+   "en": "Agapanthus",
+   "th": "อะกาแพนทัส",
+   "base": [
+    "Blue",
+    "White",
+    "Purple"
+   ],
+   "rec": [
+    {
+     "p1": "Blue",
+     "p2": "White",
+     "res": "Blue Ice",
+     "tier": 1,
+     "price": 12,
+     "note": "ขั้นที่ 1 (ใช้ต่อยอดขั้น 2)"
+    },
+    {
+     "p1": "Purple",
+     "p2": "White",
+     "res": "Blush",
+     "tier": 1,
+     "price": 12,
+     "note": "ขั้นที่ 1 (ใช้ต่อยอดขั้น 2)"
+    },
+    {
+     "p1": "Blue Ice",
+     "p2": "White",
+     "res": "Baby Blue",
+     "tier": 2,
+     "price": 48,
+     "note": "ขั้นที่ 2"
+    },
+    {
+     "p1": "Blush",
+     "p2": "Purple",
+     "res": "Black Velvet",
+     "tier": 2,
+     "price": 48,
+     "note": "ขั้นที่ 2 (ได้สีย้อมผมดำ/ม่วง)"
+    }
+   ],
+   "colors": {
+    "Blue": "ฟ้า",
+    "White": "ขาว",
+    "Blue Ice": "ขาวอมฟ้า",
+    "Purple": "ม่วง",
+    "Blush": "ครีมพีช",
+    "Baby Blue": "ฟ้าแกว่งไกว",
+    "Black Velvet": "กำมะหยี่ดำ"
+   },
+   "tier": {
+    "Blue": 0,
+    "White": 0,
+    "Blue Ice": 1,
+    "Purple": 0,
+    "Blush": 1,
+    "Baby Blue": 2,
+    "Black Velvet": 2
+   }
+  },
+  {
+   "en": "Winter Adonis",
+   "th": "วินเทอร์อะโดนิส",
+   "base": [
+    "Orange",
+    "White",
+    "Red"
+   ],
+   "rec": [
+    {
+     "p1": "Orange",
+     "p2": "White",
+     "res": "Cream",
+     "tier": 1,
+     "price": 12,
+     "note": "ขั้นที่ 1 (ใช้ต่อยอดขั้น 2)"
+    },
+    {
+     "p1": "Red",
+     "p2": "White",
+     "res": "Blush",
+     "tier": 1,
+     "price": 12,
+     "note": "ขั้นที่ 1"
+    },
+    {
+     "p1": "Cream",
+     "p2": "White",
+     "res": "Sky Blue",
+     "tier": 2,
+     "price": 48,
+     "note": "ขั้นที่ 2 (ใช้ต่อยอดขั้น 3)"
+    },
+    {
+     "p1": "Sky Blue",
+     "p2": "White",
+     "res": "Frostwhite",
+     "tier": 3,
+     "price": 240,
+     "note": "ขั้นที่ 3 (เวอร์ชัน 1.0.0 ใช้ฟ้าอ่อน+ขาว)"
+    }
+   ],
+   "colors": {
+    "Orange": "ส้ม",
+    "White": "ขาว",
+    "Cream": "เหลืองครีม",
+    "Red": "แดง",
+    "Blush": "ครีมพีช",
+    "Sky Blue": "ฟ้าอ่อน",
+    "Frostwhite": "เย็นยะเยือก"
+   },
+   "tier": {
+    "Orange": 0,
+    "White": 0,
+    "Cream": 1,
+    "Red": 0,
+    "Blush": 1,
+    "Sky Blue": 2,
+    "Frostwhite": 3
+   }
+  },
+  {
+   "en": "Petunia",
+   "th": "พิทูเนีย",
+   "base": [
+    "White",
+    "Red",
+    "Purple"
+   ],
+   "rec": [],
+   "colors": {
+    "White": "ขาว",
+    "Red": "แดง",
+    "Purple": "ม่วง",
+    "Lavender": "ม่วงอ่อน",
+    "Dawn": "รุ่งอรุณ",
+    "Sky Blue": "ฟ้าอ่อน"
+   },
+   "tier": {
+    "White": 0,
+    "Red": 0,
+    "Purple": 0,
+    "Lavender": 1,
+    "Dawn": 1,
+    "Sky Blue": 2
+   }
+  }
+ ],
+ "source": {
+  "flowers": "Kitchen Garden page (dataDate 2026-12-08)",
+  "radiant_prices_and_icons": "gameta.gg/petit-planet/crops/<crop>/ (fetched 2026-12-09); icon URL = https://gameta.gg/petit-planet/_ipx/q_80&fit_inside&s_52x48/pp/<icon_hash>.webp",
+  "crops": "user-supplied JSON (all 17 crops verified identical) + gameta.gg for Radiant prices/icons"
+ }
+}
