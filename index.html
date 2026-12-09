@@ -210,7 +210,15 @@ function fresh(){const inv={};CROPS0.forEach(c=>inv[c.id]={on:['tomato','corn','
 let S=fresh(),hov=null,drag=null,last='';
 try{const j=localStorage.getItem(K);if(j)des(j)}catch(e){}
 const ser=()=>JSON.stringify({R:S.R,C:S.C,on:S.on.map(r=>r.map(Number).join('')),cr:S.cr,sc:S.sc,crops:S.crops,inv:S.inv,goal:S.goal,filt:S.filt});
-function des(j){const o=JSON.parse(j);if(!o.R||!o.C||o.on.length!==o.R||o.cr.length!==o.R)throw 0;S={...fresh(),R:o.R,C:o.C,on:o.on.map(s=>[...s].map(x=>x==='1')),cr:o.cr.map(r=>r.map(x=>x==='plump'||x==='strange'?null:x)),sc:o.sc,crops:o.crops.filter(c=>!c.m),inv:o.inv,goal:o.goal,filt:o.filt};(o.mut||[]).forEach(m=>S.inv[m.sp+':'+m.st]={on:true,n:m.n});CROPS0.forEach(c=>{if(!S.crops.some(x=>x.id===c.id)){S.crops.push({...c});if(!S.inv[c.id])S.inv[c.id]={on:false,n:10}}})}
+function des(j){// sanitize: share codes are untrusted and end up in innerHTML/attributes
+const o=JSON.parse(j),R=o.R,C=o.C,ID=/^\w+(:[PS])?$/,I=Number.isInteger,cl=v=>String(v??'').replace(/[<>&"'`]/g,'').slice(0,40);
+if(!I(R)||!I(C)||R<1||R>20||C<1||C>20||o.on.length!==R||o.cr.length!==R||o.on.some(s=>s.length!==C)||o.cr.some(r=>r.length!==C))throw 0;
+const inv=Object.fromEntries(Object.entries(o.inv||{}).filter(([k])=>ID.test(k)).map(([k,v])=>[k,{on:!!v.on,n:Math.max(0,Math.floor(+v.n)||0)}]));
+S={...fresh(),R,C,on:o.on.map(s=>[...s].map(x=>x==='1')),cr:o.cr.map(r=>r.map(x=>typeof x==='string'&&ID.test(x)?x:null)),sc:(o.sc||[]).filter(p=>Array.isArray(p)&&I(p[0])&&I(p[1])),
+crops:(o.crops||[]).filter(c=>!c.m&&/^\w+$/.test(c.id)).map(c=>({id:c.id,n:cl(c.n),e:cl(c.e),d:c.d===1?1:2,c:/^#[0-9a-f]{6}$/i.test(c.c)?c.c:'#cccccc'})),
+inv,goal:o.goal in GOALS?o.goal:'hybrid',filt:[0,1,2].includes(o.filt)?o.filt:0};
+(o.mut||[]).forEach(m=>{if(/^\w+$/.test(m.sp)&&/^[PS]$/.test(m.st))S.inv[m.sp+':'+m.st]={on:true,n:Math.max(0,Math.floor(+m.n)||0)}});
+CROPS0.forEach(c=>{if(!S.crops.some(x=>x.id===c.id)){S.crops.push({...c});if(!S.inv[c.id])S.inv[c.id]={on:false,n:10}}})}
 const save=()=>{try{localStorage.setItem(K,ser())}catch(e){}};
 function toast(t){const e=$('#toast');e.textContent='';String(t).split(/(\d[\d,.]*)/).forEach((s,i)=>{if(!s)return;if(i%2){const b=document.createElement('b');b.textContent=s;e.appendChild(b)}else e.appendChild(document.createTextNode(s))});e.classList.add('s');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('s'),2600)}
 const cp=id=>{if(id&&id.includes(':')){const[s,t]=id.split(':'),b=S.crops.find(c=>c.id===s);return b&&{...b,id,n:b.n+(t==='P'?' (Plump)':' (Strange)')}}return S.crops.find(c=>c.id===id)},sp=id=>id&&id.split(':')[0],mutItems=()=>Object.keys(S.inv).filter(k=>k.includes(':')).map(k=>cp(k)).filter(Boolean),isSc=(r,c)=>{if(isSc.a!==S.sc||isSc.n!==S.sc.length){isSc.a=S.sc;isSc.n=S.sc.length;isSc.s=new Set(S.sc.map(p=>p[0]*1000+p[1]))}return isSc.s.has(r*1000+c)};
