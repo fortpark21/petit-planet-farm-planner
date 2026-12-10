@@ -320,7 +320,7 @@ function des(j){// sanitize: share codes are untrusted and end up in innerHTML/a
 const o=JSON.parse(j),R=o.R,C=o.C,ID=/^\w+(:[PS])?$/,I=Number.isInteger,cl=v=>String(v??'').replace(/[<>&"'`]/g,'').slice(0,40);
 if(!I(R)||!I(C)||R<1||R>20||C<1||C>20||o.on.length!==R||o.cr.length!==R||o.on.some(s=>s.length!==C)||o.cr.some(r=>r.length!==C))throw 0;
 const inv=Object.fromEntries(Object.entries(o.inv||{}).filter(([k])=>ID.test(k)).map(([k,v])=>[k,{on:!!v.on,n:Math.max(0,Math.floor(+v.n)||0)}]));
-S={...fresh(),R,C,on:o.on.map(s=>[...s].map(x=>x==='1')),cr:o.cr.map(r=>r.map(x=>typeof x==='string'&&ID.test(x)?x:null)),sc:(o.sc||[]).filter(p=>Array.isArray(p)&&I(p[0])&&I(p[1])),
+S={...fresh(),R,C,on:grid(R,C,true),cr:o.cr.map(r=>r.map(x=>typeof x==='string'&&ID.test(x)?x:null)),sc:(o.sc||[]).filter(p=>Array.isArray(p)&&I(p[0])&&I(p[1])),
 crops:(o.crops||[]).filter(c=>!c.m&&/^\w+$/.test(c.id)).map(c=>({id:c.id,n:cl(c.n),e:cl(c.e),d:c.d===1?1:2,c:/^#[0-9a-f]{6}$/i.test(c.c)?c.c:'#cccccc'})),
 inv,goal:o.goal in GOALS?o.goal:'hybrid',filt:[0,1,2].includes(o.filt)?o.filt:0};
 (o.mut||[]).forEach(m=>{if(/^\w+$/.test(m.sp)&&/^[PS]$/.test(m.st))S.inv[m.sp+':'+m.st]={on:true,n:Math.max(0,Math.floor(+m.n)||0)}});
@@ -373,7 +373,7 @@ function info(){infoCore();$('#minfo').innerHTML=$('#info').innerHTML;mark()}
 function mark(){document.querySelectorAll('#grid>.hv').forEach(e=>e.classList.remove('hv'));if(hov){const el=document.querySelector(`#grid>div[data-r="${hov[0]}"][data-c="${hov[1]}"]`);if(el)el.classList.add('hv')}}
 function wideFlag(){const g=$('#grid'),w=$('#boardW');g.classList.toggle('wide',g.scrollWidth>w.clientWidth+1)}
 function infoCore(){const e=$('#info');if(!hov){e.textContent=T('แตะ/ชี้ที่ช่องเพื่อดูสถานะ');return}
- const[r,c]=hov;if(!inb(r,c)||!S.on[r][c]){e.textContent=T('ช่องนี้ปิดอยู่');return}
+ const[r,c]=hov;if(!inb(r,c)){e.textContent=T('แตะ/ชี้ที่ช่องเพื่อดูสถานะ');return}
  if(isSc(r,c)){e.textContent='🧑‍🌾 '+T("Ol' Trusty ดูแล 30 ช่องที่ใกล้ที่สุด");return}
  const id=S.cr[r][c],cr=id&&cp(id),f=an()[r][c];
  e.innerHTML=`<b>${T('แถว {0} คอลัมน์ {1}:',r+1,c+1)} ${cr?cr.e+' '+cn(cr):T('ว่าง')}</b><br>`+(cr?[f.p&&T(id.includes(':')?'🟡 Plump (กลายพันธุ์แล้ว)':'🟡 Plump — มีโอกาสเกิด (ปลูกชนิดเดียวกันเป็นกลุ่ม 2x2)'),f.s&&(id.includes(':')?T('🟣 Strange (กลายพันธุ์แล้ว)'):T('🟣 Strange — มีโอกาสเกิด (ติดต่างชนิด {0} ด้าน ยิ่งมากยิ่งสูง)',f.s)),f.d&&T('👑 Dreamcrown — ครบเงื่อนไขบล็อก (Plump+Strange+เมล็ด 2 เม็ด)')].filter(Boolean).join('<br>')||T('ยังไม่เข้าเงื่อนไขกลายพันธุ์'):'')+(S.sc.length?'<br>'+(cover()[r][c]?T('🛡️ อยู่ในระยะหุ่นไล่กา'):T('⚠️ นอกระยะหุ่นไล่กา')):'')}
@@ -391,8 +391,8 @@ function renderPanels(){
  const pr={};mutItems().forEach(c=>{const[s,t]=c.id.split(':');(pr[s]=pr[s]||{P:0,S:0})[t]+=S.inv[c.id].n});
  $('#mlist').innerHTML=(Object.keys(pr).length?'<div class="mut">'+Object.entries(pr).map(([k,v])=>`${cp(k).e} ${T('คู่ Dreamcrown:')} ${Math.min(v.P,v.S)}`+(v.P&&v.S?'':` (${T('ขาด')} ${v.P?'Strange':'Plump'})`)).join(' · ')+'</div>':'');
  $('#ov').checked=S.ov}
-function resize(R,C){R=Math.max(1,Math.min(20,R));C=Math.max(1,Math.min(20,C));const o=S.on,k=S.cr;
- S.on=Array.from({length:R},(_,r)=>Array.from({length:C},(_,c)=>o[r]&&o[r][c]!==undefined?o[r][c]:true));
+function resize(R,C){R=Math.max(1,Math.min(20,R));C=Math.max(1,Math.min(20,C));const k=S.cr;
+ S.on=Array.from({length:R},()=>Array.from({length:C},()=>true));
  S.cr=Array.from({length:R},(_,r)=>Array.from({length:C},(_,c)=>k[r]&&k[r][c]||null));
  S.sc=S.sc.filter(([r,c])=>r<R&&c<C);S.R=R;S.C=C}
 function quotas(N,L,used={}){const q={};L.forEach(c=>q[c.id]=0);let left=N,act=L.slice();
@@ -477,14 +477,14 @@ function bestSc(){const act=S.on.flat().filter(Boolean).length;if(!act)return to
  while(auto&&uncov()>0&&n<rec+3&&performance.now()<DL)setSc(++n,true);
  const u=uncov();toast(u?T('วาง {0} ตัวแล้ว เหลือช่องที่คลุมไม่ได้น้อยที่สุด {1} ช่อง — ลองเพิ่มหุ่นอีกตัว',S.sc.length,u):T('วาง {0} ตัว คลุมครบทุกช่อง ✅',S.sc.length))}
 function preset(){const P=sel().sort((a,b)=>S.inv[b.id].n-S.inv[a.id].n).slice(0,3);if(!P.length)return toast(T('ติ๊กเลือกเมล็ดในคลังก่อน แล้วกดทางลัดอีกครั้ง 🌱'));const m={R:P[0].id,Y:P[1%P.length].id,G:P[2%P.length].id,S:'S'},L=['#YYGRR#','GYYGRRG','YRRSGGY','GRRGYYR','#GGRYY#'];
- S.R=5;S.C=7;S.on=L.map(s=>[...s].map(x=>x!=='#'));S.cr=L.map(s=>[...s].map(x=>x==='#'||x==='S'?null:m[x]));S.sc=[[2,3]];
+ S.R=5;S.C=7;S.on=grid(5,7,true);S.cr=L.map(s=>[...s].map(x=>x==='#'||x==='S'?null:m[x]));S.sc=[[2,3]];
  S.goal='hybrid';renderPanels();draw();toast(T(P.length<3?'ใช้ {0} (เลือกครบ 3 ชนิดจะได้สัดส่วน 10:10:10)':'โหลดผังแล้ว ใช้ {0}',P.map(c=>c.e).join(' ')))}
 function apply([r,c]){const t=S.tool;if(!t)return;drag.n++;
  if(t==='scare'){if(drag.n===1&&S.on[r][c]){S.cr[r][c]=null;S.sc=isSc(r,c)?S.sc.filter(s=>!(s[0]===r&&s[1]===c)):[...S.sc,[r,c]]}}
  else if(t==='seed'){if(pl(r,c)&&S.seed)S.cr[r][c]=S.seed}
  else if(pl(r,c))S.cr[r][c]=null;draw()}
 const g=$('#grid'),cellAt=e=>{const el=document.elementFromPoint(e.clientX,e.clientY),x=el&&el.closest&&el.closest('#grid>div');return x?[+x.dataset.r,+x.dataset.c]:null};
-g.onpointerdown=e=>{const p=cellAt(e);if(!p)return;if(S.tool)g.setPointerCapture(e.pointerId);hov=p;drag={mode:!S.on[p[0]][p[1]],n:0};last=p+'';apply(p);if(!S.tool)info()};
+g.onpointerdown=e=>{const p=cellAt(e);if(!p)return;if(S.tool)g.setPointerCapture(e.pointerId);hov=p;drag={n:0};last=p+'';apply(p);if(!S.tool)info()};
 g.onpointermove=e=>{const p=cellAt(e);if(!p||p+''===last)return;last=p+'';hov=p;if(drag&&S.tool)apply(p);else info()};
 g.onpointerup=g.onpointercancel=()=>{drag=null;save()};
 document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;const d=t.dataset;
