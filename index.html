@@ -192,6 +192,7 @@ details.fold[open]>summary::after{transform:rotate(180deg)}
 <nav id="bbar" aria-label="เมนูด้านล่าง"><button class="b" type="button" data-dr="dl" aria-expanded="false">🎒 เมล็ด &amp; เป้าหมาย</button><button class="b" type="button" data-dr="board">🌾 กระดานผัง</button><button class="b" type="button" data-dr="dr" aria-expanded="false">📊 สรุป &amp; แชร์</button></nav>
 <div id="md" hidden><img id="mi" alt="ผังปลูก"><span style="color:#fff">แตะค้าง/คลิกขวาที่รูปเพื่อบันทึก</span><button class="b" id="mc">ปิด</button></div>
 <div id="toast" role="status" aria-live="polite"></div>
+<script src="ppdb.js"></script><script src="ppdb-merge.js"></script>
 <script>
 const VERSION="1.5";
 document.getElementById('app-version').textContent='v'+VERSION;
@@ -234,7 +235,7 @@ const EN={
 'เน้นพืชประหลาด (Strange)':'Focus on Strange','สลับแบบหมากรุก':'Checkerboard pattern',
 'ผสมสมดุล Plump + Strange':'Balanced Plump + Strange','กลุ่ม 2x2 + แนวปะทะต่างสี':'2x2 groups + mixed-crop borders',
 'พืชระดับสูงสุด (Dreamcrown)':'Top tier (Dreamcrown)','บล็อก 2x2: Plump + Strange + เมล็ดปกติ 2 เม็ดชนิดเดียวกัน (ใช้คลังกลายพันธุ์)':'2x2 block: Plump + Strange + 2 normal seeds of the same crop (uses mutated inventory)',
-'ทั้งหมด':'All','โต 1 วัน':'1-day growth','โต 2 วัน':'2-day growth','{0} วัน':'{0} day(s)',
+'ทั้งหมด':'All','ขาย {0} โด':'sells {0} Dough','โต 1 วัน':'1-day growth','โต 2 วัน':'2-day growth','{0} วัน':'{0} day(s)',
 'ลด {0}':'Decrease {0}','จำนวน {0}':'Amount of {0}','เพิ่ม {0}':'Increase {0}',
 // scarecrows / tools / sizer
 'หุ่นไล่กา':'Scarecrows','ตัว':'','แนะนำ {0} ตัว':'Suggested: {0}','ลดหุ่นไล่กา':'Fewer scarecrows','เพิ่มหุ่นไล่กา':'More scarecrows',
@@ -309,6 +310,8 @@ const CROPS0=[
 {id:'eggplant',n:'มะเขือยาว',e:'🍆',d:2,c:'#d4b8e8'},{id:'cucumber',n:'แตงกวา',e:'🥒',d:2,c:'#a8e0b8'},{id:'garlic',n:'กระเทียม',e:'🧄',d:1,c:'#efe8d8'},
 {id:'melon',n:'เมลอน',e:'🍈',d:2,c:'#bce8b4'},{id:'strawberry',n:'สตรอว์เบอร์รี',e:'🍓',d:2,c:'#f5a6b8'},{id:'blueberry',n:'บลูเบอร์รี',e:'🫐',d:2,c:'#a9bce8'},
 {id:'dragonfruit',n:'แก้วมังกร',e:'🐉',d:1,c:'#f29ec4'},{id:'passionfruit',n:'เสาวรส',e:'🥭',d:2,c:'#f6c98e'}];
+if(window.ppdbMerge&&window.PPDB)ppdbMerge(CROPS0,PPDB.crops);// ระยะโต/ราคา/เลเวลจาก PetitPlanetDB (ppdb.js)
+const dbInfo=c=>{const b=CROPS0.find(x=>x.id===sp(c.id));return b&&b.p?`<span class="chip" title="PetitPlanetDB">Lv${b.lv} · ${T('ขาย {0} โด',b.p)}</span>`:''};
 const GOALS={balanced:['เน้นจำนวน / เกลี่ยเท่ากัน','ทุกชนิดสัดส่วนเท่าๆ กัน'],plump:['เน้นพืชสมบูรณ์ (Plump)','บล็อกชนิดเดียวกัน 2x2 / 3x3 ให้ทุกช่องมีโอกาสติด P มากที่สุด'],strange:['เน้นพืชประหลาด (Strange)','สลับแบบหมากรุก'],hybrid:['ผสมสมดุล Plump + Strange','กลุ่ม 2x2 + แนวปะทะต่างสี'],dream:['พืชระดับสูงสุด (Dreamcrown)','บล็อก 2x2: Plump + Strange + เมล็ดปกติ 2 เม็ดชนิดเดียวกัน (ใช้คลังกลายพันธุ์)']};
 const K='pp-planner-v1',N4=[[-1,0],[1,0],[0,-1],[0,1]];
 function fresh(){const inv={};CROPS0.forEach(c=>inv[c.id]={on:['tomato','corn','cabbage'].includes(c.id),n:10});
@@ -382,7 +385,7 @@ function fert(){const g=S.goal,t=g==='balanced'?['YieldBoost','เพิ่ม�
 function renderPanels(){
  $('#goals').innerHTML=Object.entries(GOALS).map(([k,v])=>`<label class="g"><input type="radio" name="gl" value="${k}" ${S.goal===k?'checked':''}><span>${T(v[0])}<small>${T(v[1])}</small></span></label>`).join('');
  $('#filt').innerHTML=[[0,'ทั้งหมด'],[1,'โต 1 วัน'],[2,'โต 2 วัน']].map(([v,t])=>`<button class="b ${S.filt===v?'on':''}" data-f="${v}">${T(t)}</button>`).join('');
- $('#inv').innerHTML=[...S.crops,...mutItems()].map(c=>{const i=S.inv[c.id]||(S.inv[c.id]={on:false,n:10});return`<div class="inv ${i.on?'on':'u'} ${ok(c)?'':'off'}"><input type="checkbox" data-i="${c.id}" ${i.on?'checked':''} ${ok(c)?'':'disabled'}><span>${c.e}${c.id.includes(':')?(c.id.endsWith(':P')?'🟡':'🟣'):''} ${cn(c)} <span class="chip">${T('{0} วัน',c.d)}</span>${c.id.includes(':')?`<button class="b" data-md="${c.id}">✕</button>`:''}</span><span class="inv-step"><button class="b" type="button" data-dn="${c.id}" data-d="-1" aria-label="${T('ลด {0}',cn(c))}">−</button><input type="number" min="0" inputmode="numeric" class="inv-val" data-n="${c.id}" value="${i.n}" aria-label="${T('จำนวน {0}',cn(c))}"><button class="b" type="button" data-dn="${c.id}" data-d="1" aria-label="${T('เพิ่ม {0}',cn(c))}">+</button></span></div>`}).join('');
+ $('#inv').innerHTML=[...S.crops,...mutItems()].map(c=>{const i=S.inv[c.id]||(S.inv[c.id]={on:false,n:10});return`<div class="inv ${i.on?'on':'u'} ${ok(c)?'':'off'}"><input type="checkbox" data-i="${c.id}" ${i.on?'checked':''} ${ok(c)?'':'disabled'}><span>${c.e}${c.id.includes(':')?(c.id.endsWith(':P')?'🟡':'🟣'):''} ${cn(c)} <span class="chip">${T('{0} วัน',c.d)}</span>${dbInfo(c)}${c.id.includes(':')?`<button class="b" data-md="${c.id}">✕</button>`:''}</span><span class="inv-step"><button class="b" type="button" data-dn="${c.id}" data-d="-1" aria-label="${T('ลด {0}',cn(c))}">−</button><input type="number" min="0" inputmode="numeric" class="inv-val" data-n="${c.id}" value="${i.n}" aria-label="${T('จำนวน {0}',cn(c))}"><button class="b" type="button" data-dn="${c.id}" data-d="1" aria-label="${T('เพิ่ม {0}',cn(c))}">+</button></span></div>`}).join('');
  const SCUI=T('หุ่นไล่กา')+' <button class="b" data-sc="-" aria-label="'+T('ลดหุ่นไล่กา')+'">−</button> <b id="scn"></b> '+T('ตัว')+' <button class="b" data-sc="+" aria-label="'+T('เพิ่มหุ่นไล่กา')+'">+</button> <span class="mut" id="screc"></span> <button class="b pri" data-sc="best">'+T('🎯 วางจุดที่ดีที่สุดให้')+'</button> ';const cur=S.tool||'view',TB=a=>a.map(([k,t])=>`<button class="b ${cur===k?'on':''}" data-t="${k}" aria-pressed="${cur===k}">${T(t)}</button>`).join('');$('#tools2').innerHTML=SCUI+TB([['scare','🧑‍🌾 วางหุ่นไล่กา']]);$('#hotbar').innerHTML=TB([['view','👆 ดูข้อมูล'],['seed','🌱 ปลูก'],['erase','🧽 ลบ'],['scare','🧑‍🌾 หุ่นไล่กา']]);$('#grid').classList.toggle('view',!S.tool);
  $('#sizer').innerHTML=`${T('แถว')} <button class="b" data-z="R-" aria-label="${T('ลดแถว')}">−</button> <b>${S.R}</b> <button class="b" data-z="R+" aria-label="${T('เพิ่มแถว')}">+</button> ${T('คอลัมน์')} <button class="b" data-z="C-" aria-label="${T('ลดคอลัมน์')}">−</button> <b>${S.C}</b> <button class="b" data-z="C+" aria-label="${T('เพิ่มคอลัมน์')}">+</button>`;
  const L=sel();if(!L.find(c=>c.id===S.seed))S.seed=L[0]&&L[0].id;
