@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- VERSION: 1.4 -->
+<!-- VERSION: 1.5 -->
 <html lang="th"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Petit Planet · Farming Layout Planner</title>
@@ -193,7 +193,7 @@ details.fold[open]>summary::after{transform:rotate(180deg)}
 <div id="md" hidden><img id="mi" alt="ผังปลูก"><span style="color:#fff">แตะค้าง/คลิกขวาที่รูปเพื่อบันทึก</span><button class="b" id="mc">ปิด</button></div>
 <div id="toast" role="status" aria-live="polite"></div>
 <script>
-const VERSION="1.4";
+const VERSION="1.5";
 document.getElementById('app-version').textContent='v'+VERSION;
 /* ===== i18n: Thai is the source text; EN maps Thai → English. T('ไทย {0}',x) fills {n}. ===== */
 let LANG='th';try{LANG=localStorage.getItem('pp-lang')||(/^th/i.test(navigator.language)?'th':'en')}catch(e){}
@@ -320,7 +320,7 @@ function des(j){// sanitize: share codes are untrusted and end up in innerHTML/a
 const o=JSON.parse(j),R=o.R,C=o.C,ID=/^\w+(:[PS])?$/,I=Number.isInteger,cl=v=>String(v??'').replace(/[<>&"'`]/g,'').slice(0,40);
 if(!I(R)||!I(C)||R<1||R>20||C<1||C>20||o.on.length!==R||o.cr.length!==R||o.on.some(s=>s.length!==C)||o.cr.some(r=>r.length!==C))throw 0;
 const inv=Object.fromEntries(Object.entries(o.inv||{}).filter(([k])=>ID.test(k)).map(([k,v])=>[k,{on:!!v.on,n:Math.max(0,Math.floor(+v.n)||0)}]));
-S={...fresh(),R,C,on:grid(R,C,true),cr:o.cr.map(r=>r.map(x=>typeof x==='string'&&ID.test(x)?x:null)),sc:(o.sc||[]).filter(p=>Array.isArray(p)&&I(p[0])&&I(p[1])),
+S={...fresh(),R,C,on:grid(R,C,true),cr:o.cr.map(r=>r.map(x=>typeof x==='string'&&ID.test(x)?x:null)),sc:(o.sc||[]).filter((p,i,a)=>Array.isArray(p)&&I(p[0])&&I(p[1])&&p[0]>=0&&p[1]>=0&&p[0]<R&&p[1]<C&&a.findIndex(q=>Array.isArray(q)&&q[0]===p[0]&&q[1]===p[1])===i),
 crops:(o.crops||[]).filter(c=>!c.m&&/^\w+$/.test(c.id)).map(c=>({id:c.id,n:cl(c.n),e:cl(c.e),d:c.d===1?1:2,c:/^#[0-9a-f]{6}$/i.test(c.c)?c.c:'#cccccc'})),
 inv,goal:o.goal in GOALS?o.goal:'hybrid',filt:[0,1,2].includes(o.filt)?o.filt:0};
 (o.mut||[]).forEach(m=>{if(/^\w+$/.test(m.sp)&&/^[PS]$/.test(m.st))S.inv[m.sp+':'+m.st]={on:true,n:Math.max(0,Math.floor(+m.n)||0)}});
@@ -476,7 +476,7 @@ const uncov=()=>{const V=cover();let u=0;for(let r=0;r<S.R;r++)for(let c=0;c<S.C
 function bestSc(){const act=S.on.flat().filter(Boolean).length;if(!act)return toast(T('ยังไม่มีช่องปลูกในแปลง'));const rec=Math.max(1,Math.ceil(act/31)),auto=!S.sc.length;let n=S.sc.length||rec;DL=performance.now()+4000;setSc(n,true);
  while(auto&&uncov()>0&&n<rec+3&&performance.now()<DL)setSc(++n,true);
  const u=uncov();toast(u?T('วาง {0} ตัวแล้ว เหลือช่องที่คลุมไม่ได้น้อยที่สุด {1} ช่อง — ลองเพิ่มหุ่นอีกตัว',S.sc.length,u):T('วาง {0} ตัว คลุมครบทุกช่อง ✅',S.sc.length))}
-function preset(){const P=sel().sort((a,b)=>S.inv[b.id].n-S.inv[a.id].n).slice(0,3);if(!P.length)return toast(T('ติ๊กเลือกเมล็ดในคลังก่อน แล้วกดทางลัดอีกครั้ง 🌱'));const m={R:P[0].id,Y:P[1%P.length].id,G:P[2%P.length].id,S:'S'},L=['#YYGRR#','GYYGRRG','YRRSGGY','GRRGYYR','#GGRYY#'];
+function preset(){const P=sel().filter(c=>!c.id.includes(':')).sort((a,b)=>S.inv[b.id].n-S.inv[a.id].n).slice(0,3);if(!P.length)return toast(T('ติ๊กเลือกเมล็ดในคลังก่อน แล้วกดทางลัดอีกครั้ง 🌱'));const m={R:P[0].id,Y:P[1%P.length].id,G:P[2%P.length].id,S:'S'},L=['#YYGRR#','GYYGRRG','YRRSGGY','GRRGYYR','#GGRYY#'];
  S.R=5;S.C=7;S.on=grid(5,7,true);S.cr=L.map(s=>[...s].map(x=>x==='#'||x==='S'?null:m[x]));S.sc=[[2,3]];
  S.goal='hybrid';renderPanels();draw();toast(T(P.length<3?'ใช้ {0} (เลือกครบ 3 ชนิดจะได้สัดส่วน 10:10:10)':'โหลดผังแล้ว ใช้ {0}',P.map(c=>c.e).join(' ')))}
 function apply([r,c]){const t=S.tool;if(!t)return;drag.n++;
@@ -512,8 +512,8 @@ $('#gen').onclick=gen;$('#preset').onclick=preset;
 function preset67(){S.R=6;S.C=7;S.on=Array.from({length:6},()=>Array(7).fill(true));S.cr=Array.from({length:6},()=>Array(7).fill(null));S.sc=[[1,3],[4,3]];renderPanels();draw();const u=uncov();toast(T('โหลดแปลง 6x7 + หุ่นไล่กา 2 ตัวแล้ว')+' '+(u?T('(คลุมไม่ถึง {0} ช่อง)',u):T('คลุมครบทุกช่อง'))+T(' · กด ✨ จัดผังอัตโนมัติ ต่อได้'))}
 $('#preset67').onclick=preset67;
 $('#clr').onclick=()=>{S.cr.forEach(r=>r.fill(null));draw()};
-$('#aadd').onclick=()=>{const n=$('#an').value.trim();if(!n)return toast(T('ใส่ชื่อพืชก่อน'));const id='x'+Date.now();
- S.crops.push({id,n,e:$('#ae').value.trim()||'🌱',d:+$('#ad').value,c:$('#ac').value});S.inv[id]={on:true,n:10};$('#an').value='';renderPanels();draw()};
+$('#aadd').onclick=()=>{const cl=v=>v.replace(/[<>&"'`]/g,'').trim().slice(0,40),n=cl($('#an').value);if(!n)return toast(T('ใส่ชื่อพืชก่อน'));const id='x'+Date.now();
+ S.crops.push({id,n,e:cl($('#ae').value)||'🌱',d:+$('#ad').value,c:$('#ac').value});S.inv[id]={on:true,n:10};$('#an').value='';renderPanels();draw()};
 $('#share').onclick=()=>{const c=btoa(unescape(encodeURIComponent(ser())));$('#code').value=c;try{navigator.clipboard.writeText(c).then(()=>toast(T('คัดลอกโค้ดแล้ว')),()=>toast(T('สร้างโค้ดแล้ว คัดลอกจากช่องข้อความ')))}catch(e){toast(T('สร้างโค้ดแล้ว'))}};
 $('#load').onclick=()=>{try{des(decodeURIComponent(escape(atob($('#code').value.trim()))));renderPanels();build();draw();toast(T('โหลดผังแล้ว'))}catch(e){toast(T('โค้ดไม่ถูกต้อง'))}};
 $('#mc').onclick=()=>$('#md').hidden=true;
@@ -521,8 +521,8 @@ $('#madd').onclick=()=>{const sp=$('#msp').value,st=$('#mst').value,n=Math.max(1
 
 $('#png').onclick=()=>{const cs=80,p=28,{R,C}=S,A=an(),W=Math.max(C*cs+p*2,360),u={},EF='"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif',TF='Mali,"Noto Sans Thai",Tahoma,sans-serif',INK='#3f3127',CREAM='#f7f3ea',SOIL='#7a5138',GOLD='#f2c14e',HUD='#332e29';
  for(let r=0;r<R;r++)for(let c=0;c<C;c++){const id=S.cr[r][c];if(S.on[r][c]&&!isSc(r,c)&&id)u[id]=(u[id]||0)+1}
- const m0=document.createElement('canvas').getContext('2d');m0.font='18px '+EF;
- const lines=[];let cur='';Object.entries(u).map(([k,v])=>cp(k).e+'×'+v).forEach(s=>{const n=cur?cur+'   '+s:s;if(cur&&m0.measureText(n).width>W-p*2){lines.push(cur);cur=s}else cur=n});if(cur)lines.push(cur);if(!lines.length)lines.push('-');
+ const m0=document.createElement('canvas').getContext('2d');m0.font='18px Mali,"Noto Sans Thai",Tahoma,Arial,"DejaVu Sans",'+EF;
+ const lines=[];let cur='';Object.entries(u).filter(([k])=>cp(k)).map(([k,v])=>cp(k).e+(k.endsWith(':P')?'🟡':k.endsWith(':S')?'🟣':'')+'×'+v).forEach(s=>{const n=cur?cur+'   '+s:s;if(cur&&m0.measureText(n).width>W-p*2){lines.push(cur);cur=s}else cur=n});if(cur)lines.push(cur);if(!lines.length)lines.push('-');
  const oy=66,LH=30,H=oy+R*cs+p+34+lines.length*LH,ox=(W-C*cs)/2,cv=document.createElement('canvas');cv.width=W;cv.height=H;
  const x=cv.getContext('2d');x.fillStyle=CREAM;x.fillRect(0,0,W,H);
  x.strokeStyle='#cfc0a4';x.lineWidth=2;x.setLineDash([7,6]);x.beginPath();x.roundRect(9,9,W-18,H-18,22);x.stroke();x.setLineDash([]);
@@ -532,9 +532,9 @@ $('#png').onclick=()=>{const cs=80,p=28,{R,C}=S,A=an(),W=Math.max(C*cs+p*2,360),
  for(let r=0;r<R;r++)for(let c=0;c<C;c++){if(!S.on[r][c])continue;const id=S.cr[r][c],cr=id&&cp(id),sc=isSc(r,c),X=ox+c*cs,Y=oy+r*cs;
   x.fillStyle=sc?'#fff0c4':cr?cr.c:SOIL;x.beginPath();x.roundRect(X+3,Y+3,cs-6,cs-6,18);x.fill();
   x.lineWidth=sc?4:2;x.strokeStyle=sc?GOLD:cr?'rgba(63,49,39,.28)':'#5d3c28';x.stroke();
-  x.font='38px '+EF;x.fillStyle=INK;if(sc)x.fillText('🧑‍🌾',X+cs/2,Y+cs/2);else if(cr){x.fillText(cr.e,X+cs/2,Y+cs/2);const f=A[r][c],b=(f.p?'P':'')+(f.s>=2?'S':f.s?'s':'')+(f.d?'★':'');if(b){x.font='700 13px '+TF;x.fillStyle=INK;x.textAlign='right';x.fillText(b,X+cs-9,Y+cs-12);x.textAlign='center'}}}
+  x.font='38px '+EF;x.fillStyle=INK;if(sc)x.fillText('🧑‍🌾',X+cs/2,Y+cs/2);else if(cr){x.fillText(cr.e,X+cs/2,Y+cs/2);if(id.includes(':')){x.font='16px '+EF;x.fillText(id.endsWith(':P')?'🟡':'🟣',X+17,Y+17)}const f=A[r][c],b=(f.p?'P':'')+(f.s>=2?'S':f.s?'s':'')+(f.d?'★':'');if(b){x.font='700 13px '+TF;x.fillStyle=INK;x.textAlign='right';x.fillText(b,X+cs-9,Y+cs-12);x.textAlign='center'}}}
  x.textAlign='left';x.fillStyle=INK;x.font='600 16px '+TF;x.fillText(T('ใช้เมล็ด:'),p,oy+R*cs+p-2);
- x.font='18px '+EF;lines.forEach((s,i)=>x.fillText(s,p,oy+R*cs+p+22+i*LH));
+ x.font='18px Mali,"Noto Sans Thai",Tahoma,Arial,"DejaVu Sans",'+EF;lines.forEach((s,i)=>x.fillText(s,p,oy+R*cs+p+22+i*LH));
  $('#mi').src=cv.toDataURL('image/png');$('#md').hidden=false;
  try{const a=document.createElement('a');a.href=$('#mi').src;a.download='petit-planet-layout.png';a.click()}catch(e){}};
 /* ===== UI: ธีม / Bottom Sheet / พับกาง ===== */
