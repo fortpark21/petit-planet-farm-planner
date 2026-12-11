@@ -265,7 +265,7 @@ const EN={"☕ สนับสนุนผู้พัฒนา":"☕ Support th
 'เน้นพืชประหลาด (Strange)':'Focus on Strange','สลับแบบหมากรุก':'Checkerboard pattern',
 'ผสมสมดุล Plump + Strange':'Balanced Plump + Strange','กลุ่ม 2x2 + แนวปะทะต่างสี':'2x2 groups + mixed-crop borders',
 'พืชระดับสูงสุด (Dreamcrown)':'Top tier (Dreamcrown)','บล็อก 2x2: Plump + Strange + เมล็ดปกติ 2 เม็ดชนิดเดียวกัน (ใช้คลังกลายพันธุ์)':'2x2 block: Plump + Strange + 2 normal seeds of the same crop (uses mutated inventory)',
-'ทั้งหมด':'All','ขาย {0} โด':'sells {0} Dough','โต 1 วัน':'1-day growth','โต 2 วัน':'2-day growth','{0} วัน':'{0} day(s)',
+'ทั้งหมด':'All','{0} โด':'{0} Dough','โต 1 วัน':'1-day growth','โต 2 วัน':'2-day growth','{0} วัน':'{0} day(s)',
 'ลด {0}':'Decrease {0}','จำนวน {0}':'Amount of {0}','เพิ่ม {0}':'Increase {0}',
 // scarecrows / tools / sizer
 'หุ่นไล่กา':'Scarecrows','ตัว':'','แนะนำ {0} ตัว':'Suggested: {0}','ลดหุ่นไล่กา':'Fewer scarecrows','เพิ่มหุ่นไล่กา':'More scarecrows',
@@ -295,7 +295,7 @@ const EN={"☕ สนับสนุนผู้พัฒนา":"☕ Support th
 'ตอนนี้มี Plump แต่ยังไม่มี Strange':'you have Plump but no Strange yet','ตอนนี้มี Strange แต่ยังไม่มี Plump':'you have Strange but no Plump yet',
 '(เพิ่มได้ที่ "💎 คลังพืชกลายพันธุ์ของฉัน" และติ๊กใช้งาน)':'(add them in "💎 My Mutated Crops" and tick them)',
 // stats / info / fertilizer
-'ใช้ {0}':'Used {0}','โด':'Dough','ราคาขายปกติจาก PetitPlanetDB × โบนัสโอกาส Plump/Strange/Dreamcrown':'Normal sell price from PetitPlanetDB × Plump/Strange/Dreamcrown chance bonus','มี {0}':'Have {0}','เหลือ {0}':'Left {0}','ยังไม่มีพืช':'No crops yet','มูลค่ารวม':'Total value',
+'ใช้ {0}':'Used {0}','ราคาขาย (โด)':'Sell price (Dough)','ปกติ':'Normal','โด':'Dough','ราคาขายปกติจาก PetitPlanetDB × โบนัสโอกาส Plump/Strange/Dreamcrown':'Normal sell price from PetitPlanetDB × Plump/Strange/Dreamcrown chance bonus','มี {0}':'Have {0}','เหลือ {0}':'Left {0}','ยังไม่มีพืช':'No crops yet','มูลค่ารวม':'Total value',
 'ตัวเลขนับ “ช่องที่มีโอกาส” ไม่ใช่ตัวการันตี (ในเกมสุ่มเกิด): Plump = ปลูกชนิดเดียวกันเป็นกลุ่ม 2x2, Strange = ติดพืชต่างชนิด ตั้งแต่ 2 ด้านขึ้นไป (S ตัวเล็ก = ติด 1 ด้าน โอกาสต่ำกว่า), Dreamcrown = บล็อก 2x2 ที่มี Plump 1 + Strange 1 + เมล็ดปกติ 2 เม็ดชนิดเดียวกัน (หรือ 2x3 โดย P/S อยู่ตรงกลาง)':'Counts are tiles with a chance, not guarantees (the game rolls randomly): Plump = same crop in a 2x2 group, Strange = touching a different crop on 2+ sides (small s = 1 side, lower chance), Dreamcrown = a 2x2 block with 1 Plump + 1 Strange + 2 normal seeds of the same crop (or 2x3 with P/S in the middle).',
 'แตะ/ชี้ที่ช่องเพื่อดูสถานะ':'Tap/hover a tile to see its status','ช่องนี้ปิดอยู่':'This tile is disabled',
 "Ol' Trusty ดูแล 30 ช่องที่ใกล้ที่สุด":"Ol' Trusty covers the 30 nearest tiles",
@@ -341,7 +341,7 @@ const CROPS0=[
 {id:'melon',n:'เมลอน',e:'🍈',d:2,c:'#bce8b4'},{id:'strawberry',n:'สตรอว์เบอร์รี',e:'🍓',d:2,c:'#f5a6b8'},{id:'blueberry',n:'บลูเบอร์รี',e:'🫐',d:2,c:'#a9bce8'},
 {id:'dragonfruit',n:'แก้วมังกร',e:'🐉',d:1,c:'#f29ec4'},{id:'passionfruit',n:'เสาวรส',e:'🥭',d:2,c:'#f6c98e'}];
 if(window.ppdbMerge&&window.PPDB)ppdbMerge(CROPS0,PPDB.crops);// ระยะโต/ราคา/เลเวลจาก PetitPlanetDB (ppdb.js)
-const dbInfo=c=>{const b=CROPS0.find(x=>x.id===sp(c.id));return b&&b.p?`<span class="chip" title="PetitPlanetDB">Lv${b.lv} · ${T('ขาย {0} โด',b.p)}</span>`:''};
+const dbInfo=c=>{const b=CROPS0.find(x=>x.id===sp(c.id));return b&&b.p?`<span class="chip" title="PetitPlanetDB">Lv${b.lv} · ${T('{0} โด',b.p)}</span>`:''};
 const GOALS={balanced:['เน้นจำนวน / เกลี่ยเท่ากัน','ทุกชนิดสัดส่วนเท่าๆ กัน'],plump:['เน้นพืชสมบูรณ์ (Plump)','บล็อกชนิดเดียวกัน 2x2 / 3x3 ให้ทุกช่องมีโอกาสติด P มากที่สุด'],strange:['เน้นพืชประหลาด (Strange)','สลับแบบหมากรุก'],hybrid:['ผสมสมดุล Plump + Strange','กลุ่ม 2x2 + แนวปะทะต่างสี'],dream:['พืชระดับสูงสุด (Dreamcrown)','บล็อก 2x2: Plump + Strange + เมล็ดปกติ 2 เม็ดชนิดเดียวกัน (ใช้คลังกลายพันธุ์)']};
 const K='pp-planner-v1',N4=[[-1,0],[1,0],[0,-1],[0,1]];
 function fresh(){const inv={};CROPS0.forEach(c=>inv[c.id]={on:['tomato','corn','cabbage'].includes(c.id),n:10});
@@ -409,7 +409,8 @@ function infoCore(){const e=$('#info');if(!hov){e.textContent=T('แตะ/ช�
  const[r,c]=hov;if(!inb(r,c)){e.textContent=T('แตะ/ชี้ที่ช่องเพื่อดูสถานะ');return}
  if(isSc(r,c)){e.textContent='🧑‍🌾 '+T("Ol' Trusty ดูแล 30 ช่องที่ใกล้ที่สุด");return}
  const id=S.cr[r][c],cr=id&&cp(id),f=an()[r][c];
- e.innerHTML=`<b>${T('แถว {0} คอลัมน์ {1}:',r+1,c+1)} ${cr?cr.e+' '+cn(cr):T('ว่าง')}</b><br>`+(cr?[f.p&&T(id.includes(':')?'🟡 Plump (กลายพันธุ์แล้ว)':'🟡 Plump — มีโอกาสเกิด (ปลูกชนิดเดียวกันเป็นกลุ่ม 2x2)'),f.s&&(id.includes(':')?T('🟣 Strange (กลายพันธุ์แล้ว)'):T('🟣 Strange — มีโอกาสเกิด (ติดต่างชนิด {0} ด้าน ยิ่งมากยิ่งสูง)',f.s)),f.d&&T('👑 Dreamcrown — ครบเงื่อนไขบล็อก (Plump+Strange+เมล็ด 2 เม็ด)')].filter(Boolean).join('<br>')||T('ยังไม่เข้าเงื่อนไขกลายพันธุ์'):'')+(S.sc.length?'<br>'+(cover()[r][c]?T('🛡️ อยู่ในระยะหุ่นไล่กา'):T('⚠️ นอกระยะหุ่นไล่กา')):'')}
+ e.innerHTML=`<b>${T('แถว {0} คอลัมน์ {1}:',r+1,c+1)} ${cr?cr.e+' '+cn(cr):T('ว่าง')}</b><br>`+(cr?[f.p&&T(id.includes(':')?'🟡 Plump (กลายพันธุ์แล้ว)':'🟡 Plump — มีโอกาสเกิด (ปลูกชนิดเดียวกันเป็นกลุ่ม 2x2)'),f.s&&(id.includes(':')?T('🟣 Strange (กลายพันธุ์แล้ว)'):T('🟣 Strange — มีโอกาสเกิด (ติดต่างชนิด {0} ด้าน ยิ่งมากยิ่งสูง)',f.s)),f.d&&T('👑 Dreamcrown — ครบเงื่อนไขบล็อก (Plump+Strange+เมล็ด 2 เม็ด)')].filter(Boolean).join('<br>')||T('ยังไม่เข้าเงื่อนไขกลายพันธุ์'):'')+(S.sc.length?'<br>'+(cover()[r][c]?T('🛡️ อยู่ในระยะหุ่นไล่กา'):T('⚠️ นอกระยะหุ่นไล่กา')):'')
+ const db=cr&&window.PPDB&&PPDB.crops.find(x=>x.id===sp(id)),q=db&&db.sell;if(q&&q.Normal)e.insertAdjacentHTML('beforeend','<br><span class="mut">💰 '+T('ราคาขาย (โด)')+': '+[['Normal',T('ปกติ')],['Plump','Plump'],['Strange','Strange'],['Dreamcrown','Dreamcrown']].filter(([k])=>Number.isInteger(q[k])).map(([k,l])=>l+' '+q[k]).join(' · ')+'</span>')}
 function fert(){const g=S.goal,t=g==='balanced'?['YieldBoost','เพิ่มจำนวนผลผลิต — เหมาะกับสายเน้นปริมาณ']:['QualityPro','เพิ่มโอกาสกลายพันธุ์ — เหมาะกับสาย Plump/Strange/Dreamcrown'];
  $('#fert').innerHTML=`<b>🥇 ${t[0]}</b><br>${T(t[1])}<br><b>⚡ FastGro</b> (${T('เสริม')})<br>${T('ร่นเวลาโต เหมาะเมื่อมีพืช 2 วัน และอยากเก็บเร็วขึ้น')}<p class="mut">${T('ชื่อปุ๋ยตามที่ระบุไว้ ผลจริงตรวจสอบในเกมอีกครั้ง')}</p>`}
 function renderPanels(){
