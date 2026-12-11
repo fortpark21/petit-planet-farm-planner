@@ -295,7 +295,7 @@ const EN={"☕ สนับสนุนผู้พัฒนา":"☕ Support th
 'ตอนนี้มี Plump แต่ยังไม่มี Strange':'you have Plump but no Strange yet','ตอนนี้มี Strange แต่ยังไม่มี Plump':'you have Strange but no Plump yet',
 '(เพิ่มได้ที่ "💎 คลังพืชกลายพันธุ์ของฉัน" และติ๊กใช้งาน)':'(add them in "💎 My Mutated Crops" and tick them)',
 // stats / info / fertilizer
-'ใช้ {0}':'Used {0}','มี {0}':'Have {0}','เหลือ {0}':'Left {0}','ยังไม่มีพืช':'No crops yet','มูลค่ารวม':'Total value',
+'ใช้ {0}':'Used {0}','โด':'Dough','ราคาขายปกติจาก PetitPlanetDB × โบนัสโอกาส Plump/Strange/Dreamcrown':'Normal sell price from PetitPlanetDB × Plump/Strange/Dreamcrown chance bonus','มี {0}':'Have {0}','เหลือ {0}':'Left {0}','ยังไม่มีพืช':'No crops yet','มูลค่ารวม':'Total value',
 'ตัวเลขนับ “ช่องที่มีโอกาส” ไม่ใช่ตัวการันตี (ในเกมสุ่มเกิด): Plump = ปลูกชนิดเดียวกันเป็นกลุ่ม 2x2, Strange = ติดพืชต่างชนิด ตั้งแต่ 2 ด้านขึ้นไป (S ตัวเล็ก = ติด 1 ด้าน โอกาสต่ำกว่า), Dreamcrown = บล็อก 2x2 ที่มี Plump 1 + Strange 1 + เมล็ดปกติ 2 เม็ดชนิดเดียวกัน (หรือ 2x3 โดย P/S อยู่ตรงกลาง)':'Counts are tiles with a chance, not guarantees (the game rolls randomly): Plump = same crop in a 2x2 group, Strange = touching a different crop on 2+ sides (small s = 1 side, lower chance), Dreamcrown = a 2x2 block with 1 Plump + 1 Strange + 2 normal seeds of the same crop (or 2x3 with P/S in the middle).',
 'แตะ/ชี้ที่ช่องเพื่อดูสถานะ':'Tap/hover a tile to see its status','ช่องนี้ปิดอยู่':'This tile is disabled',
 "Ol' Trusty ดูแล 30 ช่องที่ใกล้ที่สุด":"Ol' Trusty covers the 30 nearest tiles",
@@ -401,7 +401,7 @@ function dg(){const e=$('#dg'),ck=S.goal==='dream'?dreamChk():'',h=S.goal==='dre
 function stats(A){A=A||an();const u={};let p=0,s=0,d=0;
  for(let r=0;r<S.R;r++)for(let c=0;c<S.C;c++)if(pl(r,c)&&S.cr[r][c]){u[S.cr[r][c]]=(u[S.cr[r][c]]||0)+1;p+=A[r][c].p;s+=+(A[r][c].s>=2);d+=A[r][c].d}
  const rows=[...S.crops,...mutItems()].filter(c=>u[c.id]||S.inv[c.id].on).map(c=>[c,S.inv[c.id].n||0]).map(([c,n])=>{const l=n-(u[c.id]||0);return`<tr><td>${c.e} ${cn(c)}</td><td>${T('ใช้ {0}',u[c.id]||0)}</td><td>${T('มี {0}',n)}</td><td class="${l<0?'warn':'ok'}">${T('เหลือ {0}',l)}</td></tr>`}).join('');
- $('#stats').innerHTML=`<table>${rows||`<tr><td>${T('ยังไม่มีพืช')}</td></tr>`}</table><div class="row"><span class="chip">🟡 Plump ${p}</span><span class="chip">🟣 Strange ${s}</span><span class="chip">👑 Dream ${d}</span><span class="chip">💰 ${T('มูลค่ารวม')} ${fmtV(val(A))}</span></div><p class="mut">${T('ตัวเลขนับ “ช่องที่มีโอกาส” ไม่ใช่ตัวการันตี (ในเกมสุ่มเกิด): Plump = ปลูกชนิดเดียวกันเป็นกลุ่ม 2x2, Strange = ติดพืชต่างชนิด ตั้งแต่ 2 ด้านขึ้นไป (S ตัวเล็ก = ติด 1 ด้าน โอกาสต่ำกว่า), Dreamcrown = บล็อก 2x2 ที่มี Plump 1 + Strange 1 + เมล็ดปกติ 2 เม็ดชนิดเดียวกัน (หรือ 2x3 โดย P/S อยู่ตรงกลาง)')}</p>`}
+ $('#stats').innerHTML=`<table>${rows||`<tr><td>${T('ยังไม่มีพืช')}</td></tr>`}</table><div class="row"><span class="chip">🟡 Plump ${p}</span><span class="chip">🟣 Strange ${s}</span><span class="chip">👑 Dream ${d}</span><span class="chip" title="${T('ราคาขายปกติจาก PetitPlanetDB × โบนัสโอกาส Plump/Strange/Dreamcrown')}">💰 ${T('มูลค่ารวม')} ≈ ${fmtV(val(A))} ${T('โด')}</span></div><p class="mut">${T('ตัวเลขนับ “ช่องที่มีโอกาส” ไม่ใช่ตัวการันตี (ในเกมสุ่มเกิด): Plump = ปลูกชนิดเดียวกันเป็นกลุ่ม 2x2, Strange = ติดพืชต่างชนิด ตั้งแต่ 2 ด้านขึ้นไป (S ตัวเล็ก = ติด 1 ด้าน โอกาสต่ำกว่า), Dreamcrown = บล็อก 2x2 ที่มี Plump 1 + Strange 1 + เมล็ดปกติ 2 เม็ดชนิดเดียวกัน (หรือ 2x3 โดย P/S อยู่ตรงกลาง)')}</p>`}
 function info(){infoCore();$('#minfo').innerHTML=$('#info').innerHTML;mark()}
 function mark(){document.querySelectorAll('#grid>.hv').forEach(e=>e.classList.remove('hv'));if(hov){const el=document.querySelector(`#grid>div[data-r="${hov[0]}"][data-c="${hov[1]}"]`);if(el)el.classList.add('hv')}}
 function wideFlag(){const g=$('#grid'),w=$('#boardW');g.classList.toggle('wide',g.scrollWidth>w.clientWidth+1)}
@@ -434,9 +434,9 @@ function quotas(N,L,used={}){const q={};L.forEach(c=>q[c.id]=0);let left=N,act=L
   if(!mv)break}
  return q}
 /* ===== มูลค่ารวม (Total Value) =====
- ในแอปไม่มีข้อมูลราคาพืช จึงใช้ราคา 1 หน่วยต่อพืชทุกชนิด (ใส่ราคาจริงที่ PRICE เช่น {tomato:120,corn:80})
+ ราคา = ราคาขายปกติ (Normal) จาก PetitPlanetDB ผ่าน ppdb.js (หน่วยโด) · พืชที่ไม่มีใน DB ใช้ 1
  ตัวคูณโบนัสต่อช่อง: Plump +50% · Strange +50% · Dreamcrown +100% (ปรับที่ VAL) — ค่าเหล่านี้เป็นสมมติฐาน ไม่ใช่ตัวเลขจากเกม */
-const PRICE={},VAL={p:.5,s:.5,d:1},price=id=>PRICE[sp(id)]>0?PRICE[sp(id)]:1;
+const PRICE=Object.fromEntries(CROPS0.filter(c=>c.p>0).map(c=>[c.id,c.p])),VAL={p:.5,s:.5,d:1},price=id=>PRICE[sp(id)]>0?PRICE[sp(id)]:1;
 function val(A){A=A||an();let t=0;for(let r=0;r<S.R;r++)for(let c=0;c<S.C;c++){const id=S.cr[r][c];if(!id||!pl(r,c))continue;const f=A[r][c];t+=price(id)*(1+VAL.p*f.p+VAL.s*+(f.s>=2)+VAL.d*f.d)}return t}
 const fmtV=v=>(Math.round(v*100)/100).toLocaleString(LANG==='en'?'en-US':'th-TH');
 const rng=a=>()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
@@ -477,7 +477,7 @@ function gen(){const L=sel();if(!L.length)return toast(T('เลือกเม�
     if(fe.length!==n||!pc.length||new Set(pc.map(sp)).size!==1)continue;const i=pc.find(x=>!x.includes(':')&&q[x]>=n);if(!i)continue;fe.forEach(([a,b])=>put(a,b,i));go=1}}}
    cells.forEach(([r,c])=>{if(G[r][c])return;const i=ids().find(x=>x.endsWith(':P')&&q[x]>0)||pick(1,nb(r,c));if(i)put(r,c,i)})}
   miss=cells.filter(([r,c])=>!G[r][c]).length};
- const score=()=>{const A=an();let p=0;if(mode==='plump')for(let r=0;r<R;r++)for(let c=0;c<C;c++)if(pl(r,c)&&G[r][c])p+=A[r][c].p;return p*1000+val(A)}; // plump: จำนวนช่อง P มาก่อน แล้วค่อยดูมูลค่า
+ const score=()=>{const A=an();let p=0;if(mode==='plump')for(let r=0;r<R;r++)for(let c=0;c<C;c++)if(pl(r,c)&&G[r][c])p+=A[r][c].p;return p*1e6+val(A)}; // plump: จำนวนช่อง P มาก่อน แล้วค่อยดูมูลค่า (1e6 > มูลค่ารวมเมื่อใช้ราคาจริงจาก DB)
  // 1) ลองหลาย seed แล้วเลือกมูลค่าสูงสุด (เท่ากัน = seed ที่น้อยกว่าชนะ)
  let bV=-1,bG=null,bM=0;
  for(let s=1;s<=SEEDS;s++){fill(s);const v=score();if(v>bV+1e-9){bV=v;bG=G.map(r=>r.slice());bM=miss}}

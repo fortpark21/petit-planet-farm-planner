@@ -21,4 +21,11 @@ const extra = ppdbMerge([{id: 'mycrop', n: 'x', d: 2}], PPDB.crops)[0];
 assert.strictEqual(extra.d, 2); assert.strictEqual(extra.p, undefined);
 // ข้อมูลที่ DB ไม่รู้ (null) ไม่ทับค่าเดิม
 assert.strictEqual(ppdbMerge([{id: 'tomato', d: 2}], [{id: 'tomato', d: null, sell: {}, lv: null}])[0].d, 2, 'DB ไม่รู้ = คงค่าเดิม');
+// มูลค่ารวมใช้ราคาขายปกติจาก DB (เดิมทุกพืช = 1); พืชที่ไม่รู้ราคายังเป็น 1
+const priceLine = /const PRICE=[^\n]*/.exec(html)[0];
+const price = vm.runInNewContext('(()=>{const sp=id=>id&&id.split(":")[0];' + priceLine + 'return price})()', {CROPS0: out});
+assert.strictEqual(price('tomato'), 24, 'มะเขือเทศ 24 โด');
+assert.strictEqual(price('tomato:P'), 24, 'Plump ใช้ราคาฐานของพืชเดียวกัน');
+assert.strictEqual(price('wheat'), 12);
+assert.strictEqual(price('mycrop'), 1, 'ไม่รู้ราคา = 1 เหมือนเดิม');
 console.log('ppdb tests OK');
