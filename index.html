@@ -298,7 +298,7 @@ const EN={"เว็บแฟนเมด ไม่เกี่ยวข้อ�
 'โหลดผังแล้ว':'Layout loaded','โค้ดไม่ถูกต้อง':'Invalid code',
 '🔄 รีเซ็ตคลังเมล็ด':'🔄 Reset seed inventory','⚠️ กดอีกครั้งเพื่อยืนยันรีเซ็ต':'⚠️ Press again to confirm reset','รีเซ็ตคลังเมล็ดแล้ว: พืชทุกชนิดชนิดละ {0} เม็ด ติ๊กไว้แค่ข้าว ข้าวสาลี พริก ลบพืชกลายพันธุ์และพืชที่เพิ่มเองออก':'Seed inventory reset: {0} of every crop, only rice, wheat and pepper ticked; mutated and custom crops removed',
 'เพิ่มลงคลังเมล็ดพันธุ์แล้ว ติ๊กใช้งานได้ที่ "คลังเมล็ดพันธุ์" ด้านบน':'Added to the seed inventory; tick it in "Seed Inventory" above to use it',
-'🪐 Petit Planet · ผังปลูก':'🪐 Petit Planet · Planting Layout','ใช้เมล็ด:':'Seeds used:'
+'🪐 Petit Planet · ผังปลูก':'🪐 Petit Planet · Planting Layout','ใช้เมล็ด:':'Seeds used:','P = มีโอกาส Plump':'P = Plump chance','S = มีโอกาส Strange':'S = Strange chance','s = Strange โอกาสต่ำ':'s = low Strange chance','★ = บล็อก Dreamcrown':'★ = Dreamcrown block','🟡 = ต้น Plump ในคลัง':'🟡 = mutated Plump','🟣 = ต้น Strange ในคลัง':'🟣 = mutated Strange'
 };
 const CN={wheat:'Wheat',rice:'Rice',pepper:'Chili Pepper',tomato:'Tomato',potato:'Potato',pineapple:'Pineapple',carrot:'Carrot',corn:'Corn',cabbage:'Cabbage',eggplant:'Eggplant',cucumber:'Cucumber',garlic:'Garlic',melon:'Melon',strawberry:'Strawberry',blueberry:'Blueberry',dragonfruit:'Dragon Fruit',passionfruit:'Passion Fruit'},
 cn=c=>LANG==='en'&&CN[c.id]||c.n,has=k=>Object.hasOwn(EN,k),
@@ -537,11 +537,13 @@ $('#madd').onclick=()=>{const sp=$('#msp').value,st=$('#mst').value,n=Math.max(1
 function resetInv(){const keep=new Set(CROPS0.map(c=>c.id));S.crops=JSON.parse(JSON.stringify(CROPS0));S.inv={};CROPS0.forEach(c=>S.inv[c.id]={on:ON0.includes(c.id),n:SEED0});S.cr.forEach(r=>r.forEach((x,i)=>{if(x&&!keep.has(x))r[i]=null}));renderPanels();draw()}
 let invArm=0,invT=null;$('#invreset').onclick=()=>{const b=$('#invreset');if(invArm){clearTimeout(invT);invArm=0;b.textContent=T('🔄 รีเซ็ตคลังเมล็ด');resetInv();return toast(T('รีเซ็ตคลังเมล็ดแล้ว: พืชทุกชนิดชนิดละ {0} เม็ด ติ๊กไว้แค่ข้าว ข้าวสาลี พริก ลบพืชกลายพันธุ์และพืชที่เพิ่มเองออก',SEED0))}b.textContent=T('⚠️ กดอีกครั้งเพื่อยืนยันรีเซ็ต');invArm=1;invT=setTimeout(()=>{invArm=0;b.textContent=T('🔄 รีเซ็ตคลังเมล็ด')},4000)};
 
-$('#png').onclick=()=>{const cs=80,p=28,{R,C}=S,A=an(),W=Math.max(C*cs+p*2,360),u={},EF='"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif',TF='Mali,"Noto Sans Thai",Tahoma,sans-serif',INK='#3f3127',CREAM='#f7f3ea',SOIL='#7a5138',GOLD='#f2c14e',HUD='#332e29';
- for(let r=0;r<R;r++)for(let c=0;c<C;c++){const id=S.cr[r][c];if(S.on[r][c]&&!isSc(r,c)&&id)u[id]=(u[id]||0)+1}
+$('#png').onclick=()=>{const cs=80,p=28,{R,C}=S,A=an(),W=Math.max(C*cs+p*2,420),u={},EF='"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif',TF='Mali,"Noto Sans Thai",Tahoma,sans-serif',m={},INK='#3f3127',CREAM='#f7f3ea',SOIL='#7a5138',GOLD='#f2c14e',HUD='#332e29';
+ for(let r=0;r<R;r++)for(let c=0;c<C;c++){const id=S.cr[r][c];if(S.on[r][c]&&!isSc(r,c)&&id){u[id]=(u[id]||0)+1;const f=A[r][c];if(f.p)m.P=1;if(f.s>=2)m.S=1;else if(f.s)m.s=1;if(f.d)m.d=1;if(id.endsWith(':P'))m.y=1;if(id.endsWith(':S'))m.v=1}}
  const m0=document.createElement('canvas').getContext('2d');m0.font='18px Mali,"Noto Sans Thai",Tahoma,Arial,"DejaVu Sans",'+EF;
- const lines=[];let cur='';Object.entries(u).filter(([k])=>cp(k)).map(([k,v])=>cp(k).e+(k.endsWith(':P')?'🟡':k.endsWith(':S')?'🟣':'')+'×'+v).forEach(s=>{const n=cur?cur+'   '+s:s;if(cur&&m0.measureText(n).width>W-p*2){lines.push(cur);cur=s}else cur=n});if(cur)lines.push(cur);if(!lines.length)lines.push('-');
- const oy=66,LH=30,H=oy+R*cs+p+34+lines.length*LH,ox=(W-C*cs)/2,cv=document.createElement('canvas');cv.width=W;cv.height=H;
+ const wrap=a=>{const o=[];let cur='';a.forEach(s=>{const n=cur?cur+'   '+s:s;if(cur&&m0.measureText(n).width>W-p*2){o.push(cur);cur=s}else cur=n});if(cur)o.push(cur);return o};
+ const lines=wrap(Object.entries(u).filter(([k])=>cp(k)).map(([k,v])=>cp(k).e+(k.endsWith(':P')?'🟡':k.endsWith(':S')?'🟣':'')+' '+cn(cp(k))+' ×'+v));if(!lines.length)lines.push('-');
+ const keys=wrap([['P','P = มีโอกาส Plump'],['S','S = มีโอกาส Strange'],['s','s = Strange โอกาสต่ำ'],['d','★ = บล็อก Dreamcrown'],['y','🟡 = ต้น Plump ในคลัง'],['v','🟣 = ต้น Strange ในคลัง']].filter(([k])=>m[k]).map(([,t])=>T(t)));
+ const oy=66,LH=30,H=oy+R*cs+p+34+(lines.length+keys.length)*LH,ox=(W-C*cs)/2,cv=document.createElement('canvas');cv.width=W;cv.height=H;
  const x=cv.getContext('2d');x.fillStyle=CREAM;x.fillRect(0,0,W,H);
  x.strokeStyle='#cfc0a4';x.lineWidth=2;x.setLineDash([7,6]);x.beginPath();x.roundRect(9,9,W-18,H-18,22);x.stroke();x.setLineDash([]);
  x.textBaseline='middle';x.textAlign='left';x.font='600 20px '+TF;const tt=T('🪐 Petit Planet · ผังปลูก'),tw=x.measureText(tt).width;
@@ -552,7 +554,7 @@ $('#png').onclick=()=>{const cs=80,p=28,{R,C}=S,A=an(),W=Math.max(C*cs+p*2,360),
   x.lineWidth=sc?4:2;x.strokeStyle=sc?GOLD:cr?'rgba(63,49,39,.28)':'#5d3c28';x.stroke();
   x.font='38px '+EF;x.fillStyle=INK;if(sc)x.fillText('🧑‍🌾',X+cs/2,Y+cs/2);else if(cr){x.fillText(cr.e,X+cs/2,Y+cs/2);if(id.includes(':')){x.font='16px '+EF;x.fillText(id.endsWith(':P')?'🟡':'🟣',X+17,Y+17)}const f=A[r][c],b=(f.p?'P':'')+(f.s>=2?'S':f.s?'s':'')+(f.d?'★':'');if(b){x.font='700 13px '+TF;x.fillStyle=INK;x.textAlign='right';x.fillText(b,X+cs-9,Y+cs-12);x.textAlign='center'}}}
  x.textAlign='left';x.fillStyle=INK;x.font='600 16px '+TF;x.fillText(T('ใช้เมล็ด:'),p,oy+R*cs+p-2);
- x.font='18px Mali,"Noto Sans Thai",Tahoma,Arial,"DejaVu Sans",'+EF;lines.forEach((s,i)=>x.fillText(s,p,oy+R*cs+p+22+i*LH));
+ x.font='18px Mali,"Noto Sans Thai",Tahoma,Arial,"DejaVu Sans",'+EF;[...lines,...keys].forEach((s,i)=>x.fillText(s,p,oy+R*cs+p+22+i*LH));
  $('#mi').src=cv.toDataURL('image/png');$('#md').hidden=false;
  try{const a=document.createElement('a');a.href=$('#mi').src;a.download='petit-planet-layout.png';a.click()}catch(e){}};
 /* ===== UI: ธีม / Bottom Sheet / พับกาง ===== */
