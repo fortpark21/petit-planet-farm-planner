@@ -58,6 +58,8 @@ const test = `
  setup(1,6,[],90,{tomato:10,'tomato:P':1,'tomato:S':1});S.cr[0][0]='tomato';S.goal='dream';gen();out.p14=planted();
  // 15) ของครบ: วาง Dreamcrown 2x2 ได้
  setup(4,4,[],90,{tomato:10,'tomato:P':1,'tomato:S':1});S.goal='dream';gen();out.dg15=$('#dg').innerHTML;out.P15=S.cr.flat().filter(x=>x==='tomato:P').length;
+ // 20) ช่องที่เข้าทั้ง Plump และ Strange นับโบนัสเดียว = ราคาขาย 50
+ setup(1,1,[],90,{tomato:1});S.cr[0][0]='tomato';out.v20=Math.round(val([[{p:1,s:2,d:0}]])*100)/100;
  // 6) แชร์โค้ดเก็บ/โหลด Area Load + ค่าแปลกถูกตัด
  S.lim=60;const j=ser();des(j);out.lim6=S.lim;const o=JSON.parse(j);o.lim=99999;des(JSON.stringify(o));out.lim7=S.lim;delete o.lim;des(JSON.stringify(o));out.lim8=S.lim;
  // 16) ค่าเริ่มต้นเมล็ด 40 + ปุ่มรีเซ็ตคลังเมล็ด (กด 2 ครั้ง)
@@ -115,4 +117,5 @@ assert(o.all16, 'ทุกชนิด 40 เม็ด'); assert.strictEqual(o.o
 assert.strictEqual(o.p17.length, 5, '5x7 ใช้ข้าวได้แค่ 5 เม็ดที่มี'); assert(o.p17.every(x => x === 'rice'), 'ไม่มีพืชที่ไม่ได้ติ๊กหรือหมดแล้ว');
 assert.strictEqual(o.R18, 6); assert.strictEqual(o.sc18, 2); assert.strictEqual(o.p18.length, 20, '6x7 ปลูกตามเมล็ดที่มี 20 เม็ด'); assert(o.p18.every(x => x === 'rice' || x === 'wheat'));
 assert.strictEqual(o.R19, 3, 'ไม่ติ๊กอะไร: ทางลัดไม่แตะแปลง'); assert.strictEqual(o.n19, 0); assert.strictEqual(JSON.stringify(o.cr16), '[null,null,"corn"]'); assert(!o.cust16, 'ลบพืชที่เพิ่มเอง');
+assert.strictEqual(o.v20, 50, 'Plump+Strange ช่องเดียวไม่บวกซ้อน');
 console.log('area load tests OK', JSON.stringify({ p1: o.p1, p2: o.p2, p3: o.p3, p4: o.p4, p5: o.p5, p7: o.p7, p9: o.p9, p10: o.p10 }));
