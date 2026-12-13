@@ -1,0 +1,61 @@
+// node test/areaload.test.js : Area Load + หุ่นไล่กาหักช่องปลูก (รันสคริปต์หน้าเว็บจริงใน DOM จำลอง)
+const assert = require('assert'), fs = require('fs'), vm = require('vm'), path = require('path');
+const root = path.join(__dirname, '..');
+const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
+const main = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(m => m[1]).find(s => s.includes('function gen('));
+
+// DOM จำลองแบบพอใช้: element เก็บ innerHTML/textContent/children/dataset; อย่างอื่นเป็น no-op
+const noop = new Proxy(function () {}, { get: (t, k) => k === Symbol.toPrimitive ? () => '' : noop, apply: () => noop });
+function el(tag) {
+  const e = { tagName: tag, children: [], dataset: {}, style: { setProperty() {} }, innerHTML: '', textContent: '', className: '', value: '', checked: false, clientWidth: 600,
+    classList: { add() {}, remove() {}, toggle() {}, contains: () => false },
+    appendChild(c) { this.children.push(c); return c }, addEventListener() {}, setAttribute() {}, getAttribute: () => null, closest: () => null,
+    querySelectorAll: () => [], querySelector: () => el('x'), focus() {}, scrollIntoView() {}, setPointerCapture() {} };
+  return new Proxy(e, { get: (t, k) => k in t ? t[k] : noop, set: (t, k, v) => { if (k === 'innerHTML' && t.id === 'grid' && v === '') t.children = []; t[k] = v; return true } });
+}
+const els = {};
+const get = s => els[s] || (els[s] = Object.assign(el('div'), { id: s.replace(/^#/, '') }));
+const document = { documentElement: el('html'), body: el('body'), getElementById: id => get('#' + id), querySelector: get, querySelectorAll: () => [],
+  createElement: el, createTextNode: t => ({ t }), createTreeWalker: () => ({ nextNode: () => null }), addEventListener() {}, elementFromPoint: () => null };
+const store = {};
+const ctx = { document, window: {}, localStorage: { getItem: k => store[k] ?? null, setItem: (k, v) => store[k] = v }, matchMedia: () => ({ matches: false, addEventListener() {} }),
+  addEventListener() {}, performance: { now: () => 0 }, setTimeout: () => 0, clearTimeout() {}, setInterval: () => 0, clearInterval() {}, requestAnimationFrame: () => 0,
+  navigator: { language: 'th-TH', clipboard: {} }, location: { hash: '', search: '' }, history: {}, console, Math, JSON, Object, Array, Set, Map, WeakMap, Number, String, NodeFilter: {}, innerWidth: 1200 };
+ctx.window = ctx; ctx.self = ctx;
+for (const f of ['ppdb.js', 'ppdb-merge.js']) vm.runInNewContext(fs.readFileSync(path.join(root, f), 'utf8'), ctx);
+
+const test = `
+;(()=>{const out={};
+ const setup=(R,C,sc,lim,inv)=>{S.R=R;S.C=C;S.on=grid(R,C,true);S.cr=grid(R,C,null);S.sc=sc;S.lim=lim;
+  Object.values(S.inv).forEach(v=>v.on=false);Object.entries(inv).forEach(([k,n])=>S.inv[k]={on:true,n});S.goal='balanced';renderPanels();draw()};
+ // 1) 4x10 + หุ่นไล่กา 2 ตัว = ปลูกได้ 38 ช่อง
+ setup(4,10,[[1,2],[2,7]],90,{tomato:30,corn:30});
+ out.zsum=$('#zsum').textContent;
+ gen();out.p1=planted();
+ // 2) Area Load 35 กับแปลง 38 ช่อง: จัดผังปลูกไม่เกิน 35 และเตือน
+ setup(4,10,[[1,2],[2,7]],35,{tomato:30,corn:30});
+ out.warn2=$('#warn').innerHTML;gen();out.p2=planted();out.tiles2=$('#tiles').innerHTML;
+ // 3) ปลูกเองเกิน Area Load -> เตือนแดง
+ for(let r=0;r<4;r++)for(let c=0;c<10;c++)if(pl(r,c))S.cr[r][c]='tomato';draw();out.p3=planted();out.warn3=$('#warn').innerHTML;out.tiles3=$('#tiles').innerHTML;
+ // 4) เมล็ดไม่พอ (ไม่ใช่ Area Load): ยังปลูกได้เท่าที่มี
+ setup(4,10,[[1,2],[2,7]],90,{tomato:5,corn:5});gen();out.p4=planted();
+ // 5) Dreamcrown เคารพ Area Load
+ setup(4,4,[],4,{tomato:10,'tomato:P':2,'tomato:S':2});S.goal='dream';gen();out.p5=planted();
+ // 6) แชร์โค้ดเก็บ/โหลด Area Load + ค่าแปลกถูกตัด
+ S.lim=60;const j=ser();des(j);out.lim6=S.lim;const o=JSON.parse(j);o.lim=99999;des(JSON.stringify(o));out.lim7=S.lim;delete o.lim;des(JSON.stringify(o));out.lim8=S.lim;
+ globalThis.__out=out})();`;
+vm.runInNewContext(main + test, ctx);
+const o = ctx.__out;
+assert.match(o.zsum, /รวม 40 ช่อง − หุ่นไล่กา 2 ตัว = ปลูกได้ 38 ช่อง/);
+assert.strictEqual(o.p1, 38, '4x10 หุ่นไล่กา 2 ตัว ปลูกได้ 38');
+assert.strictEqual(o.p2, 35, 'จัดผังไม่เกิน Area Load 35');
+assert.match(o.warn2, /มีช่องปลูก 38 ช่อง แต่ Area Load สูงสุด 35/);
+assert.match(o.warn2, /เมล็ดที่ติ๊กไว้ 60 เม็ด ถ้าปลูกหมดจะเกิน Area Load 35 อยู่ 25 เม็ด/);
+assert.match(o.tiles2, /35\/35/);
+assert.strictEqual(o.p3, 38);
+assert.match(o.warn3, /ปลูกแล้ว 38 ต้น เกิน Area Load 35 อยู่ 3 ต้น/);
+assert.match(o.tiles3, /38\/35/);
+assert.strictEqual(o.p4, 10, 'เมล็ด 10 เม็ด ปลูก 10');
+assert(o.p5 <= 4, 'Dreamcrown ไม่เกิน Area Load 4: ' + o.p5);
+assert.strictEqual(o.lim6, 60); assert.strictEqual(o.lim7, 35); assert.strictEqual(o.lim8, 35);
+console.log('area load tests OK', JSON.stringify({ p1: o.p1, p2: o.p2, p3: o.p3, p4: o.p4, p5: o.p5 }));
