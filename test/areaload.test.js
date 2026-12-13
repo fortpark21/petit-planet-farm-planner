@@ -60,6 +60,14 @@ const test = `
  setup(4,4,[],90,{tomato:10,'tomato:P':1,'tomato:S':1});S.goal='dream';gen();out.dg15=$('#dg').innerHTML;out.P15=S.cr.flat().filter(x=>x==='tomato:P').length;
  // 6) แชร์โค้ดเก็บ/โหลด Area Load + ค่าแปลกถูกตัด
  S.lim=60;const j=ser();des(j);out.lim6=S.lim;const o=JSON.parse(j);o.lim=99999;des(JSON.stringify(o));out.lim7=S.lim;delete o.lim;des(JSON.stringify(o));out.lim8=S.lim;
+ // 16) ค่าเริ่มต้นเมล็ด 40 + ปุ่มรีเซ็ตคลังเมล็ด (กด 2 ครั้ง)
+ const f=fresh();out.n16=[...new Set(Object.values(f.inv).map(v=>v.n))];
+ S=fresh();S.inv['tomato:P']={on:true,n:3};S.crops.push({id:'u_x',n:'X',e:'🌱',d:1,c:'#fff'});S.inv.u_x={on:true,n:5};S.inv.corn={on:false,n:2};
+ S.cr[0][0]='tomato:P';S.cr[0][1]='u_x';S.cr[0][2]='corn';renderPanels();draw();
+ $('#invreset').onclick();out.arm16=$('#invreset').textContent;out.still16=!!S.inv['tomato:P'];
+ $('#invreset').onclick();out.btn16=$('#invreset').textContent;
+ out.keys16=Object.keys(S.inv).sort().join(',');out.base16=CROPS0.map(c=>c.id).sort().join(',');
+ out.all16=Object.values(S.inv).every(v=>v.on&&v.n===40);out.cr16=S.cr[0].slice(0,3);out.cust16=S.crops.some(c=>c.id==='u_x');
  globalThis.__out=out})();`;
 vm.runInNewContext(main + test, ctx);
 const o = ctx.__out;
@@ -92,4 +100,8 @@ assert.match(o.dg13, /ข้าวโพด ขาด Plump 1 \+ เมล็ด
 assert.strictEqual(o.p14, 1, 'ไม่มีที่ 2x2: ผังเดิมคงอยู่');
 assert.strictEqual(o.P15, 1); assert(!/ปลูก Dreamcrown ไม่ได้/.test(o.dg15));
 assert.strictEqual(o.lim6, 60); assert.strictEqual(o.lim7, 35); assert.strictEqual(o.lim8, 35);
+assert.strictEqual(JSON.stringify(o.n16), '[40]', 'ค่าเริ่มต้นเมล็ด 40');
+assert.match(o.arm16, /กดอีกครั้งเพื่อยืนยัน/); assert(o.still16, 'กดครั้งแรกยังไม่รีเซ็ต');
+assert.match(o.btn16, /รีเซ็ตคลังเมล็ด/); assert.strictEqual(o.keys16, o.base16, 'เหลือแต่พืชปกติทุกชนิด');
+assert(o.all16, 'ทุกชนิดติ๊ก + 40 เม็ด'); assert.strictEqual(JSON.stringify(o.cr16), '[null,null,"corn"]'); assert(!o.cust16, 'ลบพืชที่เพิ่มเอง');
 console.log('area load tests OK', JSON.stringify({ p1: o.p1, p2: o.p2, p3: o.p3, p4: o.p4, p5: o.p5, p7: o.p7, p9: o.p9, p10: o.p10 }));

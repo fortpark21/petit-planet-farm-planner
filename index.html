@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- VERSION: 1.5 -->
+<!-- VERSION: 1.7 -->
 <html lang="th"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Petit Planet · Farming Layout Planner</title>
@@ -161,6 +161,7 @@ details.fold[open]>summary::after{transform:rotate(180deg)}
  <section class="card"><h2>🎯 เป้าหมายผลผลิต</h2><div id="goals"></div></section>
  <section class="card"><h2>⏱️ ตัวกรองเวลาโต</h2><div class="row" id="filt"></div></section>
  <section class="card"><h2>🎒 คลังเมล็ดพันธุ์</h2><div id="inv" tabindex="-1"></div>
+  <div class="row"><button class="b" type="button" id="invreset">🔄 รีเซ็ตคลังเมล็ด</button></div>
   <details><summary class="mut">➕ เพิ่มพืชเอง</summary>
    <div class="row"><input id="an" placeholder="ชื่อ" size="8"><input id="ae" placeholder="🍓" size="2"><select id="ad"><option value="1">1 วัน</option><option value="2">2 วัน</option></select><input id="ac" type="color" value="#f4b6c8"><button class="b" id="aadd">เพิ่ม</button></div></details>
   <p class="mut">ข้อมูลพืช/ระยะโตเป็นค่าตั้งต้นโดยประมาณ ติ๊กและแก้จำนวนได้ตามเกมจริง</p></section>
@@ -195,7 +196,7 @@ details.fold[open]>summary::after{transform:rotate(180deg)}
 <div id="toast" role="status" aria-live="polite"></div>
 <script src="ppdb.js"></script><script src="ppdb-merge.js"></script>
 <script>
-const VERSION="1.6";
+const VERSION="1.7";
 document.getElementById('app-version').textContent='v'+VERSION;
 /* ===== i18n: Thai is the source text; EN maps Thai → English. T('ไทย {0}',x) fills {n}. ===== */
 let LANG='th';try{LANG=localStorage.getItem('pp-lang')||(/^th/i.test(navigator.language)?'th':'en')}catch(e){}
@@ -295,6 +296,7 @@ const EN={"เว็บแฟนเมด ไม่เกี่ยวข้อ�
 'โหลดแปลง 6x7 + หุ่นไล่กา 2 ตัวแล้ว':'Loaded 6x7 plot + 2 scarecrows.','(คลุมไม่ถึง {0} ช่อง)':'(not covered: {0} tiles)',' · กด ✨ จัดผังอัตโนมัติ ต่อได้':' · now press ✨ Auto-arrange',
 'ใส่ชื่อพืชก่อน':'Enter a crop name first','คัดลอกโค้ดแล้ว':'Code copied','สร้างโค้ดแล้ว คัดลอกจากช่องข้อความ':'Code created; copy it from the text box','สร้างโค้ดแล้ว':'Code created',
 'โหลดผังแล้ว':'Layout loaded','โค้ดไม่ถูกต้อง':'Invalid code',
+'🔄 รีเซ็ตคลังเมล็ด':'🔄 Reset seed inventory','⚠️ กดอีกครั้งเพื่อยืนยันรีเซ็ต':'⚠️ Press again to confirm reset','รีเซ็ตคลังเมล็ดแล้ว: พืชทุกชนิดชนิดละ {0} เม็ด ลบพืชกลายพันธุ์และพืชที่เพิ่มเองออก':'Seed inventory reset: {0} of every crop; mutated and custom crops removed',
 'เพิ่มลงคลังเมล็ดพันธุ์แล้ว ติ๊กใช้งานได้ที่ "คลังเมล็ดพันธุ์" ด้านบน':'Added to the seed inventory; tick it in "Seed Inventory" above to use it',
 '🪐 Petit Planet · ผังปลูก':'🪐 Petit Planet · Planting Layout','ใช้เมล็ด:':'Seeds used:'
 };
@@ -316,8 +318,8 @@ const CROPS0=[
 if(window.ppdbMerge&&window.PPDB)ppdbMerge(CROPS0,PPDB.crops);// ระยะโต/ราคา/เลเวลจาก PetitPlanetDB (ppdb.js)
 const dbInfo=c=>{const b=CROPS0.find(x=>x.id===sp(c.id));return b&&b.p?`<span class="chip" title="PetitPlanetDB">Lv${b.lv} · ${T('{0} โด',b.p)}</span>`:''};
 const GOALS={balanced:['เน้นจำนวน / เกลี่ยเท่ากัน','ทุกชนิดสัดส่วนเท่าๆ กัน'],plump:['เน้นพืชสมบูรณ์ (Plump)','บล็อกชนิดเดียวกัน 2x2 / 3x3 ให้ทุกช่องมีโอกาสติด P มากที่สุด'],strange:['เน้นพืชประหลาด (Strange)','สลับแบบหมากรุก'],hybrid:['ผสมสมดุล Plump + Strange','กลุ่ม 2x2 + แนวปะทะต่างสี'],dream:['พืชระดับสูงสุด (Dreamcrown)','บล็อก 2x2: Plump + Strange + เมล็ดปกติ 2 เม็ดชนิดเดียวกัน (ใช้คลังกลายพันธุ์)']};
-const LIMX=90,AL_CAP=10000,AL_SC=250,AL_CROP=200,K='pp-planner-v1',N4=[[-1,0],[1,0],[0,-1],[0,1]];
-function fresh(){const inv={};CROPS0.forEach(c=>inv[c.id]={on:['tomato','corn','cabbage'].includes(c.id),n:10});
+const LIMX=90,AL_CAP=10000,AL_SC=250,AL_CROP=200,SEED0=40,K='pp-planner-v1',N4=[[-1,0],[1,0],[0,-1],[0,1]];
+function fresh(){const inv={};CROPS0.forEach(c=>inv[c.id]={on:['tomato','corn','cabbage'].includes(c.id),n:SEED0});
  return{R:5,C:7,lim:35,alo:0,alc:AL_CROP,on:grid(5,7,true),cr:grid(5,7,null),sc:[],crops:JSON.parse(JSON.stringify(CROPS0)),inv,goal:'hybrid',filt:0,tool:null,seed:null,ov:true}}
 let S=fresh(),hov=null,drag=null,last='';
 try{const j=localStorage.getItem(K);if(j)des(j)}catch(e){}
@@ -330,7 +332,7 @@ S={...fresh(),R,C,lim:I(o.lim)&&o.lim>=1&&o.lim<=LIMX?o.lim:35,alo:I(o.alo)&&o.a
 crops:(o.crops||[]).filter(c=>!c.m&&/^\w+$/.test(c.id)).map(c=>({id:c.id,n:cl(c.n),e:cl(c.e),d:c.d===1?1:2,c:/^#[0-9a-f]{6}$/i.test(c.c)?c.c:'#cccccc'})),
 inv,goal:o.goal in GOALS?o.goal:'hybrid',filt:[0,1,2].includes(o.filt)?o.filt:0};
 (o.mut||[]).forEach(m=>{if(/^\w+$/.test(m.sp)&&/^[PS]$/.test(m.st))S.inv[m.sp+':'+m.st]={on:true,n:Math.max(0,Math.floor(+m.n)||0)}});
-CROPS0.forEach(c=>{if(!S.crops.some(x=>x.id===c.id)){S.crops.push({...c});if(!S.inv[c.id])S.inv[c.id]={on:false,n:10}}})}
+CROPS0.forEach(c=>{if(!S.crops.some(x=>x.id===c.id)){S.crops.push({...c});if(!S.inv[c.id])S.inv[c.id]={on:false,n:SEED0}}})}
 const save=()=>{try{localStorage.setItem(K,ser())}catch(e){}};
 function toast(t){const e=$('#toast');e.textContent='';String(t).split(/(\d[\d,.]*)/).forEach((s,i)=>{if(!s)return;if(i%2){const b=document.createElement('b');b.textContent=s;e.appendChild(b)}else e.appendChild(document.createTextNode(s))});e.classList.add('s');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('s'),2600)}
 const cp=id=>{if(id&&id.includes(':')){const[s,t]=id.split(':'),b=S.crops.find(c=>c.id===s);return b&&{...b,id,n:cn(b)+(t==='P'?' (Plump)':' (Strange)')}}return S.crops.find(c=>c.id===id)},sp=id=>id&&id.split(':')[0],mutItems=()=>Object.keys(S.inv).filter(k=>k.includes(':')).map(k=>cp(k)).filter(Boolean),isSc=(r,c)=>{if(isSc.a!==S.sc||isSc.n!==S.sc.length){isSc.a=S.sc;isSc.n=S.sc.length;isSc.s=new Set(S.sc.map(p=>p[0]*1000+p[1]))}return isSc.s.has(r*1000+c)};
@@ -395,7 +397,7 @@ function fert(){const g=S.goal,t=g==='balanced'?['YieldBoost','เพิ่ม�
 function renderPanels(){
  $('#goals').innerHTML=Object.entries(GOALS).map(([k,v])=>`<label class="g"><input type="radio" name="gl" value="${k}" ${S.goal===k?'checked':''}><span>${T(v[0])}<small>${T(v[1])}</small></span></label>`).join('');
  $('#filt').innerHTML=[[0,'ทั้งหมด'],[1,'โต 1 วัน'],[2,'โต 2 วัน']].map(([v,t])=>`<button class="b ${S.filt===v?'on':''}" data-f="${v}">${T(t)}</button>`).join('');
- $('#inv').innerHTML=[...S.crops,...mutItems()].map(c=>{const i=S.inv[c.id]||(S.inv[c.id]={on:false,n:10});return`<div class="inv ${i.on?'on':'u'} ${ok(c)?'':'off'}"><input type="checkbox" data-i="${c.id}" ${i.on?'checked':''} ${ok(c)?'':'disabled'}><span>${c.e}${c.id.includes(':')?(c.id.endsWith(':P')?'🟡':'🟣'):''} ${cn(c)} <span class="chip">${T('{0} วัน',c.d)}</span>${dbInfo(c)}${c.id.includes(':')?`<button class="b" data-md="${c.id}">✕</button>`:''}</span><span class="inv-step"><button class="b" type="button" data-dn="${c.id}" data-d="-1" aria-label="${T('ลด {0}',cn(c))}">−</button><input type="number" min="0" inputmode="numeric" class="inv-val" data-n="${c.id}" value="${i.n}" aria-label="${T('จำนวน {0}',cn(c))}"><button class="b" type="button" data-dn="${c.id}" data-d="1" aria-label="${T('เพิ่ม {0}',cn(c))}">+</button></span></div>`}).join('');
+ $('#inv').innerHTML=[...S.crops,...mutItems()].map(c=>{const i=S.inv[c.id]||(S.inv[c.id]={on:false,n:SEED0});return`<div class="inv ${i.on?'on':'u'} ${ok(c)?'':'off'}"><input type="checkbox" data-i="${c.id}" ${i.on?'checked':''} ${ok(c)?'':'disabled'}><span>${c.e}${c.id.includes(':')?(c.id.endsWith(':P')?'🟡':'🟣'):''} ${cn(c)} <span class="chip">${T('{0} วัน',c.d)}</span>${dbInfo(c)}${c.id.includes(':')?`<button class="b" data-md="${c.id}">✕</button>`:''}</span><span class="inv-step"><button class="b" type="button" data-dn="${c.id}" data-d="-1" aria-label="${T('ลด {0}',cn(c))}">−</button><input type="number" min="0" inputmode="numeric" class="inv-val" data-n="${c.id}" value="${i.n}" aria-label="${T('จำนวน {0}',cn(c))}"><button class="b" type="button" data-dn="${c.id}" data-d="1" aria-label="${T('เพิ่ม {0}',cn(c))}">+</button></span></div>`}).join('');
  const SCUI=T('หุ่นไล่กา')+' <button class="b" data-sc="-" aria-label="'+T('ลดหุ่นไล่กา')+'">−</button> <b id="scn"></b> '+T('ตัว')+' <button class="b" data-sc="+" aria-label="'+T('เพิ่มหุ่นไล่กา')+'">+</button> <span class="mut" id="screc"></span> <button class="b pri" data-sc="best">'+T('🎯 วางจุดที่ดีที่สุดให้')+'</button> ';const cur=S.tool||'view',TB=a=>a.map(([k,t])=>`<button class="b ${cur===k?'on':''}" data-t="${k}" aria-pressed="${cur===k}">${T(t)}</button>`).join('');$('#tools2').innerHTML=SCUI+TB([['scare','🧑‍🌾 วางหุ่นไล่กา']]);$('#hotbar').innerHTML=TB([['view','👆 ดูข้อมูล'],['seed','🌱 ปลูก'],['erase','🧽 ลบ'],['scare','🧑‍🌾 หุ่นไล่กา']]);$('#grid').classList.toggle('view',!S.tool);
  $('#sizer').innerHTML=`${T('แถว')} <button class="b" data-z="R-" aria-label="${T('ลดแถว')}">−</button> <b>${S.R}</b> <button class="b" data-z="R+" aria-label="${T('เพิ่มแถว')}">+</button> ${T('คอลัมน์')} <button class="b" data-z="C-" aria-label="${T('ลดคอลัมน์')}">−</button> <b>${S.C}</b> <button class="b" data-z="C+" aria-label="${T('เพิ่มคอลัมน์')}">+</button><span class="mut" id="zsum" style="flex-basis:100%"></span><span style="flex-basis:100%">${T('แปลงปลูกสูงสุด')} <button class="b" data-z="L-" aria-label="${T('ลดแปลงสูงสุด')}">−</button> <b>${S.lim}</b> <button class="b" data-z="L+" aria-label="${T('เพิ่มแปลงสูงสุด')}">+</button> <span class="mut">${T('เริ่มเกม 35 ช่อง · +5 ทุกรางวัล Farm Plots · สูงสุด 90')}</span></span><span style="flex-basis:100%"><b>📦 Area Load</b> <span class="mut">${T('พืช {0}/ช่อง · หุ่นไล่กา {1}/ตัว · เพดาน {2} ต่อพื้นที่',AL_CROP,AL_SC,AL_CAP.toLocaleString())}</span></span><label style="flex-basis:100%">${T('Area Load ที่ของอื่นในพื้นที่นี้ใช้ไปแล้ว')} <input type="number" min="0" max="${AL_CAP}" step="25" inputmode="numeric" data-al="alo" value="${S.alo}" style="width:7ch"></label><label style="flex-basis:100%">${T('Area Load ต่อพืช 1 ช่อง')} <input type="number" min="0" max="${AL_CAP}" inputmode="numeric" data-al="alc" value="${S.alc}" style="width:7ch"> <span class="mut">${T('(ค่าเริ่มต้น {0} แก้ได้ถ้าพืชบางชนิดไม่เท่ากัน)',AL_CROP)}</span></label>`;
  const L=sel();if(!L.find(c=>c.id===S.seed))S.seed=L[0]&&L[0].id;
@@ -510,7 +512,7 @@ $('#goals').onchange=e=>{S.goal=e.target.value;draw()};
 $('#sizer').oninput=e=>{const k=e.target.dataset.al;if(k){S[k]=Math.max(0,Math.min(AL_CAP,Math.floor(+e.target.value)||0));draw()}};
 $('#inv').onchange=e=>{const i=e.target.dataset.i;if(i){S.inv[i].on=e.target.checked;renderPanels();draw()}};
 $('#inv').oninput=e=>{const i=e.target.dataset.n;if(i){S.inv[i].n=Math.max(0,Math.floor(+e.target.value)||0);draw()}};
-function stepInv(id,d){const o=S.inv[id]||(S.inv[id]={on:false,n:10});o.n=Math.max(0,(+o.n||0)+d);const inp=[...document.querySelectorAll('#inv input[data-n]')].find(el=>el.dataset.n===id);if(inp)inp.value=o.n;draw()}
+function stepInv(id,d){const o=S.inv[id]||(S.inv[id]={on:false,n:SEED0});o.n=Math.max(0,(+o.n||0)+d);const inp=[...document.querySelectorAll('#inv input[data-n]')].find(el=>el.dataset.n===id);if(inp)inp.value=o.n;draw()}
 let invHold=null,invInt=null,invHeld=false,invXY=null;
 const stopInvHold=()=>{clearTimeout(invHold);clearInterval(invInt);invHold=invInt=invXY=null};
 $('#inv').onpointerdown=e=>{const b=e.target.closest('button[data-dn]');if(!b||(e.button&&e.button!==0))return;stopInvHold();invHeld=false;invXY=[e.clientX,e.clientY];const id=b.dataset.dn,d=+b.dataset.d;invHold=setTimeout(()=>{invHeld=true;stepInv(id,d);invInt=setInterval(()=>stepInv(id,d),75)},400)};
@@ -525,11 +527,13 @@ function preset67(){S.R=6;S.C=7;S.on=Array.from({length:6},()=>Array(7).fill(tru
 $('#preset67').onclick=preset67;
 $('#clr').onclick=()=>{S.cr.forEach(r=>r.fill(null));draw()};
 $('#aadd').onclick=()=>{const cl=v=>v.replace(/[<>&"'`]/g,'').trim().slice(0,40),n=cl($('#an').value);if(!n)return toast(T('ใส่ชื่อพืชก่อน'));const id='x'+Date.now();
- S.crops.push({id,n,e:cl($('#ae').value)||'🌱',d:+$('#ad').value,c:$('#ac').value});S.inv[id]={on:true,n:10};$('#an').value='';renderPanels();draw()};
+ S.crops.push({id,n,e:cl($('#ae').value)||'🌱',d:+$('#ad').value,c:$('#ac').value});S.inv[id]={on:true,n:SEED0};$('#an').value='';renderPanels();draw()};
 $('#share').onclick=()=>{const c=btoa(unescape(encodeURIComponent(ser())));$('#code').value=c;try{navigator.clipboard.writeText(c).then(()=>toast(T('คัดลอกโค้ดแล้ว')),()=>toast(T('สร้างโค้ดแล้ว คัดลอกจากช่องข้อความ')))}catch(e){toast(T('สร้างโค้ดแล้ว'))}};
 $('#load').onclick=()=>{try{des(decodeURIComponent(escape(atob($('#code').value.trim()))));renderPanels();build();draw();toast(T('โหลดผังแล้ว'))}catch(e){toast(T('โค้ดไม่ถูกต้อง'))}};
 $('#mc').onclick=()=>$('#md').hidden=true;
 $('#madd').onclick=()=>{const sp=$('#msp').value,st=$('#mst').value,n=Math.max(1,+$('#mn').value||1),k=sp+':'+st,x=S.inv[k];S.inv[k]={on:true,n:(x?x.n:0)+n};renderPanels();draw();toast(T('เพิ่มลงคลังเมล็ดพันธุ์แล้ว ติ๊กใช้งานได้ที่ "คลังเมล็ดพันธุ์" ด้านบน'))};
+function resetInv(){const keep=new Set(CROPS0.map(c=>c.id));S.crops=JSON.parse(JSON.stringify(CROPS0));S.inv={};CROPS0.forEach(c=>S.inv[c.id]={on:true,n:SEED0});S.cr.forEach(r=>r.forEach((x,i)=>{if(x&&!keep.has(x))r[i]=null}));renderPanels();draw()}
+let invArm=0,invT=null;$('#invreset').onclick=()=>{const b=$('#invreset');if(invArm){clearTimeout(invT);invArm=0;b.textContent=T('🔄 รีเซ็ตคลังเมล็ด');resetInv();return toast(T('รีเซ็ตคลังเมล็ดแล้ว: พืชทุกชนิดชนิดละ {0} เม็ด ลบพืชกลายพันธุ์และพืชที่เพิ่มเองออก',SEED0))}b.textContent=T('⚠️ กดอีกครั้งเพื่อยืนยันรีเซ็ต');invArm=1;invT=setTimeout(()=>{invArm=0;b.textContent=T('🔄 รีเซ็ตคลังเมล็ด')},4000)};
 
 $('#png').onclick=()=>{const cs=80,p=28,{R,C}=S,A=an(),W=Math.max(C*cs+p*2,360),u={},EF='"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif',TF='Mali,"Noto Sans Thai",Tahoma,sans-serif',INK='#3f3127',CREAM='#f7f3ea',SOIL='#7a5138',GOLD='#f2c14e',HUD='#332e29';
  for(let r=0;r<R;r++)for(let c=0;c<C;c++){const id=S.cr[r][c];if(S.on[r][c]&&!isSc(r,c)&&id)u[id]=(u[id]||0)+1}
