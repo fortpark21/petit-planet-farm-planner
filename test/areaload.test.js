@@ -22,7 +22,7 @@ const ctx = { document, window: {}, localStorage: { getItem: k => store[k] ?? nu
   addEventListener() {}, performance: { now: () => 0 }, setTimeout: () => 0, clearTimeout() {}, setInterval: () => 0, clearInterval() {}, requestAnimationFrame: () => 0,
   navigator: { language: 'th-TH', clipboard: {} }, location: { hash: '', search: '' }, history: {}, console, Math, JSON, Object, Array, Set, Map, WeakMap, Number, String, NodeFilter: {}, innerWidth: 1200 };
 ctx.window = ctx; ctx.self = ctx;
-for (const f of ['ppdb.js', 'ppdb-merge.js']) vm.runInNewContext(fs.readFileSync(path.join(root, f), 'utf8'), ctx);
+for (const f of ['icons.js', 'ppdb.js', 'ppdb-merge.js']) vm.runInNewContext(fs.readFileSync(path.join(root, f), 'utf8'), ctx);
 
 const test = `
 ;(()=>{const out={};
@@ -63,6 +63,8 @@ const test = `
  // 21) PNG: มีชื่อพืชและคำอธิบายเฉพาะสัญลักษณ์ที่อยู่ในผัง
  {const texts=[];setup(2,2,[],90,{tomato:4});S.cr=grid(2,2,'tomato');const mk=document.createElement;document.createElement=()=>({getContext:()=>new Proxy({},{get:(o,k)=>k==='fillText'?t=>texts.push(t):k==='measureText'?t=>({width:t.length*9}):()=>{},set:()=>true}),toDataURL:()=>''});
  $('#png').onclick();document.createElement=mk;out.png21=texts.join('|')}
+ // 22) พืชตั้งต้นทุกชนิดมีภาพในเกม และคลังเมล็ดแสดงภาพ
+ setup(2,2,[],90,{tomato:4});out.noart=CROPS0.filter(c=>!art(c)).map(c=>c.id).join();out.inv22=$('#inv').innerHTML;
  // 6) แชร์โค้ดเก็บ/โหลด Area Load + ค่าแปลกถูกตัด
  S.lim=60;const j=ser();des(j);out.lim6=S.lim;const o=JSON.parse(j);o.lim=99999;des(JSON.stringify(o));out.lim7=S.lim;delete o.lim;des(JSON.stringify(o));out.lim8=S.lim;
  // 16) ค่าเริ่มต้นเมล็ด 40 + ปุ่มรีเซ็ตคลังเมล็ด (กด 2 ครั้ง)
@@ -122,4 +124,5 @@ assert.strictEqual(o.R18, 6); assert.strictEqual(o.sc18, 2); assert.strictEqual(
 assert.strictEqual(o.R19, 3, 'ไม่ติ๊กอะไร: ทางลัดไม่แตะแปลง'); assert.strictEqual(o.n19, 0); assert.strictEqual(JSON.stringify(o.cr16), '[null,null,"corn"]'); assert(!o.cust16, 'ลบพืชที่เพิ่มเอง');
 assert.strictEqual(o.v20, 50, 'Plump+Strange ช่องเดียวไม่บวกซ้อน');
 assert.match(o.png21, /🍅 มะเขือเทศ ×4/);assert.match(o.png21, /P = มีโอกาส Plump/);assert(!/Dreamcrown|โอกาส Strange/.test(o.png21), 'ไม่อธิบายสัญลักษณ์ที่ไม่มีในผัง');
+assert.strictEqual(o.noart, '', 'พืชที่ยังไม่มีภาพ');assert.match(o.inv22, /<img class="ci" src="data:image\/png/);
 console.log('area load tests OK', JSON.stringify({ p1: o.p1, p2: o.p2, p3: o.p3, p4: o.p4, p5: o.p5, p7: o.p7, p9: o.p9, p10: o.p10 }));
