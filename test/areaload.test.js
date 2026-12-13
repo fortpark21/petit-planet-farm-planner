@@ -50,6 +50,14 @@ const test = `
  setup(6,7,[[1,3],[4,3]],90,{tomato:30,corn:30});gen();out.p9=planted();out.al9=aload(out.p9);
  // 10) 8x8 ไม่มีหุ่นไล่กา: Area Load จำกัดที่ 50 ต้น
  setup(8,8,[],90,{tomato:40,corn:40});gen();out.p10=planted();out.w10=$('#warn').innerHTML;
+ // 11) Dreamcrown ของไม่ครบ: ไม่จัดผัง ผังเดิมคงอยู่ และบอกสิ่งที่ขาด
+ setup(4,4,[],90,{tomato:10,corn:10});S.cr[0][0]='corn';S.goal='dream';draw();const before=JSON.stringify(S.cr);gen();out.d11=JSON.stringify(S.cr)===before;out.dg11=$('#dg').innerHTML;
+ setup(4,4,[],90,{tomato:1,'tomato:P':1});S.goal='dream';gen();out.p12=planted();out.dg12=$('#dg').innerHTML;
+ setup(4,4,[],90,{'corn:S':1});S.goal='dream';gen();out.dg13=$('#dg').innerHTML;
+ // 14) ของครบแต่ไม่มีที่ 2x2: ไม่จัดผัง
+ setup(1,6,[],90,{tomato:10,'tomato:P':1,'tomato:S':1});S.cr[0][0]='tomato';S.goal='dream';gen();out.p14=planted();
+ // 15) ของครบ: วาง Dreamcrown 2x2 ได้
+ setup(4,4,[],90,{tomato:10,'tomato:P':1,'tomato:S':1});S.goal='dream';gen();out.dg15=$('#dg').innerHTML;out.P15=S.cr.flat().filter(x=>x==='tomato:P').length;
  // 6) แชร์โค้ดเก็บ/โหลด Area Load + ค่าแปลกถูกตัด
  S.lim=60;const j=ser();des(j);out.lim6=S.lim;const o=JSON.parse(j);o.lim=99999;des(JSON.stringify(o));out.lim7=S.lim;delete o.lim;des(JSON.stringify(o));out.lim8=S.lim;
  globalThis.__out=out})();`;
@@ -76,5 +84,12 @@ assert.match(o.tile8, /ยังไม่รวมค่าพืช/);
 assert.strictEqual(o.j9.alo, 1234); assert.strictEqual(o.j9.alc, 15);
 assert.strictEqual(o.p9, 40); assert.strictEqual(o.al9, 8500);
 assert.strictEqual(o.p10, 50, '8x8: 10000/200 = 50 ต้น');
+assert(o.d11, 'Dreamcrown ไม่มีของ: ผังเดิมไม่ถูกแก้');
+assert.match(o.dg11, /ปลูก Dreamcrown ไม่ได้/); assert.match(o.dg11, /ยังไม่มี Plump และ Strange ในคลัง/);
+assert.strictEqual(o.p12, 0, 'มีแค่ Plump: ไม่จัดผัง');
+assert.match(o.dg12, /มะเขือเทศ ขาด Strange 1 \+ เมล็ดปกติ 1 เม็ด/);
+assert.match(o.dg13, /ข้าวโพด ขาด Plump 1 \+ เมล็ดปกติ 2 เม็ด/);
+assert.strictEqual(o.p14, 1, 'ไม่มีที่ 2x2: ผังเดิมคงอยู่');
+assert.strictEqual(o.P15, 1); assert(!/ปลูก Dreamcrown ไม่ได้/.test(o.dg15));
 assert.strictEqual(o.lim6, 60); assert.strictEqual(o.lim7, 35); assert.strictEqual(o.lim8, 35);
 console.log('area load tests OK', JSON.stringify({ p1: o.p1, p2: o.p2, p3: o.p3, p4: o.p4, p5: o.p5, p7: o.p7, p9: o.p9, p10: o.p10 }));
