@@ -1,4 +1,4 @@
-// node test/areaload.test.js : Area Load + หุ่นไล่กาหักช่องปลูก (รันสคริปต์หน้าเว็บจริงใน DOM จำลอง)
+// node test/areaload.test.js : แปลงปลูกสูงสุด + Area Load (หุ่นไล่กา 250/ตัว, เพดาน 10,000) + หุ่นไล่กาหักช่องปลูก (รันสคริปต์หน้าเว็บจริงใน DOM จำลอง)
 const assert = require('assert'), fs = require('fs'), vm = require('vm'), path = require('path');
 const root = path.join(__dirname, '..');
 const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
@@ -26,7 +26,7 @@ for (const f of ['ppdb.js', 'ppdb-merge.js']) vm.runInNewContext(fs.readFileSync
 
 const test = `
 ;(()=>{const out={};
- const setup=(R,C,sc,lim,inv)=>{S.R=R;S.C=C;S.on=grid(R,C,true);S.cr=grid(R,C,null);S.sc=sc;S.lim=lim;
+ const setup=(R,C,sc,lim,inv,alo=0,alc=0)=>{S.R=R;S.C=C;S.on=grid(R,C,true);S.cr=grid(R,C,null);S.sc=sc;S.lim=lim;S.alo=alo;S.alc=alc;
   Object.values(S.inv).forEach(v=>v.on=false);Object.entries(inv).forEach(([k,n])=>S.inv[k]={on:true,n});S.goal='balanced';renderPanels();draw()};
  // 1) 4x10 + หุ่นไล่กา 2 ตัว = ปลูกได้ 38 ช่อง
  setup(4,10,[[1,2],[2,7]],90,{tomato:30,corn:30});
@@ -41,6 +41,10 @@ const test = `
  setup(4,10,[[1,2],[2,7]],90,{tomato:5,corn:5});gen();out.p4=planted();
  // 5) Dreamcrown เคารพ Area Load
  setup(4,4,[],4,{tomato:10,'tomato:P':2,'tomato:S':2});S.goal='dream';gen();out.p5=planted();
+ // 7) Area Load: หุ่นไล่กา 2 ตัว = 500, ของอื่น 9000, พืชช่องละ 20 -> ปลูกได้ (10000-9000-500)/20 = 25
+ setup(4,10,[[1,2],[2,7]],90,{tomato:30,corn:30},9000,20);out.tile7=$('#tiles').innerHTML;out.warn7=$('#warn').innerHTML;gen();out.p7=planted();out.al7=aload(planted());
+ setup(4,10,[[1,2],[2,7]],90,{tomato:30,corn:30},9800,0);out.warn8=$('#warn').innerHTML;out.tile8=$('#tiles').innerHTML;
+ S.alo=1234;S.alc=15;out.j9=JSON.parse(ser());
  // 6) แชร์โค้ดเก็บ/โหลด Area Load + ค่าแปลกถูกตัด
  S.lim=60;const j=ser();des(j);out.lim6=S.lim;const o=JSON.parse(j);o.lim=99999;des(JSON.stringify(o));out.lim7=S.lim;delete o.lim;des(JSON.stringify(o));out.lim8=S.lim;
  globalThis.__out=out})();`;
@@ -49,13 +53,20 @@ const o = ctx.__out;
 assert.match(o.zsum, /รวม 40 ช่อง − หุ่นไล่กา 2 ตัว = ปลูกได้ 38 ช่อง/);
 assert.strictEqual(o.p1, 38, '4x10 หุ่นไล่กา 2 ตัว ปลูกได้ 38');
 assert.strictEqual(o.p2, 35, 'จัดผังไม่เกิน Area Load 35');
-assert.match(o.warn2, /มีช่องปลูก 38 ช่อง แต่ Area Load สูงสุด 35/);
-assert.match(o.warn2, /เมล็ดที่ติ๊กไว้ 60 เม็ด ถ้าปลูกหมดจะเกิน Area Load 35 อยู่ 25 เม็ด/);
-assert.match(o.tiles2, /35\/35/);
+assert.match(o.warn2, /มีช่องปลูก 38 ช่อง แต่แปลงปลูกสูงสุด 35/);
+assert.match(o.warn2, /เมล็ดที่ติ๊กไว้ 60 เม็ด ถ้าปลูกหมดจะเกินแปลงปลูกสูงสุด 35 อยู่ 25 เม็ด/);
+assert.match(o.tiles2, /แปลง 35\/35/);
+assert.match(o.tiles2, />500<\/b>\/10,000/, 'หุ่นไล่กา 2 ตัว = 500');
 assert.strictEqual(o.p3, 38);
-assert.match(o.warn3, /ปลูกแล้ว 38 ต้น เกิน Area Load 35 อยู่ 3 ต้น/);
-assert.match(o.tiles3, /38\/35/);
+assert.match(o.warn3, /ปลูกแล้ว 38 ต้น เกินแปลงปลูกสูงสุด 35 อยู่ 3 ต้น/);
+assert.match(o.tiles3, /แปลง 38\/35/);
 assert.strictEqual(o.p4, 10, 'เมล็ด 10 เม็ด ปลูก 10');
 assert(o.p5 <= 4, 'Dreamcrown ไม่เกิน Area Load 4: ' + o.p5);
+assert.strictEqual(o.p7, 25, 'Area Load จำกัดการปลูกที่ 25');
+assert.strictEqual(o.al7, 10000);
+assert.match(o.warn7, /ถ้าปลูกเมล็ดที่ติ๊กไว้ให้เต็มแปลง Area Load จะเป็น 10260 เกินเพดาน 10000 อยู่ 260/);
+assert.match(o.warn8, /Area Load 10300 เกินเพดาน 10000 อยู่ 300/);
+assert.match(o.tile8, /ยังไม่รวมค่าพืช/);
+assert.strictEqual(o.j9.alo, 1234); assert.strictEqual(o.j9.alc, 15);
 assert.strictEqual(o.lim6, 60); assert.strictEqual(o.lim7, 35); assert.strictEqual(o.lim8, 35);
-console.log('area load tests OK', JSON.stringify({ p1: o.p1, p2: o.p2, p3: o.p3, p4: o.p4, p5: o.p5 }));
+console.log('area load tests OK', JSON.stringify({ p1: o.p1, p2: o.p2, p3: o.p3, p4: o.p4, p5: o.p5, p7: o.p7 }));
