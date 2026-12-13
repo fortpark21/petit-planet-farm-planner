@@ -26,7 +26,7 @@ for (const f of ['ppdb.js', 'ppdb-merge.js']) vm.runInNewContext(fs.readFileSync
 
 const test = `
 ;(()=>{const out={};
- const setup=(R,C,sc,lim,inv,alo=0,alc=0)=>{S.R=R;S.C=C;S.on=grid(R,C,true);S.cr=grid(R,C,null);S.sc=sc;S.lim=lim;S.alo=alo;S.alc=alc;
+ const setup=(R,C,sc,lim,inv,alo=0,alc=200)=>{S.R=R;S.C=C;S.on=grid(R,C,true);S.cr=grid(R,C,null);S.sc=sc;S.lim=lim;S.alo=alo;S.alc=alc;
   Object.values(S.inv).forEach(v=>v.on=false);Object.entries(inv).forEach(([k,n])=>S.inv[k]={on:true,n});S.goal='balanced';renderPanels();draw()};
  // 1) 4x10 + หุ่นไล่กา 2 ตัว = ปลูกได้ 38 ช่อง
  setup(4,10,[[1,2],[2,7]],90,{tomato:30,corn:30});
@@ -45,6 +45,11 @@ const test = `
  setup(4,10,[[1,2],[2,7]],90,{tomato:30,corn:30},9000,20);out.tile7=$('#tiles').innerHTML;out.warn7=$('#warn').innerHTML;gen();out.p7=planted();out.al7=aload(planted());
  setup(4,10,[[1,2],[2,7]],90,{tomato:30,corn:30},9800,0);out.warn8=$('#warn').innerHTML;out.tile8=$('#tiles').innerHTML;
  S.alo=1234;S.alc=15;out.j9=JSON.parse(ser());
+ out.def={alc:fresh().alc};{const o2=JSON.parse(ser());delete o2.alc;des(JSON.stringify(o2));out.def.alc2=S.alc}
+ // 9) 6x7 หุ่นไล่กา 2 ตัว เมล็ด 60: เพดานแปลง 90 แต่ Area Load 10000 -> ปลูกได้ (10000-500)/200 = 47 แต่แปลงมีแค่ 40
+ setup(6,7,[[1,3],[4,3]],90,{tomato:30,corn:30});gen();out.p9=planted();out.al9=aload(out.p9);
+ // 10) 8x8 ไม่มีหุ่นไล่กา: Area Load จำกัดที่ 50 ต้น
+ setup(8,8,[],90,{tomato:40,corn:40});gen();out.p10=planted();out.w10=$('#warn').innerHTML;
  // 6) แชร์โค้ดเก็บ/โหลด Area Load + ค่าแปลกถูกตัด
  S.lim=60;const j=ser();des(j);out.lim6=S.lim;const o=JSON.parse(j);o.lim=99999;des(JSON.stringify(o));out.lim7=S.lim;delete o.lim;des(JSON.stringify(o));out.lim8=S.lim;
  globalThis.__out=out})();`;
@@ -56,7 +61,8 @@ assert.strictEqual(o.p2, 35, 'จัดผังไม่เกิน Area Load 
 assert.match(o.warn2, /มีช่องปลูก 38 ช่อง แต่แปลงปลูกสูงสุด 35/);
 assert.match(o.warn2, /เมล็ดที่ติ๊กไว้ 60 เม็ด ถ้าปลูกหมดจะเกินแปลงปลูกสูงสุด 35 อยู่ 25 เม็ด/);
 assert.match(o.tiles2, /แปลง 35\/35/);
-assert.match(o.tiles2, />500<\/b>\/10,000/, 'หุ่นไล่กา 2 ตัว = 500');
+assert.match(o.tiles2, />7,500<\/b>\/10,000/, 'หุ่นไล่กา 2×250 + พืช 35×200 = 7,500');
+assert.strictEqual(o.def.alc, 200, 'ค่าเริ่มต้นพืช 200'); assert.strictEqual(o.def.alc2, 200, 'แชร์โค้ดเก่าไม่มีค่า = 200');
 assert.strictEqual(o.p3, 38);
 assert.match(o.warn3, /ปลูกแล้ว 38 ต้น เกินแปลงปลูกสูงสุด 35 อยู่ 3 ต้น/);
 assert.match(o.tiles3, /แปลง 38\/35/);
@@ -68,5 +74,7 @@ assert.match(o.warn7, /ถ้าปลูกเมล็ดที่ติ๊ก
 assert.match(o.warn8, /Area Load 10300 เกินเพดาน 10000 อยู่ 300/);
 assert.match(o.tile8, /ยังไม่รวมค่าพืช/);
 assert.strictEqual(o.j9.alo, 1234); assert.strictEqual(o.j9.alc, 15);
+assert.strictEqual(o.p9, 40); assert.strictEqual(o.al9, 8500);
+assert.strictEqual(o.p10, 50, '8x8: 10000/200 = 50 ต้น');
 assert.strictEqual(o.lim6, 60); assert.strictEqual(o.lim7, 35); assert.strictEqual(o.lim8, 35);
-console.log('area load tests OK', JSON.stringify({ p1: o.p1, p2: o.p2, p3: o.p3, p4: o.p4, p5: o.p5, p7: o.p7 }));
+console.log('area load tests OK', JSON.stringify({ p1: o.p1, p2: o.p2, p3: o.p3, p4: o.p4, p5: o.p5, p7: o.p7, p9: o.p9, p10: o.p10 }));
