@@ -67,7 +67,15 @@ const test = `
  $('#invreset').onclick();out.arm16=$('#invreset').textContent;out.still16=!!S.inv['tomato:P'];
  $('#invreset').onclick();out.btn16=$('#invreset').textContent;
  out.keys16=Object.keys(S.inv).sort().join(',');out.base16=CROPS0.map(c=>c.id).sort().join(',');
- out.all16=Object.values(S.inv).every(v=>v.on&&v.n===40);out.cr16=S.cr[0].slice(0,3);out.cust16=S.crops.some(c=>c.id==='u_x');
+ out.all16=Object.values(S.inv).every(v=>v.n===40);out.on16=Object.keys(S.inv).filter(k=>S.inv[k].on).sort().join(',');out.fon16=Object.keys(f.inv).filter(k=>f.inv[k].on).sort().join(',');out.cr16=S.cr[0].slice(0,3);out.cust16=S.crops.some(c=>c.id==='u_x');
+ // 17) ทางลัด 5x7: ใช้แค่เมล็ดที่ติ๊กและมีจำนวนพอ
+ Object.values(S.inv).forEach(v=>v.on=false);S.inv.rice={on:true,n:5};S.inv.corn={on:true,n:0};S.inv.tomato={on:false,n:40};preset();
+ out.p17=S.cr.flat().filter(Boolean);
+ // 18) ทางลัด 6x7: จัดผังจากเมล็ดที่ติ๊กไว้
+ S.lim=90;S.alo=0;S.goal='balanced';Object.values(S.inv).forEach(v=>v.on=false);S.inv.rice={on:true,n:10};S.inv.wheat={on:true,n:10};preset67();
+ out.p18=S.cr.flat().filter(Boolean);out.sc18=S.sc.length;out.R18=S.R;
+ // 19) ทางลัดเมื่อไม่ได้ติ๊กอะไร: แปลงไม่เปลี่ยน
+ Object.values(S.inv).forEach(v=>v.on=false);S.R=3;S.C=3;S.on=grid(3,3,true);S.cr=grid(3,3,null);S.sc=[];preset67();preset();out.R19=S.R;out.n19=planted();
  globalThis.__out=out})();`;
 vm.runInNewContext(main + test, ctx);
 const o = ctx.__out;
@@ -103,5 +111,8 @@ assert.strictEqual(o.lim6, 60); assert.strictEqual(o.lim7, 35); assert.strictEqu
 assert.strictEqual(JSON.stringify(o.n16), '[40]', 'ค่าเริ่มต้นเมล็ด 40');
 assert.match(o.arm16, /กดอีกครั้งเพื่อยืนยัน/); assert(o.still16, 'กดครั้งแรกยังไม่รีเซ็ต');
 assert.match(o.btn16, /รีเซ็ตคลังเมล็ด/); assert.strictEqual(o.keys16, o.base16, 'เหลือแต่พืชปกติทุกชนิด');
-assert(o.all16, 'ทุกชนิดติ๊ก + 40 เม็ด'); assert.strictEqual(JSON.stringify(o.cr16), '[null,null,"corn"]'); assert(!o.cust16, 'ลบพืชที่เพิ่มเอง');
+assert(o.all16, 'ทุกชนิด 40 เม็ด'); assert.strictEqual(o.on16, 'pepper,rice,wheat', 'รีเซ็ตแล้วติ๊กแค่ข้าว ข้าวสาลี พริก'); assert.strictEqual(o.fon16, 'pepper,rice,wheat', 'ค่าเริ่มต้นติ๊กแค่ข้าว ข้าวสาลี พริก');
+assert.strictEqual(o.p17.length, 5, '5x7 ใช้ข้าวได้แค่ 5 เม็ดที่มี'); assert(o.p17.every(x => x === 'rice'), 'ไม่มีพืชที่ไม่ได้ติ๊กหรือหมดแล้ว');
+assert.strictEqual(o.R18, 6); assert.strictEqual(o.sc18, 2); assert.strictEqual(o.p18.length, 20, '6x7 ปลูกตามเมล็ดที่มี 20 เม็ด'); assert(o.p18.every(x => x === 'rice' || x === 'wheat'));
+assert.strictEqual(o.R19, 3, 'ไม่ติ๊กอะไร: ทางลัดไม่แตะแปลง'); assert.strictEqual(o.n19, 0); assert.strictEqual(JSON.stringify(o.cr16), '[null,null,"corn"]'); assert(!o.cust16, 'ลบพืชที่เพิ่มเอง');
 console.log('area load tests OK', JSON.stringify({ p1: o.p1, p2: o.p2, p3: o.p3, p4: o.p4, p5: o.p5, p7: o.p7, p9: o.p9, p10: o.p10 }));

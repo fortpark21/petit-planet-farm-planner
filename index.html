@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- VERSION: 1.7 -->
+<!-- VERSION: 1.8 -->
 <html lang="th"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Petit Planet · Farming Layout Planner</title>
@@ -168,7 +168,7 @@ details.fold[open]>summary::after{transform:rotate(180deg)}
  <section class="card"><h2>💎 คลังพืชกลายพันธุ์ของฉัน</h2><p class="mut">พืชสมบูรณ์/ประหลาดเป็นชนิดไหนก็ได้ เลือกชนิด + สถานะ + จำนวน แล้วกด "เพิ่ม" รายการจะไปอยู่ใน "คลังเมล็ดพันธุ์" ด้านบน ติ๊กเพื่อใช้งานได้เลย (เป้าหมาย Dreamcrown จะจัดบล็อก 2x2 = Plump + Strange + เมล็ดปกติ 2 เม็ดของชนิดเดียวกัน — ต้องติ๊กเมล็ดปกติชนิดนั้นด้วย)</p><div class="row"><select id="msp"></select><select id="mst"><option value="P">🟡 สมบูรณ์ (Plump)</option><option value="S">🟣 ประหลาด (Strange)</option></select><input id="mn" type="number" min="1" value="1"><button class="b" id="madd">เพิ่ม</button></div><div id="mlist"></div></section>
 </div>
 <div class="board"><section class="card">
- <div class="tiles" id="tiles"></div><div class="row quick"><button class="b" id="preset">⚡ ทางลัด: โหลดผัง 5x7 + หุ่นไล่กา (ใช้เฉพาะเมล็ดที่ติ๊กไว้)</button><button class="b" id="preset67">⚡ ทางลัด: แปลง 6x7 + หุ่นไล่กา 2 ตัว</button></div><ol class="steps"><li id="s1"><details class="fold"><summary><b>กำหนดขนาดแปลง</b></summary><span class="mut">ปรับจำนวนแถว/คอลัมน์ด้วย +/− (ทุกช่องพร้อมปลูกอัตโนมัติ)</span>
+ <div class="tiles" id="tiles"></div><div class="row quick"><button class="b" id="preset">⚡ ทางลัด: โหลดผัง 5x7 + หุ่นไล่กา (ใช้เฉพาะเมล็ดที่ติ๊กไว้)</button><button class="b" id="preset67">⚡ ทางลัด: แปลง 6x7 + หุ่นไล่กา 2 ตัว (ใช้เฉพาะเมล็ดที่ติ๊กไว้)</button></div><ol class="steps"><li id="s1"><details class="fold"><summary><b>กำหนดขนาดแปลง</b></summary><span class="mut">ปรับจำนวนแถว/คอลัมน์ด้วย +/− (ทุกช่องพร้อมปลูกอัตโนมัติ)</span>
  <div class="row" id="sizer"></div></details></li><li id="s2"><details class="fold"><summary><b>ปักหุ่นไล่กา</b></summary><span class="mut">กดปุ่ม 🧑‍🌾 แล้วแตะช่องดินเพื่อย้าย/วางเอง (แตะซ้ำเพื่อเอาออก) · 1 ตัวดูแล 30 ช่อง · แค่เลือกจำนวนตัว แล้วกด 🎯 ระบบวางจุดที่ดีที่สุดให้ และตอนกดจัดผังหุ่นไล่กาจะอยู่ที่เดิม</span><div class="row" id="tools2"></div></details></li><li id="s3"><b>เลือกเมล็ด + เป้าหมาย</b><span class="mut">ติ๊กเมล็ดที่มี ใส่จำนวน และเลือกเป้าหมาย</span><div class="row"><button class="b" id="go3">🎒 ไปที่คลังเมล็ด</button><span id="s3i" class="mut"></span></div></li><li id="s4"><b>กดจัดผัง</b><button class="b pri big" id="gen">✨ จัดผังอัตโนมัติ</button></li><li id="s5" class="opt"><b>ปรับแก้ด้วยมือ (ไม่บังคับ)</b><span class="mut">เลือกเครื่องมือด้านล่าง: 👆 ดูข้อมูล · 🌱 ปลูก (เลือกเมล็ดก่อน) · 🧽 ลบ แล้วแตะ/ลากลงช่อง</span><div class="hotbar" id="hotbar" role="toolbar" aria-label="เครื่องมือ"></div>
  <div class="row" id="seeds"></div></li></ol>
  <div class="row brow"><button class="b" id="clr">🧹 ล้างพืช</button><label class="mut"><input type="checkbox" id="ov" checked> แสดงสถานะ</label></div>
@@ -196,7 +196,7 @@ details.fold[open]>summary::after{transform:rotate(180deg)}
 <div id="toast" role="status" aria-live="polite"></div>
 <script src="ppdb.js"></script><script src="ppdb-merge.js"></script>
 <script>
-const VERSION="1.7";
+const VERSION="1.8";
 document.getElementById('app-version').textContent='v'+VERSION;
 /* ===== i18n: Thai is the source text; EN maps Thai → English. T('ไทย {0}',x) fills {n}. ===== */
 let LANG='th';try{LANG=localStorage.getItem('pp-lang')||(/^th/i.test(navigator.language)?'th':'en')}catch(e){}
@@ -213,7 +213,7 @@ const EN={"เว็บแฟนเมด ไม่เกี่ยวข้อ�
 'พืชสมบูรณ์/ประหลาดเป็นชนิดไหนก็ได้ เลือกชนิด + สถานะ + จำนวน แล้วกด "เพิ่ม" รายการจะไปอยู่ใน "คลังเมล็ดพันธุ์" ด้านบน ติ๊กเพื่อใช้งานได้เลย (เป้าหมาย Dreamcrown จะจัดบล็อก 2x2 = Plump + Strange + เมล็ดปกติ 2 เม็ดของชนิดเดียวกัน — ต้องติ๊กเมล็ดปกติชนิดนั้นด้วย)':'Plump/Strange can be any crop. Pick the crop + status + amount, then press "Add". It appears in "Seed Inventory" above; tick it to use it. (The Dreamcrown goal builds a 2x2 block = Plump + Strange + 2 normal seeds of the same crop — tick that normal seed too.)',
 '🟡 สมบูรณ์ (Plump)':'🟡 Plump','🟣 ประหลาด (Strange)':'🟣 Strange',
 '⚡ ทางลัด: โหลดผัง 5x7 + หุ่นไล่กา (ใช้เฉพาะเมล็ดที่ติ๊กไว้)':'⚡ Shortcut: load 5x7 layout + scarecrow (uses only ticked seeds)',
-'⚡ ทางลัด: แปลง 6x7 + หุ่นไล่กา 2 ตัว':'⚡ Shortcut: 6x7 plot + 2 scarecrows',
+'⚡ ทางลัด: แปลง 6x7 + หุ่นไล่กา 2 ตัว (ใช้เฉพาะเมล็ดที่ติ๊กไว้)':'⚡ Shortcut: 6x7 plot + 2 scarecrows (uses only ticked seeds)',
 'กำหนดขนาดแปลง':'Set plot size',
 'ปรับจำนวนแถว/คอลัมน์ด้วย +/− (ทุกช่องพร้อมปลูกอัตโนมัติ)':'Adjust rows/columns with +/− (all tiles are plantable by default)',
 'ปักหุ่นไล่กา':'Place scarecrows',
@@ -293,10 +293,10 @@ const EN={"เว็บแฟนเมด ไม่เกี่ยวข้อ�
 'วาง {0} ตัว คลุมครบทุกช่อง ✅':'Placed {0}; every tile covered ✅',
 'ติ๊กเลือกเมล็ดในคลังก่อน แล้วกดทางลัดอีกครั้ง 🌱':'Tick seeds in the inventory first, then press the shortcut again 🌱',
 'ใช้ {0} (เลือกครบ 3 ชนิดจะได้สัดส่วน 10:10:10)':'Using {0} (pick 3 crops for a 10:10:10 split)','โหลดผังแล้ว ใช้ {0}':'Layout loaded, using {0}',
-'โหลดแปลง 6x7 + หุ่นไล่กา 2 ตัวแล้ว':'Loaded 6x7 plot + 2 scarecrows.','(คลุมไม่ถึง {0} ช่อง)':'(not covered: {0} tiles)',' · กด ✨ จัดผังอัตโนมัติ ต่อได้':' · now press ✨ Auto-arrange',
+'โหลดแปลง 6x7 + หุ่นไล่กา 2 ตัวแล้ว':'Loaded 6x7 plot + 2 scarecrows.','(คลุมไม่ถึง {0} ช่อง)':'(not covered: {0} tiles)',' · จัดผังจากเมล็ดที่ติ๊กไว้แล้ว':' · Laid out from your ticked seeds',' · กด ✨ จัดผังอัตโนมัติ ต่อได้':' · now press ✨ Auto-arrange',
 'ใส่ชื่อพืชก่อน':'Enter a crop name first','คัดลอกโค้ดแล้ว':'Code copied','สร้างโค้ดแล้ว คัดลอกจากช่องข้อความ':'Code created; copy it from the text box','สร้างโค้ดแล้ว':'Code created',
 'โหลดผังแล้ว':'Layout loaded','โค้ดไม่ถูกต้อง':'Invalid code',
-'🔄 รีเซ็ตคลังเมล็ด':'🔄 Reset seed inventory','⚠️ กดอีกครั้งเพื่อยืนยันรีเซ็ต':'⚠️ Press again to confirm reset','รีเซ็ตคลังเมล็ดแล้ว: พืชทุกชนิดชนิดละ {0} เม็ด ลบพืชกลายพันธุ์และพืชที่เพิ่มเองออก':'Seed inventory reset: {0} of every crop; mutated and custom crops removed',
+'🔄 รีเซ็ตคลังเมล็ด':'🔄 Reset seed inventory','⚠️ กดอีกครั้งเพื่อยืนยันรีเซ็ต':'⚠️ Press again to confirm reset','รีเซ็ตคลังเมล็ดแล้ว: พืชทุกชนิดชนิดละ {0} เม็ด ติ๊กไว้แค่ข้าว ข้าวสาลี พริก ลบพืชกลายพันธุ์และพืชที่เพิ่มเองออก':'Seed inventory reset: {0} of every crop, only rice, wheat and pepper ticked; mutated and custom crops removed',
 'เพิ่มลงคลังเมล็ดพันธุ์แล้ว ติ๊กใช้งานได้ที่ "คลังเมล็ดพันธุ์" ด้านบน':'Added to the seed inventory; tick it in "Seed Inventory" above to use it',
 '🪐 Petit Planet · ผังปลูก':'🪐 Petit Planet · Planting Layout','ใช้เมล็ด:':'Seeds used:'
 };
@@ -318,8 +318,8 @@ const CROPS0=[
 if(window.ppdbMerge&&window.PPDB)ppdbMerge(CROPS0,PPDB.crops);// ระยะโต/ราคา/เลเวลจาก PetitPlanetDB (ppdb.js)
 const dbInfo=c=>{const b=CROPS0.find(x=>x.id===sp(c.id));return b&&b.p?`<span class="chip" title="PetitPlanetDB">Lv${b.lv} · ${T('{0} โด',b.p)}</span>`:''};
 const GOALS={balanced:['เน้นจำนวน / เกลี่ยเท่ากัน','ทุกชนิดสัดส่วนเท่าๆ กัน'],plump:['เน้นพืชสมบูรณ์ (Plump)','บล็อกชนิดเดียวกัน 2x2 / 3x3 ให้ทุกช่องมีโอกาสติด P มากที่สุด'],strange:['เน้นพืชประหลาด (Strange)','สลับแบบหมากรุก'],hybrid:['ผสมสมดุล Plump + Strange','กลุ่ม 2x2 + แนวปะทะต่างสี'],dream:['พืชระดับสูงสุด (Dreamcrown)','บล็อก 2x2: Plump + Strange + เมล็ดปกติ 2 เม็ดชนิดเดียวกัน (ใช้คลังกลายพันธุ์)']};
-const LIMX=90,AL_CAP=10000,AL_SC=250,AL_CROP=200,SEED0=40,K='pp-planner-v1',N4=[[-1,0],[1,0],[0,-1],[0,1]];
-function fresh(){const inv={};CROPS0.forEach(c=>inv[c.id]={on:['tomato','corn','cabbage'].includes(c.id),n:SEED0});
+const LIMX=90,AL_CAP=10000,AL_SC=250,AL_CROP=200,SEED0=40,ON0=['rice','wheat','pepper'],K='pp-planner-v1',N4=[[-1,0],[1,0],[0,-1],[0,1]];
+function fresh(){const inv={};CROPS0.forEach(c=>inv[c.id]={on:ON0.includes(c.id),n:SEED0});
  return{R:5,C:7,lim:35,alo:0,alc:AL_CROP,on:grid(5,7,true),cr:grid(5,7,null),sc:[],crops:JSON.parse(JSON.stringify(CROPS0)),inv,goal:'hybrid',filt:0,tool:null,seed:null,ov:true}}
 let S=fresh(),hov=null,drag=null,last='';
 try{const j=localStorage.getItem(K);if(j)des(j)}catch(e){}
@@ -488,8 +488,10 @@ const uncov=()=>{const V=cover();let u=0;for(let r=0;r<S.R;r++)for(let c=0;c<S.C
 function bestSc(){const act=S.on.flat().filter(Boolean).length;if(!act)return toast(T('ยังไม่มีช่องปลูกในแปลง'));const rec=Math.max(1,Math.ceil(act/31)),auto=!S.sc.length;let n=S.sc.length||rec;DL=performance.now()+4000;setSc(n,true);
  while(auto&&uncov()>0&&n<rec+3&&performance.now()<DL)setSc(++n,true);
  const u=uncov();toast(u?T('วาง {0} ตัวแล้ว เหลือช่องที่คลุมไม่ได้น้อยที่สุด {1} ช่อง — ลองเพิ่มหุ่นอีกตัว',S.sc.length,u):T('วาง {0} ตัว คลุมครบทุกช่อง ✅',S.sc.length))}
-function preset(){const P=sel().filter(c=>!c.id.includes(':')).sort((a,b)=>S.inv[b.id].n-S.inv[a.id].n).slice(0,3);if(!P.length)return toast(T('ติ๊กเลือกเมล็ดในคลังก่อน แล้วกดทางลัดอีกครั้ง 🌱'));const m={R:P[0].id,Y:P[1%P.length].id,G:P[2%P.length].id,S:'S'},L=['#YYGRR#','GYYGRRG','YRRSGGY','GRRGYYR','#GGRYY#'];
- S.R=5;S.C=7;S.on=grid(5,7,true);S.cr=L.map(s=>[...s].map(x=>x==='#'||x==='S'?null:m[x]));S.sc=[[2,3]];
+const have=()=>sel().filter(c=>!c.id.includes(':')&&S.inv[c.id].n>0);
+function preset(){const P=have().sort((a,b)=>S.inv[b.id].n-S.inv[a.id].n).slice(0,3);if(!P.length)return toast(T('ติ๊กเลือกเมล็ดในคลังก่อน แล้วกดทางลัดอีกครั้ง 🌱'));const m={R:P[0].id,Y:P[1%P.length].id,G:P[2%P.length].id,S:'S'},L=['#YYGRR#','GYYGRRG','YRRSGGY','GRRGYYR','#GGRYY#'];
+ const rem=Object.fromEntries(P.map(c=>[c.id,S.inv[c.id].n])),take=id=>{const k=rem[id]>0?id:(P.find(c=>rem[c.id]>0)||{}).id;if(!k)return null;rem[k]--;return k};
+ S.R=5;S.C=7;S.on=grid(5,7,true);S.cr=L.map(s=>[...s].map(x=>x==='#'||x==='S'?null:take(m[x])));S.sc=[[2,3]];
  S.goal='hybrid';renderPanels();draw();toast(T(P.length<3?'ใช้ {0} (เลือกครบ 3 ชนิดจะได้สัดส่วน 10:10:10)':'โหลดผังแล้ว ใช้ {0}',P.map(c=>c.e).join(' ')))}
 function apply([r,c]){const t=S.tool;if(!t)return;drag.n++;
  if(t==='scare'){if(drag.n===1&&S.on[r][c]){S.cr[r][c]=null;S.sc=isSc(r,c)?S.sc.filter(s=>!(s[0]===r&&s[1]===c)):[...S.sc,[r,c]]}}
@@ -523,7 +525,7 @@ $('#inv').onclick=e=>{const b=e.target.closest('button[data-dn]');if(!b)return;i
 $('#ov').onchange=e=>{S.ov=e.target.checked;draw()};
 $('#go3').onclick=()=>{if(isMob()){openDr('dl');setTimeout(()=>{const v=$('#inv');v.focus({preventScroll:true});v.scrollIntoView({behavior:'smooth',block:'start'})},80)}else $('#inv').scrollIntoView({behavior:'smooth',block:'center'})};
 $('#gen').onclick=gen;$('#preset').onclick=preset;
-function preset67(){S.R=6;S.C=7;S.on=Array.from({length:6},()=>Array(7).fill(true));S.cr=Array.from({length:6},()=>Array(7).fill(null));S.sc=[[1,3],[4,3]];renderPanels();draw();const u=uncov();toast(T('โหลดแปลง 6x7 + หุ่นไล่กา 2 ตัวแล้ว')+' '+(u?T('(คลุมไม่ถึง {0} ช่อง)',u):T('คลุมครบทุกช่อง'))+T(' · กด ✨ จัดผังอัตโนมัติ ต่อได้'))}
+function preset67(){if(!have().length)return toast(T('ติ๊กเลือกเมล็ดในคลังก่อน แล้วกดทางลัดอีกครั้ง 🌱'));S.R=6;S.C=7;S.on=Array.from({length:6},()=>Array(7).fill(true));S.cr=Array.from({length:6},()=>Array(7).fill(null));S.sc=[[1,3],[4,3]];renderPanels();gen();if(!planted())return;const u=uncov();toast(T('โหลดแปลง 6x7 + หุ่นไล่กา 2 ตัวแล้ว')+' '+(u?T('(คลุมไม่ถึง {0} ช่อง)',u):T('คลุมครบทุกช่อง'))+T(' · จัดผังจากเมล็ดที่ติ๊กไว้แล้ว'))}
 $('#preset67').onclick=preset67;
 $('#clr').onclick=()=>{S.cr.forEach(r=>r.fill(null));draw()};
 $('#aadd').onclick=()=>{const cl=v=>v.replace(/[<>&"'`]/g,'').trim().slice(0,40),n=cl($('#an').value);if(!n)return toast(T('ใส่ชื่อพืชก่อน'));const id='x'+Date.now();
@@ -532,8 +534,8 @@ $('#share').onclick=()=>{const c=btoa(unescape(encodeURIComponent(ser())));$('#c
 $('#load').onclick=()=>{try{des(decodeURIComponent(escape(atob($('#code').value.trim()))));renderPanels();build();draw();toast(T('โหลดผังแล้ว'))}catch(e){toast(T('โค้ดไม่ถูกต้อง'))}};
 $('#mc').onclick=()=>$('#md').hidden=true;
 $('#madd').onclick=()=>{const sp=$('#msp').value,st=$('#mst').value,n=Math.max(1,+$('#mn').value||1),k=sp+':'+st,x=S.inv[k];S.inv[k]={on:true,n:(x?x.n:0)+n};renderPanels();draw();toast(T('เพิ่มลงคลังเมล็ดพันธุ์แล้ว ติ๊กใช้งานได้ที่ "คลังเมล็ดพันธุ์" ด้านบน'))};
-function resetInv(){const keep=new Set(CROPS0.map(c=>c.id));S.crops=JSON.parse(JSON.stringify(CROPS0));S.inv={};CROPS0.forEach(c=>S.inv[c.id]={on:true,n:SEED0});S.cr.forEach(r=>r.forEach((x,i)=>{if(x&&!keep.has(x))r[i]=null}));renderPanels();draw()}
-let invArm=0,invT=null;$('#invreset').onclick=()=>{const b=$('#invreset');if(invArm){clearTimeout(invT);invArm=0;b.textContent=T('🔄 รีเซ็ตคลังเมล็ด');resetInv();return toast(T('รีเซ็ตคลังเมล็ดแล้ว: พืชทุกชนิดชนิดละ {0} เม็ด ลบพืชกลายพันธุ์และพืชที่เพิ่มเองออก',SEED0))}b.textContent=T('⚠️ กดอีกครั้งเพื่อยืนยันรีเซ็ต');invArm=1;invT=setTimeout(()=>{invArm=0;b.textContent=T('🔄 รีเซ็ตคลังเมล็ด')},4000)};
+function resetInv(){const keep=new Set(CROPS0.map(c=>c.id));S.crops=JSON.parse(JSON.stringify(CROPS0));S.inv={};CROPS0.forEach(c=>S.inv[c.id]={on:ON0.includes(c.id),n:SEED0});S.cr.forEach(r=>r.forEach((x,i)=>{if(x&&!keep.has(x))r[i]=null}));renderPanels();draw()}
+let invArm=0,invT=null;$('#invreset').onclick=()=>{const b=$('#invreset');if(invArm){clearTimeout(invT);invArm=0;b.textContent=T('🔄 รีเซ็ตคลังเมล็ด');resetInv();return toast(T('รีเซ็ตคลังเมล็ดแล้ว: พืชทุกชนิดชนิดละ {0} เม็ด ติ๊กไว้แค่ข้าว ข้าวสาลี พริก ลบพืชกลายพันธุ์และพืชที่เพิ่มเองออก',SEED0))}b.textContent=T('⚠️ กดอีกครั้งเพื่อยืนยันรีเซ็ต');invArm=1;invT=setTimeout(()=>{invArm=0;b.textContent=T('🔄 รีเซ็ตคลังเมล็ด')},4000)};
 
 $('#png').onclick=()=>{const cs=80,p=28,{R,C}=S,A=an(),W=Math.max(C*cs+p*2,360),u={},EF='"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif',TF='Mali,"Noto Sans Thai",Tahoma,sans-serif',INK='#3f3127',CREAM='#f7f3ea',SOIL='#7a5138',GOLD='#f2c14e',HUD='#332e29';
  for(let r=0;r<R;r++)for(let c=0;c<C;c++){const id=S.cr[r][c];if(S.on[r][c]&&!isSc(r,c)&&id)u[id]=(u[id]||0)+1}
